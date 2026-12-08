@@ -1162,7 +1162,7 @@
 
           <div class="two-col-grid">
             <div class="svg-stage">
-              <svg id="t2PyrogenBodySvg" class="diagram-svg" viewBox="0 0 430 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Systemic Effects of Endogenous Pyrogens Body Map">
+              <svg id="t2PyrogenBodySvg" class="diagram-svg" viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Systemic Effects of Endogenous Pyrogens Body Map">
                 <defs>
                   <marker id="t2PyrArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
@@ -2308,50 +2308,61 @@ if (wrongs.length === 0) {
         const isFat = t2ActiveOrgan === "fatmuscle";
 
         document.getElementById("t2PyrogenSvgLayer").innerHTML = `
-          <rect x="0" y="0" width="430" height="335" fill="#f8fafc"/>
+          <rect x="0" y="0" width="520" height="330" fill="#f8fafc"/>
 
-          <!-- Source Macrophage -->
-          <rect x="18" y="12" width="394" height="46" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.8"/>
-          <text x="215" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">ACTIVATED MACROPHAGE (SITE OF INFECTION)</text>
-          <text x="215" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Releases All Endogenous Pyrogens: TNF-&alpha;, IL-1&beta;, IL-6</text>
+          <!-- LEFT: Activated Macrophage in Inflamed Tissue -->
+          <rect x="12" y="24" width="148" height="282" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.6"/>
+          <text x="86" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e" letter-spacing="0.05em">INFLAMED TISSUE</text>
 
-          <!-- Central Bloodstream -->
-          <rect x="195" y="58" width="40" height="258" rx="8" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.5"/>
-          <line x1="215" y1="62" x2="215" y2="310" stroke="#e11d48" stroke-width="2.5" class="signal-flow"/>
-          <text x="215" y="192" text-anchor="middle" font-size="9" font-weight="800" fill="#9f1239" transform="rotate(-90 215 192)" letter-spacing="0.08em">BLOODSTREAM (ALL PYROGENS)</text>
+          <circle cx="86" cy="112" r="36" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.4"/>
+          <circle cx="86" cy="112" r="14" fill="#6366f1" opacity="0.85"/>
+          <text x="86" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Activated</text>
+          <text x="86" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Macrophage</text>
 
-          <!-- Branch Lines -->
-          <line x1="235" y1="106" x2="262" y2="106" stroke="${isHypo ? "#e11d48" : "#94a3b8"}" stroke-width="${isHypo ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isHypo ? "signal-flow" : ""}"/>
-          <line x1="195" y1="138" x2="168" y2="138" stroke="${isLiver ? "#e11d48" : "#94a3b8"}" stroke-width="${isLiver ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isLiver ? "signal-flow" : ""}"/>
-          <line x1="235" y1="212" x2="262" y2="212" stroke="${isFat ? "#e11d48" : "#94a3b8"}" stroke-width="${isFat ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isFat ? "signal-flow" : ""}"/>
-          <line x1="195" y1="248" x2="168" y2="248" stroke="${isMarrow ? "#e11d48" : "#94a3b8"}" stroke-width="${isMarrow ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isMarrow ? "signal-flow" : ""}"/>
+          <rect x="24" y="196" width="124" height="72" rx="8" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="86" y="215" text-anchor="middle" font-size="9.2" font-weight="800" fill="#9f1239">Releases Pyrogens:</text>
+          <text x="86" y="234" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">TNF-&alpha; &bull; IL-1&beta; &bull; IL-6</text>
+          <text x="86" y="253" text-anchor="middle" font-size="8.8" font-weight="600" fill="#64748b">(Endocrine Action)</text>
 
-          <!-- Node 3: Hypothalamus -->
-          <g class="svg-node-group" data-organ-node="hypothalamus">
-            <rect x="266" y="78" width="148" height="56" rx="10" fill="${isHypo ? "#ffe4e6" : "#ffffff"}" stroke="${isHypo ? "#e11d48" : "#cbd5e1"}" stroke-width="${isHypo ? "2.4" : "1.6"}"/>
-            <text x="340" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isHypo ? "#9f1239" : "#0f172a"}">3. Hypothalamus</text>
-            <text x="340" y="116" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isHypo ? "#be123c" : "#64748b"}">&uarr; PGE2 &rarr; Fever</text>
-          </g>
+          <!-- Release Arrows: Macrophage -> Bloodstream -->
+          <line x1="160" y1="112" x2="196" y2="112" stroke="#e11d48" stroke-width="2.4" marker-end="url(#t2PyrArrowRose)" class="signal-flow"/>
+          <line x1="160" y1="165" x2="196" y2="165" stroke="#e11d48" stroke-width="2.4" marker-end="url(#t2PyrArrowRose)" class="signal-flow"/>
+          <line x1="160" y1="218" x2="196" y2="218" stroke="#e11d48" stroke-width="2.4" marker-end="url(#t2PyrArrowRose)" class="signal-flow"/>
 
-          <!-- Node 1: Liver -->
+          <!-- CENTER: Bloodstream -->
+          <rect x="200" y="24" width="48" height="282" rx="10" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.8"/>
+          <line x1="212" y1="34" x2="212" y2="296" stroke="#e11d48" stroke-width="2.4" class="signal-flow"/>
+          <text x="234" y="165" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9f1239" transform="rotate(-90 234 165)" letter-spacing="0.08em">BLOODSTREAM (ALL PYROGENS)</text>
+
+          <!-- Branch Arrows: Bloodstream -> Right Organs -->
+          <line x1="248" y1="53" x2="290" y2="53" stroke="${isLiver ? "#e11d48" : "#94a3b8"}" stroke-width="${isLiver ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isLiver ? "signal-flow" : ""}"/>
+          <line x1="248" y1="127" x2="290" y2="127" stroke="${isMarrow ? "#e11d48" : "#94a3b8"}" stroke-width="${isMarrow ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isMarrow ? "signal-flow" : ""}"/>
+          <line x1="248" y1="202" x2="290" y2="202" stroke="${isHypo ? "#e11d48" : "#94a3b8"}" stroke-width="${isHypo ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isHypo ? "signal-flow" : ""}"/>
+          <line x1="248" y1="277" x2="290" y2="277" stroke="${isFat ? "#e11d48" : "#94a3b8"}" stroke-width="${isFat ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isFat ? "signal-flow" : ""}"/>
+
+          <!-- RIGHT: 4 Target Organs (Stacked 1 -> 4) -->
           <g class="svg-node-group" data-organ-node="liver">
-            <rect x="16" y="110" width="148" height="56" rx="10" fill="${isLiver ? "#eef2ff" : "#ffffff"}" stroke="${isLiver ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isLiver ? "2.4" : "1.6"}"/>
-            <text x="90" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isLiver ? "#3730a3" : "#0f172a"}">1. Liver</text>
-            <text x="90" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isLiver ? "#4338ca" : "#64748b"}">IL-6 &rarr; CRP &amp; MBL</text>
+            <rect x="294" y="24" width="214" height="58" rx="10" fill="${isLiver ? "#eef2ff" : "#ffffff"}" stroke="${isLiver ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isLiver ? "2.4" : "1.6"}"/>
+            <text x="401" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="${isLiver ? "#3730a3" : "#0f172a"}">1. Liver (Hepatocytes)</text>
+            <text x="401" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isLiver ? "#4338ca" : "#64748b"}">IL-6 &rarr; Acute-phase proteins (CRP, MBL)</text>
           </g>
 
-          <!-- Node 4: Fat & Muscle -->
-          <g class="svg-node-group" data-organ-node="fatmuscle">
-            <rect x="266" y="184" width="148" height="56" rx="10" fill="${isFat ? "#fffbeb" : "#ffffff"}" stroke="${isFat ? "#d97706" : "#cbd5e1"}" stroke-width="${isFat ? "2.4" : "1.6"}"/>
-            <text x="340" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isFat ? "#92400e" : "#0f172a"}">4. Fat &amp; Muscle</text>
-            <text x="340" y="222" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isFat ? "#b45309" : "#64748b"}">Protein &amp; Energy</text>
-          </g>
-
-          <!-- Node 2: Bone Marrow -->
           <g class="svg-node-group" data-organ-node="marrow">
-            <rect x="16" y="220" width="148" height="56" rx="10" fill="${isMarrow ? "#f0fdfa" : "#ffffff"}" stroke="${isMarrow ? "#0d9488" : "#cbd5e1"}" stroke-width="${isMarrow ? "2.4" : "1.6"}"/>
-            <text x="90" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isMarrow ? "#0f766e" : "#0f172a"}">2. Bone Marrow</text>
-            <text x="90" y="258" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isMarrow ? "#0d9488" : "#64748b"}">PMN Mobilization</text>
+            <rect x="294" y="98" width="214" height="58" rx="10" fill="${isMarrow ? "#f0fdfa" : "#ffffff"}" stroke="${isMarrow ? "#0d9488" : "#cbd5e1"}" stroke-width="${isMarrow ? "2.4" : "1.6"}"/>
+            <text x="401" y="121" text-anchor="middle" font-size="11" font-weight="800" fill="${isMarrow ? "#0f766e" : "#0f172a"}">2. Bone Marrow Endothelium</text>
+            <text x="401" y="139" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isMarrow ? "#0d9488" : "#64748b"}">Neutrophil mobilization &rarr; Phagocytosis</text>
+          </g>
+
+          <g class="svg-node-group" data-organ-node="hypothalamus">
+            <rect x="294" y="173" width="214" height="58" rx="10" fill="${isHypo ? "#ffe4e6" : "#ffffff"}" stroke="${isHypo ? "#e11d48" : "#cbd5e1"}" stroke-width="${isHypo ? "2.4" : "1.6"}"/>
+            <text x="401" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="${isHypo ? "#9f1239" : "#0f172a"}">3. Hypothalamus</text>
+            <text x="401" y="214" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isHypo ? "#be123c" : "#64748b"}">&uarr; PGE2 &rarr; Brown fat &amp; vasoconstriction</text>
+          </g>
+
+          <g class="svg-node-group" data-organ-node="fatmuscle">
+            <rect x="294" y="248" width="214" height="58" rx="10" fill="${isFat ? "#fffbeb" : "#ffffff"}" stroke="${isFat ? "#d97706" : "#cbd5e1"}" stroke-width="${isFat ? "2.4" : "1.6"}"/>
+            <text x="401" y="271" text-anchor="middle" font-size="11" font-weight="800" fill="${isFat ? "#92400e" : "#0f172a"}">4. Fat &amp; Muscle</text>
+            <text x="401" y="289" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isFat ? "#b45309" : "#64748b"}">Protein &amp; energy mobilization (fever)</text>
           </g>
         `;
 
