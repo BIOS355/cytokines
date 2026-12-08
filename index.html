@@ -1583,53 +1583,53 @@
          ==================================================================== */
       let t1ActiveMode = "autocrine";
 
-      function renderT1ModesSvg() {
-        const layer = document.getElementById("t1ModesSvgLayer");
-        const isAuto = t1ActiveMode === "autocrine";
-        const isPara = t1ActiveMode === "paracrine";
-        const isEndo = t1ActiveMode === "endocrine";
+     function renderT1ModesSvg() {
+  const layer = document.getElementById("t1ModesSvgLayer");
+  const isAuto = t1ActiveMode === "autocrine";
+  const isPara = t1ActiveMode === "paracrine";
+  const isEndo = t1ActiveMode === "endocrine";
 
-        layer.innerHTML = `
-          <rect x="10" y="10" width="465" height="198" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
-          <text x="24" y="30" font-size="10.5" font-weight="800" fill="#0f766e" letter-spacing="0.05em">PERIPHERAL TISSUE (E.G., DERMIS)</text>
+  layer.innerHTML = `
+    <rect x="10" y="10" width="465" height="198" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+    <text x="24" y="30" font-size="10.5" font-weight="800" fill="#0f766e" letter-spacing="0.05em">PERIPHERAL TISSUE (E.G., DERMIS)</text>
 
-          <circle cx="135" cy="118" r="36" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
-          <circle cx="135" cy="118" r="15" fill="#6366f1" opacity="0.8"/>
-          <text x="135" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Producing Cell</text>
+    <circle cx="135" cy="112" r="36" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+    <circle cx="135" cy="112" r="15" fill="#6366f1" opacity="0.8"/>
+    <text x="135" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Producing Cell</text>
 
-          <path d="M 104 94 C 54 64, 54 166, 102 140"
-                fill="none" stroke="${isAuto ? "#0d9488" : "#cbd5e1"}" stroke-width="${isAuto ? "3.2" : "1.8"}"
-                marker-end="url(#t1ModeArrowTeal)" class="${isAuto ? "signal-flow" : ""}"/>
-          <rect x="20" y="44" width="90" height="24" rx="12" fill="${isAuto ? "#0d9488" : "#ffffff"}" stroke="#0d9488" stroke-width="1.5"/>
-          <text x="65" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="${isAuto ? "#ffffff" : "#0f766e"}">Autocrine</text>
+    <path d="M 104 88 C 54 58, 54 160, 102 134"
+          fill="none" stroke="${isAuto ? "#0d9488" : "#cbd5e1"}" stroke-width="${isAuto ? "3.2" : "1.8"}"
+          marker-end="url(#t1ModeArrowTeal)" class="${isAuto ? "signal-flow" : ""}"/>
+    <rect x="20" y="44" width="90" height="24" rx="12" fill="${isAuto ? "#0d9488" : "#ffffff"}" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="65" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="${isAuto ? "#ffffff" : "#0f766e"}">Autocrine</text>
 
-          <circle cx="365" cy="118" r="34" fill="${isPara ? "#d1fae5" : "#f1f5f9"}" stroke="${isPara ? "#059669" : "#94a3b8"}" stroke-width="2.5"/>
-          <circle cx="365" cy="118" r="14" fill="${isPara ? "#10b981" : "#94a3b8"}" opacity="0.8"/>
-          <text x="365" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Adjacent Cell</text>
+    <circle cx="365" cy="112" r="34" fill="${isPara ? "#d1fae5" : "#f1f5f9"}" stroke="${isPara ? "#059669" : "#94a3b8"}" stroke-width="2.5"/>
+    <circle cx="365" cy="112" r="14" fill="${isPara ? "#10b981" : "#94a3b8"}" opacity="0.8"/>
+    <text x="365" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Adjacent Cell</text>
 
-          <line x1="176" y1="118" x2="324" y2="118"
-                stroke="${isPara ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isPara ? "3.2" : "1.8"}"
-                marker-end="url(#t1ModeArrowIndigo)" class="${isPara ? "signal-flow" : ""}"/>
-          <rect x="205" y="88" width="90" height="24" rx="12" fill="${isPara ? "#4f46e5" : "#ffffff"}" stroke="#4f46e5" stroke-width="1.5"/>
-          <text x="250" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="${isPara ? "#ffffff" : "#3730a3"}">Paracrine</text>
+    <line x1="176" y1="112" x2="324" y2="112"
+          stroke="${isPara ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isPara ? "3.2" : "1.8"}"
+          marker-end="url(#t1ModeArrowIndigo)" class="${isPara ? "signal-flow" : ""}"/>
+    <rect x="205" y="82" width="90" height="24" rx="12" fill="${isPara ? "#4f46e5" : "#ffffff"}" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="250" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="${isPara ? "#ffffff" : "#3730a3"}">Paracrine</text>
 
-          <rect x="490" y="10" width="260" height="198" rx="12" fill="${isEndo ? "#fff1f2" : "#f8fafc"}" stroke="${isEndo ? "#fb7185" : "#cbd5e1"}" stroke-width="1.8"/>
-          <text x="620" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c" letter-spacing="0.05em">BLOODSTREAM &rarr; DISTANT TARGET</text>
+    <rect x="490" y="10" width="260" height="198" rx="12" fill="${isEndo ? "#fff1f2" : "#f8fafc"}" stroke="${isEndo ? "#fb7185" : "#cbd5e1"}" stroke-width="1.8"/>
+    <text x="620" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c" letter-spacing="0.05em">BLOODSTREAM &rarr; DISTANT TARGET</text>
 
-          <rect x="490" y="92" width="145" height="46" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.5"/>
-          <text x="562" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Circulation</text>
+    <rect x="490" y="92" width="145" height="46" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="562" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Circulation</text>
 
-          <circle cx="690" cy="115" r="36" fill="${isEndo ? "#ffe4e6" : "#f1f5f9"}" stroke="${isEndo ? "#e11d48" : "#94a3b8"}" stroke-width="2.5"/>
-          <circle cx="690" cy="115" r="14" fill="${isEndo ? "#e11d48" : "#94a3b8"}" opacity="0.8"/>
-          <text x="690" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Distant Cell</text>
+    <circle cx="690" cy="112" r="36" fill="${isEndo ? "#ffe4e6" : "#f1f5f9"}" stroke="${isEndo ? "#e11d48" : "#94a3b8"}" stroke-width="2.5"/>
+    <circle cx="690" cy="112" r="14" fill="${isEndo ? "#e11d48" : "#94a3b8"}" opacity="0.8"/>
+    <text x="690" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Distant Cell</text>
 
-          <path d="M 164 144 Q 290 202 485 122 L 648 115"
-                fill="none" stroke="${isEndo ? "#e11d48" : "#cbd5e1"}" stroke-width="${isEndo ? "3.2" : "1.8"}"
-                marker-end="url(#t1ModeArrowRose)" class="${isEndo ? "signal-flow" : ""}"/>
-          <rect x="515" y="54" width="94" height="24" rx="12" fill="${isEndo ? "#e11d48" : "#ffffff"}" stroke="#e11d48" stroke-width="1.5"/>
-          <text x="562" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="${isEndo ? "#ffffff" : "#be123c"}">Endocrine</text>
-        `;
-      }
+    <path d="M 162 134 C 215 202, 415 202, 488 126 L 652 122"
+          fill="none" stroke="${isEndo ? "#e11d48" : "#cbd5e1"}" stroke-width="${isEndo ? "3.2" : "1.8"}"
+          marker-end="url(#t1ModeArrowRose)" class="${isEndo ? "signal-flow" : ""}"/>
+    <rect x="515" y="54" width="94" height="24" rx="12" fill="${isEndo ? "#e11d48" : "#ffffff"}" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="562" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="${isEndo ? "#ffffff" : "#be123c"}">Endocrine</text>
+  `;
+}
 
       document.querySelectorAll("#t1ActionModeCards .mode-card").forEach((card) => {
         card.addEventListener("click", () => {
