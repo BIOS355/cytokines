@@ -1033,24 +1033,13 @@
 
             <div id="t1FamChallengePanel" style="display:none;">
               <div style="padding:0.8rem 1rem; background:var(--indigo-50); border:1px solid var(--indigo-100); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-                <span style="font-size:0.85rem; color:var(--navy-800);"><strong style="color:var(--indigo-700);">Challenge:</strong> Match the selected cytokine group to its member count, representative cytokines, receptor/structure, and core mechanism.</span>
+                <span style="font-size:0.85rem; color:var(--navy-800);"><strong style="color:var(--indigo-700);">Challenge:</strong> Match the selected cytokine group to its representative cytokines, receptor/structure, and core mechanism.</span>
                 <button id="t1BtnRandomFam" class="btn btn-sm btn-navy" type="button">Random Group</button>
               </div>
 
               <div class="challenge-grid">
                 <div class="field-group">
-                  <label for="t1SelFamSize">1. Family Size / Classification</label>
-                  <select id="t1SelFamSize">
-                    <option value="">-- Select Size / Classification --</option>
-                    <option value="Contains at least 11 members">Contains at least 11 members</option>
-                    <option value="Superfamily of growth factors and immune interleukins">Superfamily of growth factors and immune interleukins</option>
-                    <option value="Contains more than 17 members">Contains more than 17 members</option>
-                    <option value="Contains more than 20 members">Contains more than 20 members</option>
-                    <option value="Contains more than 50 members (CC & CXC subfamilies)">Contains more than 50 members (CC &amp; CXC subfamilies)</option>
-                  </select>
-                </div>
-                <div class="field-group">
-                  <label for="t1SelFamMembers">2. Representative Members</label>
+                  <label for="t1SelFamMembers">1. Representative Members</label>
                   <select id="t1SelFamMembers">
                     <option value="">-- Select Representative Members --</option>
                     <option value="IL-1β, IL-18, IL-33 (exception: IL-1α)">IL-1&beta;, IL-18, IL-33 (exception: IL-1&alpha;)</option>
@@ -1222,70 +1211,6 @@
         </div>
 
         <div id="t2LipidStatusBox" class="notes-box"></div>
-      </div>
-
-      <!-- 3. Chemokine Table & 4-Phase Leukocyte Extravasation Explorer -->
-      <div class="card" style="margin-bottom:0;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Leukocyte Extravasation (4 Phases) &amp; Chemokine Reference</h2>
-            <p class="card-desc">Cytokines activate endothelial cells and increase vascular permeability, while chemokines act as chemoattractants and induce expression of adhesion molecules.</p>
-          </div>
-          <span class="pill pill-indigo">4 Phases</span>
-        </div>
-
-        <div class="svg-stage">
-          <svg id="t2ExtravSvg" class="diagram-svg" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4 Phases of Leukocyte Extravasation">
-            <defs>
-              <marker id="t2ExtArrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
-              </marker>
-            </defs>
-            <g id="t2ExtravSvgLayer"></g>
-          </svg>
-        </div>
-
-        <div class="stepper-controls">
-          <button id="t2BtnExtPrev" class="btn btn-sm" type="button">&larr; Previous Phase</button>
-          <div class="step-dots" id="t2ExtStepDots">
-            <button class="step-dot active" data-step="0" type="button">1</button>
-            <button class="step-dot" data-step="1" type="button">2</button>
-            <button class="step-dot" data-step="2" type="button">3</button>
-            <button class="step-dot" data-step="3" type="button">4</button>
-          </div>
-          <button id="t2BtnExtNext" class="btn btn-sm btn-primary" type="button">Next Phase &rarr;</button>
-        </div>
-
-        <div id="t2ExtPhaseNotes" class="notes-box teal" style="margin-bottom:1.25rem;"></div>
-
-        <!-- Chemokine Filter & Table -->
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; padding-top:1rem; border-top:1px solid var(--border-light);">
-          <div>
-            <h3 style="font-size:0.98rem; font-weight:800; color:var(--navy-900);">Chemokine Family Reference Table (&gt;50 Members)</h3>
-            <p style="font-size:0.82rem; color:var(--slate-600);">Binding to chemokine GPCRs triggers cytoskeletal rearrangement. Classified by cysteine spacing: <strong>CC</strong> (two adjacent cysteines) vs. <strong>CXC</strong> (cysteines separated by another amino acid).</p>
-          </div>
-          <div class="segmented" id="t2ChemokineFilterGroup">
-            <button class="active" data-filter="all" type="button">All (8)</button>
-            <button data-filter="CXC" type="button">CXC Subfamily</button>
-            <button data-filter="CC" type="button">CC Subfamily</button>
-            <button data-filter="CX3C" type="button">CX3C</button>
-          </div>
-        </div>
-
-        <div class="chemokine-table-wrap">
-          <table class="chemokine-table">
-            <thead>
-              <tr>
-                <th>Chemokine</th>
-                <th>Produced By</th>
-                <th>Receptors</th>
-                <th>Cells Attracted</th>
-                <th>Major Effects</th>
-              </tr>
-            </thead>
-            <tbody id="t2ChemokineTableBody"></tbody>
-          </table>
-        </div>
       </div>
 
     </section>
@@ -1839,7 +1764,7 @@
           document.getElementById("t1FamScoreBadge").style.display = "none";
           document.getElementById("t1FamNotesBox").innerHTML = `<ul>${fam.notes.map((n) => `<li>${n}</li>`).join("")}</ul>`;
         } else {
-          document.getElementById("t1FamStageMeta").textContent = "Select the 4 matching attributes for this cytokine family";
+          document.getElementById("t1FamStageMeta").textContent = "Select the 3 matching attributes for this cytokine family";
           badge.style.display = "none";
           document.getElementById("t1FamStudyPanel").style.display = "none";
           document.getElementById("t1FamChallengePanel").style.display = "block";
@@ -1850,7 +1775,6 @@
       }
 
       function clearT1FamForm() {
-        document.getElementById("t1SelFamSize").value = "";
         document.getElementById("t1SelFamMembers").value = "";
         document.getElementById("t1SelFamReceptor").value = "";
         document.getElementById("t1SelFamEffect").value = "";
@@ -1885,21 +1809,19 @@
 
       document.getElementById("t1BtnCheckFam").addEventListener("click", () => {
         const fam = cytokineFamilies.find((x) => x.id === t1ActiveFamId);
-        const s1 = document.getElementById("t1SelFamSize").value;
         const s2 = document.getElementById("t1SelFamMembers").value;
         const s3 = document.getElementById("t1SelFamReceptor").value;
         const s4 = document.getElementById("t1SelFamEffect").value;
         const fb = document.getElementById("t1FamFeedback");
 
-        if (!s1 || !s2 || !s3 || !s4) {
+        if (!s2 || !s3 || !s4) {
           fb.className = "feedback-banner show error";
-          fb.textContent = "Please complete all 4 fields before checking.";
+          fb.textContent = "Please complete all 3 fields before checking.";
           return;
         }
 
         t1FamAttempts++;
         const wrongs = [];
-        if (s1 !== fam.size) wrongs.push(`Size (${fam.size})`);
         if (s2 !== fam.members) wrongs.push(`Members (${fam.members})`);
         if (s3 !== fam.receptor) wrongs.push(`Receptor (${fam.receptor})`);
         if (s4 !== fam.effect) wrongs.push(`Property (${fam.effect})`);
@@ -1907,7 +1829,7 @@
         if (wrongs.length === 0) {
           t1FamScore++;
           fb.className = "feedback-banner show success";
-          fb.innerHTML = `<strong>Correct!</strong> All 4 properties match <strong>${fam.name}</strong>.`;
+          fb.innerHTML = `<strong>Correct!</strong> All 3 properties match <strong>${fam.name}</strong>.`;
         } else {
           fb.className = "feedback-banner show error";
           fb.innerHTML = `<strong>Review needed:</strong> ${wrongs.join(" &bull; ")}.`;
@@ -2338,56 +2260,7 @@
       document.getElementById("t2BtnToggleGluco").addEventListener("click", () => { t2GlucoOn = !t2GlucoOn; renderT2LipidLab(); });
       document.getElementById("t2BtnToggleNsaid").addEventListener("click", () => { t2NsaidOn = !t2NsaidOn; renderT2LipidLab(); });
 
-      /* ====================================================================
-         TAB 2C: EXTRAVASATION STEPPER & CHEMOKINE TABLE
-         ==================================================================== */
-      let t2ExtIdx = 0;
-      function renderT2Extrav() {
-        const ph = extravPhases[t2ExtIdx];
-        document.getElementById("t2ExtPhaseNotes").innerHTML = `<strong>${ph.title}:</strong> ${ph.desc}`;
-        document.getElementById("t2BtnExtPrev").disabled = t2ExtIdx === 0;
-        document.getElementById("t2BtnExtNext").disabled = t2ExtIdx === 3;
-        document.querySelectorAll("#t2ExtStepDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t2ExtIdx));
-        document.getElementById("t2ExtravSvgLayer").innerHTML = buildExtravSvg(t2ExtIdx, "t2ExtArrowTeal");
-      }
-      document.getElementById("t2BtnExtPrev").addEventListener("click", () => { if (t2ExtIdx > 0) { t2ExtIdx--; renderT2Extrav(); } });
-      document.getElementById("t2BtnExtNext").addEventListener("click", () => { if (t2ExtIdx < 3) { t2ExtIdx++; renderT2Extrav(); } });
-      document.querySelectorAll("#t2ExtStepDots .step-dot").forEach((d) => {
-        d.addEventListener("click", () => { t2ExtIdx = Number(d.getAttribute("data-step")); renderT2Extrav(); });
-      });
-
-      const chemokineRows = [
-        { sub: "CXC", name: "CXCL8 (IL-8)", producers: "Monocytes, Macrophages, Fibroblasts, Epithelial cells, Endothelial cells, Platelets", receptors: "CXCR1, CXCR2", attracted: "Neutrophils, Naive T cells", effects: "Mobilizes, activates, and degranulates neutrophils; Angiogenesis" },
-        { sub: "CXC", name: "CXCL7 (PBP, β-TG, NAP-2)", producers: "Platelets", receptors: "CXCR2", attracted: "Neutrophils", effects: "Activates neutrophils; Clot resorption; Angiogenesis" },
-        { sub: "CXC", name: "CXCL1 (GROα), CXCL2 (GROβ), CXCL3 (GROγ)", producers: "Monocytes, Fibroblasts, Endothelium", receptors: "CXCR2", attracted: "Neutrophils, Naive T cells, Fibroblasts", effects: "Activates neutrophils; Fibroplasia; Angiogenesis" },
-        { sub: "CC", name: "CCL3 (MIP-1α)", producers: "Monocytes, T cells, Mast cells, Fibroblasts", receptors: "CCR1, 3, 5", attracted: "Monocytes, NK and T cells, Basophils, Dendritic cells", effects: "Competes with HIV-1; Antiviral defense; Promotes TH1 immunity" },
-        { sub: "CC", name: "CCL4 (MIP-1β)", producers: "Monocytes, Macrophages, Neutrophils, Endothelium", receptors: "CCR1, 3, 5", attracted: "Monocytes, NK and T cells, Dendritic cells", effects: "Competes with HIV-1" },
-        { sub: "CC", name: "CCL2 (MCP-1)", producers: "Monocytes, Macrophages, Fibroblasts, Keratinocytes", receptors: "CCR2B", attracted: "Monocytes, NK and T cells, Basophils, Dendritic cells", effects: "Activates macrophages; Basophil histamine release; Promotes TH2 immunity" },
-        { sub: "CC", name: "CCL5 (RANTES)", producers: "T cells, Endothelium, Platelets", receptors: "CCR1, 3, 5", attracted: "Monocytes, NK and T cells, Basophils, Eosinophils, Dendritic cells", effects: "Degranulates basophils; Activates T cells; Chronic inflammation" },
-        { sub: "CX3C", name: "CX3CL1 (Fractalkine)", producers: "Monocytes, Endothelium, Microglial cells", receptors: "CX3CR1", attracted: "Monocytes, T cells", effects: "Leukocyte–endothelial adhesion; Brain inflammation" }
-      ];
-
-      function renderT2ChemokineTable(filter) {
-        const tbody = document.getElementById("t2ChemokineTableBody");
-        const list = filter === "all" ? chemokineRows : chemokineRows.filter((r) => r.sub === filter);
-        tbody.innerHTML = list.map((r) => `
-          <tr>
-            <td><strong>${r.name}</strong><br><span class="pill pill-slate" style="margin-top:0.2rem;">${r.sub}</span></td>
-            <td>${r.producers}</td>
-            <td><strong>${r.receptors}</strong></td>
-            <td>${r.attracted}</td>
-            <td>${r.effects}</td>
-          </tr>`).join("");
-      }
-
-      document.querySelectorAll("#t2ChemokineFilterGroup button").forEach((b) => {
-        b.addEventListener("click", () => {
-          document.querySelectorAll("#t2ChemokineFilterGroup button").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          renderT2ChemokineTable(b.getAttribute("data-filter"));
-        });
-      });
-
+     
       /* ====================================================================
          TAB 3: UNIFIED 5-PATHWAY SIMULATOR
          ==================================================================== */
@@ -3059,8 +2932,6 @@
       renderT1Signaling();
       renderT2Macro();
       renderT2LipidLab();
-      renderT2Extrav();
-      renderT2ChemokineTable("all");
       renderT3Jak();
       renderT3Gpcr();
       renderT3Ext();
