@@ -994,11 +994,7 @@
           </div>
         </div>
 
-        <div class="notes-box">
-          <strong>Nomenclature Note:</strong> The term <strong>Interleukin (IL)</strong> was introduced to allow standardization (originally defined as molecules secreted by and acting on leukocytes), <strong>but it failed</strong> because cytokines are secreted by and act on both immune and non-immune cells, and are grouped into <strong>5 structural/functional groups</strong>.
-        </div>
-      </div>
-
+        
       <!-- 2. The 5 Cytokine Groups: Explorer & Challenge Mode -->
       <div class="card">
         <div class="card-header">
@@ -1048,18 +1044,7 @@
                     <option value="IFN-α, IFN-β, IFN-γ, IFN-λ">IFN-&alpha;, IFN-&beta;, IFN-&gamma;, IFN-&lambda;</option>
                     <option value="CXCL8 (IL-8), CCL2 (MCP-1), CCL5 (RANTES), CX3CL1">CXCL8 (IL-8), CCL2 (MCP-1), CCL5 (RANTES), CX3CL1</option>
                   </select>
-                </div>
-                <div class="field-group">
-                  <label for="t1SelFamReceptor">3. Receptor / Structural Feature</label>
-                  <select id="t1SelFamReceptor">
-                    <option value="">-- Select Receptor / Structure --</option>
-                    <option value="Receptors have TIR domains (Toll-IL-1 Receptors) → NF-κB pathway">Receptors have TIR domains (Toll-IL-1 Receptors) &rarr; NF-&kappa;B pathway</option>
-                    <option value="Multi-chain cytokine receptors signaling via JAK-STAT">Multi-chain cytokine receptors signaling via JAK-STAT</option>
-                    <option value="Receptors expressed on most cell types (immune and non-immune)">Receptors expressed on most cell types (immune and non-immune)</option>
-                    <option value="Type I, II, and III interferon receptors (JAK-STAT)">Type I, II, and III interferon receptors (JAK-STAT)</option>
-                    <option value="G protein-coupled receptors (GPCRs); CC vs CXC cysteine motifs">G protein-coupled receptors (GPCRs); CC vs CXC cysteine motifs</option>
-                  </select>
-                </div>
+                </div>                
                 <div class="field-group">
                   <label for="t1SelFamEffect">4. Defining Biological Property</label>
                   <select id="t1SelFamEffect">
@@ -1158,7 +1143,6 @@
         <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border-light);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
             <h3 style="font-size:0.98rem; font-weight:800; color:var(--navy-900);">Systemic Effects of Endogenous Pyrogens (TNF-&alpha;, IL-1&beta;, IL-6) &amp; Acute-Phase Response</h3>
-            <span class="pill pill-amber">PGE2 &rarr; Fever &amp; Acute Phase</span>
           </div>
           <div class="organ-grid">
             <div class="organ-card">
@@ -1167,7 +1151,7 @@
               <ul style="margin-left:1rem; margin-top:0.3rem;">
                 <li><strong>C-reactive protein (CRP):</strong> binds phosphocholine on bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates <strong>C1q</strong> complement cascade.</li>
                 <li><strong>Mannose-binding lectin (MBL):</strong> always produced at low level; increased upon stimulation &rarr; complement &amp; opsonization.</li>
-                <li><strong>Serum amyloid protein</strong>, <strong>fibrinogen</strong>, <strong>SP-A</strong>, and <strong>SP-D</strong>.</li>
+                <li><strong>fibrinogen</strong></li>
               </ul>
             </div>
             <div class="organ-card">
@@ -1446,11 +1430,11 @@
         <div id="t4NetNotes" class="notes-box"></div>
       </div>
 
-      <!-- 2. Corticosteroids Mechanism Panel (Ordonez et al. 2020) -->
+      <!-- 2. Corticosteroids Mechanism Panel -->
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Corticosteroids Mechanism Panel (Ordonez et al. 2020)</h2>
+            <h2 class="card-title">Corticosteroids Mechanism Panel</h2>
             <p class="card-desc">Corticosteroids reduce inflammation by increasing anti-inflammatory <strong>IL-10</strong> while suppressing pro-inflammatory cytokines and inducing immune cell apoptosis.</p>
           </div>
           <span class="pill pill-rose">IL-10 &harr; Pro-Inflammatory Antagonism</span>
@@ -1481,27 +1465,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 3. Interactive JAK Inhibitor (Jakinib) Simulator -->
-      <div class="card" style="margin-bottom:0;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Interactive JAK Inhibitor (Jakinib) Simulator</h2>
-            <p class="card-desc">Select any of the 8 approved Jakinibs from Lecture 1.8 to see its targeted JAKs, clinical indication, and which cytokine receptor groups are blocked vs. spared.</p>
-          </div>
-          <span id="t4JakTargetBadge" class="pill pill-rose">Targets: Jak1 / Jak2</span>
-        </div>
-
-        <div class="jakinib-grid" id="t4JakinibGrid"></div>
-
-        <div id="t4JakinibSummary" class="notes-box amber" style="margin-top:0; margin-bottom:0.9rem;"></div>
-
-        <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--slate-600);">
-          5 Cytokine Receptor JAK Pairings (Red = Blocked by Selected Jakinib &bull; Neutral = Spared)
-        </div>
-        <div class="jak-group-grid" id="t4JakGroupGrid"></div>
-      </div>
-
     </section>
 
     <!-- ====================================================================
@@ -2146,7 +2109,7 @@
         tnfa: {
           badge: "TNF-α", pillClass: "pill-amber",
           local: ["Activates vascular endothelium and increases vascular permeability, which leads to increased entry of IgG, complement, and cells to tissues and increased fluid drainage to lymph nodes"],
-          systemic: ["Fever (endogenous pyrogen)", "Mobilization of metabolites", "Shock"]
+          systemic: ["Fever (endogenous pyrogen)"]
         },
         il6: {
           badge: "IL-6", pillClass: "pill-indigo",
@@ -2161,7 +2124,7 @@
         il12: {
           badge: "IL-12", pillClass: "pill-emerald",
           local: ["Activates NK cells", "Induces the differentiation of CD4 T cells into TH1 cells"],
-          systemic: ["Bridges innate NK activation and adaptive TH1 cellular immunity"]
+          systemic: ["Activates NK cells", "Induces the differentiation of CD4 T cells into TH1 cells"]
         }
       };
 
