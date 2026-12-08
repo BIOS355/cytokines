@@ -993,6 +993,7 @@
             <p style="font-size:0.83rem; color:var(--slate-600); margin-top:0.3rem;">They affect the behavior of <strong>distant cells</strong>; they circulate in the <strong>blood</strong> to reach distal locations.</p>
           </div>
         </div>
+        </div>
 
         
       <!-- 2. The 5 Cytokine Groups: Explorer & Challenge Mode -->
@@ -1029,7 +1030,7 @@
 
             <div id="t1FamChallengePanel" style="display:none;">
               <div style="padding:0.8rem 1rem; background:var(--indigo-50); border:1px solid var(--indigo-100); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-                <span style="font-size:0.85rem; color:var(--navy-800);"><strong style="color:var(--indigo-700);">Challenge:</strong> Match the selected cytokine group to its representative cytokines, receptor/structure, and core mechanism.</span>
+                <span style="font-size:0.85rem; color:var(--navy-800);"><strong style="color:var(--indigo-700);">Challenge:</strong> Match the selected cytokine group to its representative cytokines and core mechanism.</span>
                 <button id="t1BtnRandomFam" class="btn btn-sm btn-navy" type="button">Random Group</button>
               </div>
 
@@ -1046,7 +1047,7 @@
                   </select>
                 </div>                
                 <div class="field-group">
-                  <label for="t1SelFamEffect">4. Defining Biological Property</label>
+                  <label for="t1SelFamEffect">2. Defining Biological Property</label>
                   <select id="t1SelFamEffect">
                     <option value="">-- Select Defining Property --</option>
                     <option value="Most produced in inactive form and require cleavage (exception: IL-1α)">Most produced in inactive form and require cleavage (exception: IL-1&alpha;)</option>
@@ -1151,7 +1152,6 @@
               <ul style="margin-left:1rem; margin-top:0.3rem;">
                 <li><strong>C-reactive protein (CRP):</strong> binds phosphocholine on bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates <strong>C1q</strong> complement cascade.</li>
                 <li><strong>Mannose-binding lectin (MBL):</strong> always produced at low level; increased upon stimulation &rarr; complement &amp; opsonization.</li>
-                <li><strong>fibrinogen</strong></li>
               </ul>
             </div>
             <div class="organ-card">
@@ -1224,7 +1224,7 @@
         <div id="t3Sim-jakstat" class="t3-sim-pane">
           <div class="status-badge-row">
             <span id="t3JakStepBadge" class="pill pill-indigo">Step 1 of 4</span>
-            <span class="pill pill-slate">Lecture 1.7 &bull; STAT1–4, 5a, 5b, 6</span>
+            <span class="pill pill-slate">STAT1–4, 5a, 5b, 6</span>
           </div>
           <div class="svg-stage">
             <svg class="diagram-svg" viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JAK-STAT Cascade Simulator">
@@ -1257,7 +1257,7 @@
         <div id="t3Sim-gpcr" class="t3-sim-pane" style="display:none;">
           <div class="status-badge-row">
             <span id="t3GpcrStepBadge" class="pill pill-teal">Step 1 of 4</span>
-            <span class="pill pill-slate">Lecture 1.7 &bull; Rac, Rho, Cdc42 &bull; HIV-1 (CCR5/CXCR4)</span>
+            <span class="pill pill-slate">Rac, Rho, Cdc42 &bull; HIV-1 (CCR5/CXCR4)</span>
           </div>
           <div class="svg-stage">
             <svg class="diagram-svg" viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chemokine GPCR Simulator">
@@ -1290,7 +1290,7 @@
         <div id="t3Sim-extravasation" class="t3-sim-pane" style="display:none;">
           <div class="status-badge-row">
             <span id="t3ExtStepBadge" class="pill pill-rose">Phase 1 of 4: Rolling Adhesion</span>
-            <span class="pill pill-slate">Lecture 1.7 &bull; E-selectin &rarr; LFA-1/ICAM-1 &rarr; CD31 &rarr; CXCL8</span>
+            <span class="pill pill-slate">E-selectin &rarr; LFA-1/ICAM-1 &rarr; CD31 &rarr; CXCL8</span>
           </div>
           <div class="svg-stage">
             <svg class="diagram-svg" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leukocyte Extravasation Simulator">
@@ -1727,7 +1727,7 @@
           document.getElementById("t1FamScoreBadge").style.display = "none";
           document.getElementById("t1FamNotesBox").innerHTML = `<ul>${fam.notes.map((n) => `<li>${n}</li>`).join("")}</ul>`;
         } else {
-          document.getElementById("t1FamStageMeta").textContent = "Select the 3 matching attributes for this cytokine family";
+          document.getElementById("t1FamStageMeta").textContent = "Select the 2 matching attributes for this cytokine family";
           badge.style.display = "none";
           document.getElementById("t1FamStudyPanel").style.display = "none";
           document.getElementById("t1FamChallengePanel").style.display = "block";
@@ -1739,7 +1739,6 @@
 
       function clearT1FamForm() {
         document.getElementById("t1SelFamMembers").value = "";
-        document.getElementById("t1SelFamReceptor").value = "";
         document.getElementById("t1SelFamEffect").value = "";
         const fb = document.getElementById("t1FamFeedback");
         fb.className = "feedback-banner";
@@ -1770,29 +1769,26 @@
         renderT1FamilyExplorer();
       });
 
-      document.getElementById("t1BtnCheckFam").addEventListener("click", () => {
-        const fam = cytokineFamilies.find((x) => x.id === t1ActiveFamId);
-        const s2 = document.getElementById("t1SelFamMembers").value;
-        const s3 = document.getElementById("t1SelFamReceptor").value;
-        const s4 = document.getElementById("t1SelFamEffect").value;
-        const fb = document.getElementById("t1FamFeedback");
+      const fam = cytokineFamilies.find((x) => x.id === t1ActiveFamId);
+const s2 = document.getElementById("t1SelFamMembers").value;
+const s4 = document.getElementById("t1SelFamEffect").value;
+const fb = document.getElementById("t1FamFeedback");
 
-        if (!s2 || !s3 || !s4) {
-          fb.className = "feedback-banner show error";
-          fb.textContent = "Please complete all 3 fields before checking.";
-          return;
-        }
+if (!s2 || !s4) {
+  fb.className = "feedback-banner show error";
+  fb.textContent = "Please complete both fields before checking.";
+  return;
+}
 
-        t1FamAttempts++;
-        const wrongs = [];
-        if (s2 !== fam.members) wrongs.push(`Members (${fam.members})`);
-        if (s3 !== fam.receptor) wrongs.push(`Receptor (${fam.receptor})`);
-        if (s4 !== fam.effect) wrongs.push(`Property (${fam.effect})`);
+t1FamAttempts++;
+const wrongs = [];
+if (s2 !== fam.members) wrongs.push(`Members (${fam.members})`);
+if (s4 !== fam.effect) wrongs.push(`Property (${fam.effect})`);
 
-        if (wrongs.length === 0) {
-          t1FamScore++;
-          fb.className = "feedback-banner show success";
-          fb.innerHTML = `<strong>Correct!</strong> All 3 properties match <strong>${fam.name}</strong>.`;
+if (wrongs.length === 0) {
+  t1FamScore++;
+  fb.className = "feedback-banner show success";
+  fb.innerHTML = `<strong>Correct!</strong> Both properties match <strong>${fam.name}</strong>.`;
         } else {
           fb.className = "feedback-banner show error";
           fb.innerHTML = `<strong>Review needed:</strong> ${wrongs.join(" &bull; ")}.`;
@@ -2614,58 +2610,7 @@
         b.addEventListener("click", () => { t4ActiveNet = b.getAttribute("data-net"); renderT4Net(); });
       });
 
-      // Jakinib Simulator
-      const jakinibs = [
-        { name: "Ruxolitinib", jaks: ["Jak1", "Jak2"], label: "Jak1 / Jak2", indication: "Myelofibrosis, polycythemia vera" },
-        { name: "Tofacitinib", jaks: ["Jak1", "Jak3"], label: "Jak1 / Jak3", indication: "Rheumatoid arthritis, psoriatic arthritis" },
-        { name: "Oclacitinib", jaks: ["Jak1"], label: "Jak1", indication: "Pruritus, atopic dermatitis (dogs)" },
-        { name: "Baricitinib", jaks: ["Jak1", "Jak2"], label: "Jak1 / Jak2", indication: "Rheumatoid arthritis" },
-        { name: "Fedratinib", jaks: ["Jak2"], label: "Jak2", indication: "Myelofibrosis" },
-        { name: "Upadacitinib", jaks: ["Jak1"], label: "Jak1", indication: "Rheumatoid arthritis" },
-        { name: "Filgotinib", jaks: ["Jak1"], label: "Jak1", indication: "Rheumatoid arthritis (EU/Japan)" },
-        { name: "Peficitinib", jaks: ["Jak3"], label: "Jak3", indication: "Rheumatoid arthritis (Japan)" }
-      ];
-
-      const jakGroups = [
-        { jaksUsed: "Jak2", req: ["Jak2"], cytokines: "EPO, TPO, GH, GM-CSF, IL-3, IL-5" },
-        { jaksUsed: "Jak1 + Jak2", req: ["Jak1", "Jak2"], cytokines: "IL-6, IFN-γ" },
-        { jaksUsed: "Jak1 + Jak3", req: ["Jak1", "Jak3"], cytokines: "IL-2, IL-4, IL-7, IL-9, IL-15, IL-21" },
-        { jaksUsed: "Jak1 + Tyk2", req: ["Jak1", "Tyk2"], cytokines: "IFN-α/β, Type III interferons" },
-        { jaksUsed: "Jak2 + Tyk2", req: ["Jak2", "Tyk2"], cytokines: "IL-12, IL-23" }
-      ];
-
-      let t4JakinibIdx = 0;
-      function renderT4Jakinibs() {
-        const drug = jakinibs[t4JakinibIdx];
-        const grid = document.getElementById("t4JakinibGrid");
-        grid.innerHTML = "";
-        jakinibs.forEach((j, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "jakinib-btn" + (idx === t4JakinibIdx ? " active" : "");
-          btn.innerHTML = `<strong style="font-size:0.86rem;">${j.name}</strong><div style="font-size:0.73rem; opacity:0.82;">${j.label}</div>`;
-          btn.addEventListener("click", () => { t4JakinibIdx = idx; renderT4Jakinibs(); });
-          grid.appendChild(btn);
-        });
-
-        document.getElementById("t4JakTargetBadge").textContent = `Targets: ${drug.label}`;
-        document.getElementById("t4JakinibSummary").innerHTML = `
-          <strong>${drug.name}</strong> targets <strong>${drug.label}</strong> (Approved indication: <em>${drug.indication}</em>).
-          <br><strong>Clinical Caveat:</strong> Because different cytokine receptors share JAK subunits, a potential problem with JAK inhibitors is their <strong>off-target impact on multiple cytokines</strong>.
-        `;
-
-        document.getElementById("t4JakGroupGrid").innerHTML = jakGroups.map((g) => {
-          const isBlocked = g.req.some((r) => drug.jaks.includes(r));
-          return `
-            <div class="jak-group-card ${isBlocked ? "blocked" : ""}">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
-                <strong style="color:var(--navy-900);">${g.jaksUsed}</strong>
-                <span class="pill ${isBlocked ? "pill-rose" : "pill-slate"}">${isBlocked ? "Blocked" : "Spared"}</span>
-              </div>
-              <div style="color:var(--navy-800); font-weight:600;">${g.cytokines}</div>
-            </div>`;
-        }).join("");
-      }
+      
 
       /* ====================================================================
          TAB 5: 16-QUESTION FILTERABLE SELF-ASSESSMENT QUIZ
@@ -2909,7 +2854,6 @@
       renderT3Lipid();
       renderT3Ifn();
       renderT4Net();
-      renderT4Jakinibs();
       resetT5Quiz();
     })();
   </script>
