@@ -1922,13 +1922,16 @@
           <text x="${rightX + 32}" y="122" text-anchor="start" font-size="10.5" font-weight="800" fill="#0f766e">JAK</text>
         `;
 
+        const inactiveStat = `
+          <rect x="120" y="205" width="95" height="26" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+          <text x="167.5" y="222" text-anchor="middle" font-size="10" font-weight="800" fill="#713f12">Inactive STAT</text>
+        `;
+
         if (stepIdx === 0) {
           svg += `
             <polygon points="365,16 350,38 380,38" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
             <text x="365" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Cytokine</text>
-            <rect x="210" y="198" width="95" height="26" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-            <text x="257" y="215" text-anchor="middle" font-size="10" font-weight="800" fill="#713f12">Inactive STAT</text>
-            <text x="257" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">(N domain, SH2 domain, Tyr)</text>
+            ${inactiveStat}
           `;
         } else if (stepIdx === 1) {
           svg += `
@@ -1939,6 +1942,7 @@
             <circle cx="${rightX + 12}" cy="160" r="6" fill="#e11d48"/>
             <text x="${rightX + 12}" y="163" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">P</text>
             <text x="377" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">JAKs Cross-Activate &amp; Phosphorylate Receptor Tails</text>
+            ${inactiveStat}
           `;
         } else if (stepIdx === 2) {
           svg += `
