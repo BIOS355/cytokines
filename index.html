@@ -1006,8 +1006,8 @@
           <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
             <span id="t1FamScoreBadge" class="pill pill-indigo" style="display:none;">Score: 0 / 0</span>
             <div class="segmented" role="group" aria-label="Cytokine Group Mode">
-              <button id="t1BtnFamStudy" class="active" type="button">Study Mode</button>
-              <button id="t1BtnFamChallenge" type="button">Challenge Mode</button>
+              <button id="t1BtnFamStudy" type="button">Study Mode</button>
+              <button id="t1BtnFamChallenge" class="active" type="button">Challenge Mode</button>
             </div>
           </div>
         </div>
@@ -1024,11 +1024,11 @@
               <span id="t1FamStagePill" class="pill pill-rose">&ge;11 Members</span>
             </div>
 
-            <div id="t1FamStudyPanel">
-              <div id="t1FamNotesBox" class="notes-box teal" style="margin-top:0;"></div>
-            </div>
+            <div id="t1FamStudyPanel" style="display:none;">
+  <div id="t1FamNotesBox" class="notes-box teal" style="margin-top:0;"></div>
+</div>
 
-            <div id="t1FamChallengePanel" style="display:none;">
+<div id="t1FamChallengePanel">
               <div style="padding:0.8rem 1rem; background:var(--indigo-50); border:1px solid var(--indigo-100); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
                 <span style="font-size:0.85rem; color:var(--navy-800);"><strong style="color:var(--indigo-700);">Challenge:</strong> Match the selected cytokine group to its representative cytokines and core mechanism.</span>
                 <button id="t1BtnRandomFam" class="btn btn-sm btn-navy" type="button">Random Group</button>
@@ -1689,7 +1689,7 @@
       ];
 
       let t1ActiveFamId = "il1";
-      let t1FamMode = "study";
+      let t1FamMode = "challenge";
       let t1FamScore = 0;
       let t1FamAttempts = 0;
 
@@ -1769,8 +1769,9 @@
         renderT1FamilyExplorer();
       });
 
-      const fam = cytokineFamilies.find((x) => x.id === t1ActiveFamId);
-const s2 = document.getElementById("t1SelFamMembers").value;
+      document.getElementById("t1BtnCheckFam").addEventListener("click", () => {
+        const fam = cytokineFamilies.find((x) => x.id === t1ActiveFamId);
+        const s2 = document.getElementById("t1SelFamMembers").value;
 const s4 = document.getElementById("t1SelFamEffect").value;
 const fb = document.getElementById("t1FamFeedback");
 
