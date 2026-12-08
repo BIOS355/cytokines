@@ -621,30 +621,33 @@
       color: #ffffff;
     }
 
-    .organ-grid {
+    .organ-pill-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.7rem;
-      margin-top: 0.85rem;
+      gap: 0.6rem;
+      margin: 0.85rem 0;
     }
 
-    @media (max-width: 820px) {
-      .organ-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 780px) {
+      .organ-pill-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .organ-card {
-      padding: 0.8rem;
+    .svg-node-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .svg-node-group:hover {
+      opacity: 0.9;
+    }
+
+    .app-sub-card {
+      margin-top: 0.75rem;
+      padding: 0.85rem 0.95rem;
       border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-light);
-      background: var(--bg-subtle);
-      font-size: 0.82rem;
-    }
-
-    .organ-card strong {
-      display: block;
-      color: var(--navy-900);
-      font-size: 0.88rem;
-      margin-bottom: 0.25rem;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      font-size: 0.84rem;
     }
 
     .chemokine-table-wrap {
@@ -1140,34 +1143,38 @@
           <div id="t2MacroSystemicBox" class="notes-box amber" style="margin-top:0;"></div>
         </div>
 
-        <!-- Systemic Endogenous Pyrogens & Acute-Phase Response -->
+        <!-- Systemic Endogenous Pyrogens & Acute-Phase Response (Interactive Body-Map) -->
         <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border-light);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-            <h3 style="font-size:0.98rem; font-weight:800; color:var(--navy-900);">Systemic Effects of Endogenous Pyrogens (TNF-&alpha;, IL-1&beta;, IL-6) &amp; Acute-Phase Response</h3>
+            <div>
+              <h3 style="font-size:0.98rem; font-weight:800; color:var(--navy-900);">Systemic Effects of Endogenous Pyrogens (TNF-&alpha;, IL-1&beta;, IL-6) &amp; Acute-Phase Response</h3>
+              <p class="card-desc">Click any target organ on the body-map or selector buttons below to inspect its endocrine mechanism and host-defense payoff.</p>
+            </div>
+            <span class="pill pill-rose">All Pyrogens (TNF-&alpha;, IL-1&beta;, IL-6)</span>
           </div>
-          <div class="organ-grid">
-            <div class="organ-card">
-              <strong>1. Liver (Hepatocytes)</strong>
-              Stimulated by <strong>IL-6</strong> (also TNF-&alpha;, IL-1&beta;) to release acute-phase proteins into blood (act like antibodies with broader specificity):
-              <ul style="margin-left:1rem; margin-top:0.3rem;">
-                <li><strong>C-reactive protein (CRP):</strong> binds phosphocholine on bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates <strong>C1q</strong> complement cascade.</li>
-                <li><strong>Mannose-binding lectin (MBL):</strong> always produced at low level; increased upon stimulation &rarr; complement &amp; opsonization.</li>
-              </ul>
-            </div>
-            <div class="organ-card">
-              <strong>2. Bone Marrow Endothelium</strong>
-              Promotes <strong>neutrophil mobilization</strong> into the circulation, increasing phagocytic capacity (<strong>phagocytosis</strong>) at the site of infection.
-            </div>
-            <div class="organ-card">
-              <strong>3. Hypothalamus</strong>
-              Pyrogens increase <strong>prostaglandin E2 (PGE2)</strong> acting on the hypothalamus &rarr; <strong>catabolism of brown fat</strong>, <strong>vasoconstriction</strong>, and <strong>increased body temperature (fever)</strong>. Slows viral &amp; bacterial replication; increases antigen processing &amp; specific immune response.
-            </div>
-            <div class="organ-card">
-              <strong>4. Fat &amp; Muscle</strong>
-              <strong>Protein and energy mobilization</strong> to allow increased body temperature, supporting decreased viral/bacterial replication and increased antigen processing &amp; specific immune response.
-            </div>
+
+          <div class="organ-pill-grid" id="t2OrganPillGrid">
+            <button type="button" class="cyto-btn active" data-organ="liver"><strong>1. Liver</strong><div style="font-size:0.74rem; opacity:0.8;">Hepatocytes &bull; CRP &amp; MBL</div></button>
+            <button type="button" class="cyto-btn" data-organ="marrow"><strong>2. Bone Marrow</strong><div style="font-size:0.74rem; opacity:0.8;">Endothelium &bull; PMNs</div></button>
+            <button type="button" class="cyto-btn" data-organ="hypothalamus"><strong>3. Hypothalamus</strong><div style="font-size:0.74rem; opacity:0.8;">PGE2 &bull; Fever Set-Point</div></button>
+            <button type="button" class="cyto-btn" data-organ="fatmuscle"><strong>4. Fat &amp; Muscle</strong><div style="font-size:0.74rem; opacity:0.8;">Energy &amp; Protein</div></button>
           </div>
-        </div>
+
+          <div class="two-col-grid">
+            <div class="svg-stage">
+              <svg id="t2PyrogenBodySvg" class="diagram-svg" viewBox="0 0 430 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Systemic Effects of Endogenous Pyrogens Body Map">
+                <defs>
+                  <marker id="t2PyrArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                  </marker>
+                </defs>
+                <g id="t2PyrogenSvgLayer"></g>
+              </svg>
+            </div>
+
+            <div id="t2PyrogenInspector"></div>
+          </div>
+        </div>      
       </div>
 
       <!-- 2. Interactive Eicosanoid Lipid Mediators & Drug Blockade Lab -->
@@ -2227,7 +2234,184 @@ if (wrongs.length === 0) {
 
       document.getElementById("t2BtnToggleGluco").addEventListener("click", () => { t2GlucoOn = !t2GlucoOn; renderT2LipidLab(); });
       document.getElementById("t2BtnToggleNsaid").addEventListener("click", () => { t2NsaidOn = !t2NsaidOn; renderT2LipidLab(); });
+/* ====================================================================
+         TAB 2C: SYSTEMIC ENDOGENOUS PYROGENS BODY-MAP & INSPECTOR
+         ==================================================================== */
+      const pyrogenOrgans = {
+        liver: {
+          title: "1. Liver (Hepatocytes)",
+          badge: "Acute-Phase Response",
+          badgeClass: "pill-indigo",
+          boxClass: "indigo",
+          drivers: "IL-6 (primary), TNF-α, IL-1β",
+          summary: "Stimulated by <strong>IL-6</strong> (also TNF-&alpha;, IL-1&beta;) to release acute-phase proteins into blood (act like antibodies with broader specificity):",
+          bullets: [
+            "<strong>C-reactive protein (CRP):</strong> binds phosphocholine on bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates <strong>C1q</strong> complement cascade.",
+            "<strong>Mannose-binding lectin (MBL):</strong> always produced at low level; increased upon stimulation &rarr; complement &amp; opsonization."
+          ],
+          hasAppToggle: true
+        },
+        marrow: {
+          title: "2. Bone Marrow Endothelium",
+          badge: "Leukocyte Mobilization",
+          badgeClass: "pill-teal",
+          boxClass: "teal",
+          drivers: "TNF-α, IL-1β, IL-6",
+          summary: "Endocrine pyrogen signaling acts on bone marrow vascular endothelium to mobilize innate effector cells:",
+          bullets: [
+            "Promotes <strong>neutrophil mobilization</strong> into the circulation.",
+            "Increases phagocytic capacity (<strong>phagocytosis</strong>) at the site of infection."
+          ],
+          hasAppToggle: false
+        },
+        hypothalamus: {
+          title: "3. Hypothalamus",
+          badge: "PGE2 & Thermoregulation",
+          badgeClass: "pill-rose",
+          boxClass: "rose",
+          drivers: "TNF-α, IL-1β, IL-6 → PGE2",
+          summary: "Pyrogens increase <strong>prostaglandin E2 (PGE2)</strong> acting on the hypothalamus to raise the thermoregulatory set-point:",
+          bullets: [
+            "Triggers <strong>catabolism of brown fat</strong>, <strong>vasoconstriction</strong>, and <strong>increased body temperature (fever)</strong>.",
+            "Slows viral &amp; bacterial replication; increases antigen processing &amp; specific immune response."
+          ],
+          hasAppToggle: false
+        },
+        fatmuscle: {
+          title: "4. Fat & Muscle",
+          badge: "Metabolic Mobilization",
+          badgeClass: "pill-amber",
+          boxClass: "amber",
+          drivers: "TNF-α, IL-1β, IL-6",
+          summary: "Peripheral metabolic tissues mobilize substrates to sustain elevated core temperature:",
+          bullets: [
+            "<strong>Protein and energy mobilization</strong> to allow increased body temperature.",
+            "Supports decreased viral/bacterial replication and increased antigen processing &amp; specific immune response."
+          ],
+          hasAppToggle: false
+        }
+      };
 
+      let t2ActiveOrgan = "liver";
+      let t2ActiveApp = "crp";
+
+      function renderT2PyrogenMap() {
+        const org = pyrogenOrgans[t2ActiveOrgan];
+
+        document.querySelectorAll("#t2OrganPillGrid .cyto-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-organ") === t2ActiveOrgan);
+        });
+
+        const isLiver = t2ActiveOrgan === "liver";
+        const isMarrow = t2ActiveOrgan === "marrow";
+        const isHypo = t2ActiveOrgan === "hypothalamus";
+        const isFat = t2ActiveOrgan === "fatmuscle";
+
+        document.getElementById("t2PyrogenSvgLayer").innerHTML = `
+          <rect x="0" y="0" width="430" height="335" fill="#f8fafc"/>
+
+          <!-- Source Macrophage -->
+          <rect x="18" y="12" width="394" height="46" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="1.8"/>
+          <text x="215" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">ACTIVATED MACROPHAGE (SITE OF INFECTION)</text>
+          <text x="215" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Releases All Endogenous Pyrogens: TNF-&alpha;, IL-1&beta;, IL-6</text>
+
+          <!-- Central Bloodstream -->
+          <rect x="195" y="58" width="40" height="258" rx="8" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.5"/>
+          <line x1="215" y1="62" x2="215" y2="310" stroke="#e11d48" stroke-width="2.5" class="signal-flow"/>
+          <text x="215" y="192" text-anchor="middle" font-size="9" font-weight="800" fill="#9f1239" transform="rotate(-90 215 192)" letter-spacing="0.08em">BLOODSTREAM (ALL PYROGENS)</text>
+
+          <!-- Branch Lines -->
+          <line x1="235" y1="106" x2="262" y2="106" stroke="${isHypo ? "#e11d48" : "#94a3b8"}" stroke-width="${isHypo ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isHypo ? "signal-flow" : ""}"/>
+          <line x1="195" y1="138" x2="168" y2="138" stroke="${isLiver ? "#e11d48" : "#94a3b8"}" stroke-width="${isLiver ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isLiver ? "signal-flow" : ""}"/>
+          <line x1="235" y1="212" x2="262" y2="212" stroke="${isFat ? "#e11d48" : "#94a3b8"}" stroke-width="${isFat ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isFat ? "signal-flow" : ""}"/>
+          <line x1="195" y1="248" x2="168" y2="248" stroke="${isMarrow ? "#e11d48" : "#94a3b8"}" stroke-width="${isMarrow ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isMarrow ? "signal-flow" : ""}"/>
+
+          <!-- Node 3: Hypothalamus -->
+          <g class="svg-node-group" data-organ-node="hypothalamus">
+            <rect x="266" y="78" width="148" height="56" rx="10" fill="${isHypo ? "#ffe4e6" : "#ffffff"}" stroke="${isHypo ? "#e11d48" : "#cbd5e1"}" stroke-width="${isHypo ? "2.4" : "1.6"}"/>
+            <text x="340" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isHypo ? "#9f1239" : "#0f172a"}">3. Hypothalamus</text>
+            <text x="340" y="116" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isHypo ? "#be123c" : "#64748b"}">&uarr; PGE2 &rarr; Fever</text>
+          </g>
+
+          <!-- Node 1: Liver -->
+          <g class="svg-node-group" data-organ-node="liver">
+            <rect x="16" y="110" width="148" height="56" rx="10" fill="${isLiver ? "#eef2ff" : "#ffffff"}" stroke="${isLiver ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isLiver ? "2.4" : "1.6"}"/>
+            <text x="90" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isLiver ? "#3730a3" : "#0f172a"}">1. Liver</text>
+            <text x="90" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isLiver ? "#4338ca" : "#64748b"}">IL-6 &rarr; CRP &amp; MBL</text>
+          </g>
+
+          <!-- Node 4: Fat & Muscle -->
+          <g class="svg-node-group" data-organ-node="fatmuscle">
+            <rect x="266" y="184" width="148" height="56" rx="10" fill="${isFat ? "#fffbeb" : "#ffffff"}" stroke="${isFat ? "#d97706" : "#cbd5e1"}" stroke-width="${isFat ? "2.4" : "1.6"}"/>
+            <text x="340" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isFat ? "#92400e" : "#0f172a"}">4. Fat &amp; Muscle</text>
+            <text x="340" y="222" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isFat ? "#b45309" : "#64748b"}">Protein &amp; Energy</text>
+          </g>
+
+          <!-- Node 2: Bone Marrow -->
+          <g class="svg-node-group" data-organ-node="marrow">
+            <rect x="16" y="220" width="148" height="56" rx="10" fill="${isMarrow ? "#f0fdfa" : "#ffffff"}" stroke="${isMarrow ? "#0d9488" : "#cbd5e1"}" stroke-width="${isMarrow ? "2.4" : "1.6"}"/>
+            <text x="90" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isMarrow ? "#0f766e" : "#0f172a"}">2. Bone Marrow</text>
+            <text x="90" y="258" text-anchor="middle" font-size="9.2" font-weight="700" fill="${isMarrow ? "#0d9488" : "#64748b"}">PMN Mobilization</text>
+          </g>
+        `;
+
+        let appHtml = "";
+        if (org.hasAppToggle) {
+          const isCrp = t2ActiveApp === "crp";
+          appHtml = `
+            <div class="app-sub-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+                <strong style="color:var(--navy-900); font-size:0.86rem;">Acute-Phase Protein Spotlight:</strong>
+                <div class="segmented" role="group" aria-label="Acute-Phase Protein">
+                  <button type="button" class="${isCrp ? "active" : ""}" data-app="crp">C-Reactive Protein (CRP)</button>
+                  <button type="button" class="${!isCrp ? "active" : ""}" data-app="mbl">Mannose-Binding Lectin (MBL)</button>
+                </div>
+              </div>
+              <p style="color:var(--navy-800); margin:0;">
+                ${isCrp
+                  ? "<strong>C-reactive protein (CRP):</strong> Binds <strong>phosphocholine</strong> on bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates the <strong>C1q</strong> complement cascade."
+                  : "<strong>Mannose-binding lectin (MBL):</strong> Always produced at a low baseline level; strongly <strong>increased upon stimulation</strong> &rarr; activates <strong>complement &amp; opsonization</strong>."}
+              </p>
+            </div>
+          `;
+        }
+
+        document.getElementById("t2PyrogenInspector").innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+            <h4 style="font-size:1rem; font-weight:800; color:var(--navy-900);">${org.title}</h4>
+            <span class="pill ${org.badgeClass}">${org.badge}</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--slate-600); margin-bottom:0.6rem;">
+            <strong>Endocrine Signal:</strong> ${org.drivers}
+          </div>
+          <div class="notes-box ${org.boxClass}" style="margin-top:0;">
+            ${org.summary}
+            <ul>${org.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+          </div>
+          ${appHtml}
+        `;
+      }
+
+      document.getElementById("t2OrganPillGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".cyto-btn");
+        if (!btn) return;
+        t2ActiveOrgan = btn.getAttribute("data-organ");
+        renderT2PyrogenMap();
+      });
+
+      document.getElementById("t2PyrogenSvgLayer").addEventListener("click", (e) => {
+        const node = e.target.closest("[data-organ-node]");
+        if (!node) return;
+        t2ActiveOrgan = node.getAttribute("data-organ-node");
+        renderT2PyrogenMap();
+      });
+
+      document.getElementById("t2PyrogenInspector").addEventListener("click", (e) => {
+        const appBtn = e.target.closest("[data-app]");
+        if (!appBtn) return;
+        t2ActiveApp = appBtn.getAttribute("data-app");
+        renderT2PyrogenMap();
+      });
      
       /* ====================================================================
          TAB 3: UNIFIED 5-PATHWAY SIMULATOR
@@ -2849,6 +3033,7 @@ if (wrongs.length === 0) {
       renderT1Signaling();
       renderT2Macro();
       renderT2LipidLab();
+      renderT2PyrogenMap();
       renderT3Jak();
       renderT3Gpcr();
       renderT3Ext();
