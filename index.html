@@ -1222,7 +1222,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Unified Molecular &amp; Cellular Pathway Simulator</h2>
-            <p class="card-desc">Launch any of the 5 interactive simulators from Lectures 1.7 &amp; 1.8. Use Auto-Step Play/Pause or manual controls to inspect each mechanism.</p>
+            <p class="card-desc">Launch any of the 5 interactive simulators below. Use Auto-Step Play/Pause or manual controls to inspect each mechanism.</p>
           </div>
           <span id="t3SimActiveBadge" class="pill pill-indigo">1. JAK–STAT Cascade</span>
         </div>
@@ -1418,7 +1418,7 @@
           </div>
 
           <div class="notes-box teal">
-            <strong>5 Additional Antiviral Functions of Type I Interferons (Lecture 1.8):</strong>
+            <strong>5 Additional Antiviral Functions of Type I Interferons:</strong>
             <ul>
               <li>Induction of viral-sensing PRRs (<strong>TLR7, TLR9, RIG-I</strong>).</li>
               <li>Increase expression of <strong>MHC I</strong> &rarr; increased detection of pathogens by T cells.</li>
@@ -1433,7 +1433,7 @@
     </section>
 
     <!-- ====================================================================
-         TAB 4: NETWORKS & THERAPY (Lecture 1.8)
+         TAB 4: NETWORKS & THERAPY
          ==================================================================== -->
     <section id="tab4" class="tab-panel">
 
@@ -1518,27 +1518,27 @@
     <section id="tab5" class="tab-panel">
       <div class="card" style="max-width: 880px; margin: 0 auto;">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">Self-Assessment Quiz (Lectures 1.7 &amp; 1.8)</h2>
-            <p class="card-desc">16 college-level multiple-choice questions strictly grounded in both lecture decks. Filter by lecture or test yourself on all 16.</p>
-          </div>
-          <span id="t5ScorePill" class="pill pill-indigo">Score: 0 / 0</span>
+        <div>
+          <h2 class="card-title">Self-Assessment Quiz</h2>
+          <p class="card-desc">16 college-level multiple-choice questions covering cytokine signaling, inflammation, interferons, and networks. Filter by topic or test yourself on all 16.</p>
         </div>
+        <span id="t5ScorePill" class="pill pill-indigo">Score: 0 / 0</span>
+      </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem;">
-          <div class="segmented" id="t5TopicFilter" role="group" aria-label="Quiz Topic Filter">
-            <button type="button" class="active" data-filter="ALL">All Questions (16)</button>
-            <button type="button" data-filter="1.7">Lecture 1.7 Only (8)</button>
-            <button type="button" data-filter="1.8">Lecture 1.8 Only (8)</button>
-          </div>
-          <button id="t5BtnRestart" class="btn btn-sm" type="button">Restart Quiz</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem;">
+        <div class="segmented" id="t5TopicFilter" role="group" aria-label="Quiz Topic Filter">
+          <button type="button" class="active" data-filter="ALL">All Questions (16)</button>
+          <button type="button" data-filter="1.7">Cytokines &amp; Inflammation (8)</button>
+          <button type="button" data-filter="1.8">Interferons &amp; Networks (8)</button>
         </div>
+        <button id="t5BtnRestart" class="btn btn-sm" type="button">Restart Quiz</button>
+      </div>
 
-        <div class="flashcard">
-          <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
-            <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 16</span>
-            <span id="t5LecturePill" class="pill pill-teal">Lecture 1.7</span>
-          </div>
+      <div class="flashcard">
+        <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
+          <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 16</span>
+          <span id="t5LecturePill" class="pill pill-teal">Cytokines &amp; Inflammation</span>
+        </div>
           <div id="t5QuestionText" class="flashcard-term"></div>
           <div id="t5QuestionHint" class="flashcard-hint"></div>
         </div>
@@ -3001,7 +3001,7 @@ if (wrongs.length === 0) {
     });
 
       /* ====================================================================
-         TAB 4: NETWORKS & THERAPY (Lecture 1.8)
+         TAB 4: NETWORKS & THERAPY
          ==================================================================== */
       let t4ActiveNet = "pleiotropic";
 
@@ -3139,7 +3139,7 @@ if (wrongs.length === 0) {
          TAB 5: 16-QUESTION FILTERABLE SELF-ASSESSMENT QUIZ
          ==================================================================== */
       const quizBank = [
-        // Lecture 1.7 (8 Questions)
+        // Part 1: Cytokines & Inflammation (8 Questions)
         {
           lec: "1.7",
           q: "Which mode of cytokine action occurs when cytokines circulate in the blood to reach and alter distant cells?",
@@ -3209,7 +3209,7 @@ if (wrongs.length === 0) {
           answer: "LFA-1 (αLβ2)",
           explain: "Chemokines (e.g., CXCL8) induce a conformational change in leukocyte LFA-1 (αLβ2), enabling strong binding to endothelial ICAM-1."
         },
-        // Lecture 1.8 (8 Questions)
+        // Part 2: Interferons & Networks (8 Questions)
         {
           lec: "1.8",
           q: "Which cell type produces 1,000 times more Type I interferons (IFN-α and IFN-β) than any other cell?",
@@ -3219,18 +3219,18 @@ if (wrongs.length === 0) {
           explain: "Plasmacytoid dendritic cells (pDCs) produce 1,000 times more IFN-α and IFN-β than any other cell."
         },
         {
-          lec: "1.8",
-          q: "How do Type I interferon-induced IFIT1 and IFIT2 block translation of viral RNA into proteins?",
-          hint: "Prevents formation of the 43S pre-initiation complex",
-          options: [
-            "They bind subunits C and E of eIF3, preventing 43S pre-initiation complex formation",
-            "They degrade the 60S ribosomal subunit directly",
-            "They cleave the 5' cap off host DNA",
-            "They phosphorylate STAT6 in the nucleus"
-          ],
-          answer: "They bind subunits C and E of eIF3, preventing 43S pre-initiation complex formation",
-          explain: "IFIT1 and IFIT2 bind subunits C and E of eIF3 and prevent formation of the 43S pre-initiation complex."
-        },
+        lec: "1.8",
+        q: "How do Type I interferon-induced IFIT1 and IFIT2 block translation of viral RNA into proteins?",
+        hint: "Traps eukaryotic initiation factors on the 40S–mRNA complex",
+        options: [
+          "They bind subunits C and E of eIF3 (trapping eIFs) and block 60S docking and ribosome assembly",
+          "They degrade the 60S ribosomal subunit directly",
+          "They cleave the 5' cap off host DNA",
+          "They phosphorylate STAT6 in the nucleus"
+        ],
+        answer: "They bind subunits C and E of eIF3 (trapping eIFs) and block 60S docking and ribosome assembly",
+        explain: "IFIT1 and IFIT2 bind subunits C and E of eIF3, trapping eIFs on the 40S–mRNA complex so the 60S subunit cannot dock and ribosome assembly is prevented."
+      },
         {
           lec: "1.8",
           q: "IL-4 acts on B cells (activation/proliferation/differentiation), thymocytes (proliferation/differentiation), and mast cells (proliferation). Which property is this?",
@@ -3272,13 +3272,18 @@ if (wrongs.length === 0) {
           explain: "IL-10, whose production is directly induced by corticosteroids, has an antagonistic effect on the production of IFN-γ, IL-4, and TNF-α."
         },
         {
-          lec: "1.8",
-          q: "Which JAK inhibitor targets Jak1/Jak3 for rheumatoid arthritis and psoriatic arthritis (impacting IL-2, IL-4, IL-7, IL-9, IL-15, IL-21)?",
-          hint: "Compare Ruxolitinib (Jak1/Jak2), Tofacitinib (Jak1/Jak3), and Fedratinib (Jak2)",
-          options: ["Ruxolitinib", "Tofacitinib", "Fedratinib", "Oclacitinib"],
-          answer: "Tofacitinib",
-          explain: "Tofacitinib targets Jak1/Jak3 (used for rheumatoid arthritis and psoriatic arthritis), affecting the Jak1 + Jak3 cytokine receptor group."
-        }
+        lec: "1.8",
+        q: "How do corticosteroids impair cytotoxic T-cell (Tc) activation and NK-cell cytotoxicity while reducing inflammation?",
+        hint: "Review the Corticosteroids Mechanism Panel in Tab 4",
+        options: [
+          "They induce T/B-cell apoptosis, reduce TH1/TH2 IL-2 and Tc IFN-γ, and increase anti-inflammatory IL-10",
+          "They stimulate dendritic cell IL-12 and IFN-γ secretion to hyper-activate NK cells",
+          "They block COX-1 and COX-2 selectively without affecting macrophage or lymphocyte survival",
+          "They enhance IgG production by B cells while blocking IL-10 synthesis"
+        ],
+        answer: "They induce T/B-cell apoptosis, reduce TH1/TH2 IL-2 and Tc IFN-γ, and increase anti-inflammatory IL-10",
+        explain: "Corticosteroids promote apoptosis in macrophages, B cells, TH1/TH2, and Tc cells, decrease IL-2 (blocking Tc activation) and IFN-γ (impairing NK cytotoxicity), and induce anti-inflammatory IL-10."
+      }
       ];
 
       let t5Filter = "ALL";
@@ -3300,8 +3305,8 @@ if (wrongs.length === 0) {
         const item = t5Deck[t5Idx];
         document.getElementById("t5ProgressPill").textContent = `Question ${t5Idx + 1} of ${t5Deck.length}`;
         const lecPill = document.getElementById("t5LecturePill");
-        lecPill.textContent = `Lecture ${item.lec}`;
-        lecPill.className = item.lec === "1.7" ? "pill pill-teal" : "pill pill-indigo";
+     lecPill.textContent = item.lec === "1.7" ? "Cytokines & Inflammation" : "Interferons & Networks";
+     lecPill.className = item.lec === "1.7" ? "pill pill-teal" : "pill pill-indigo";
 
         document.getElementById("t5QuestionText").textContent = item.q;
         document.getElementById("t5QuestionHint").textContent = item.hint;
