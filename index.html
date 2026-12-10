@@ -1365,16 +1365,19 @@
           <div id="t3LipidCaption" class="notes-box"></div>
         </div>
 
-        <!-- SIMULATOR 5: TYPE I IFN & IFIT1/IFIT2 RIBOSOMAL BLOCKADE -->
+      <!-- SIMULATOR 5: TYPE I IFN & IFIT1/IFIT2 RIBOSOMAL BLOCKADE -->
       <div id="t3Sim-ifn" class="t3-sim-pane" style="display:none;">
         <div class="status-badge-row">
-          <span id="t3IfnStepBadge" class="pill pill-teal">Step 1 of 4</span>
-          <span class="pill pill-slate">eIF3 Subunits C &amp; E &bull; IFIT1 / IFIT2 Steric Blockade</span>
+          <span id="t3IfnStepBadge" class="pill pill-teal">Step 1 of 3</span>
+          <span class="pill pill-slate">eIFs (eIF3 C &amp; E) &bull; 60S Ribosomal Docking &bull; IFIT1 / IFIT2 Blockade</span>
         </div>
 
         <div class="svg-stage">
-          <svg class="diagram-svg" viewBox="0 0 760 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Type I IFN IFIT1 IFIT2 Ribosomal Blockade">
+          <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Type I IFN IFIT1 IFIT2 Ribosomal Blockade">
             <defs>
+              <marker id="t3ArrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
               <marker id="t3ArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
               </marker>
@@ -1394,7 +1397,6 @@
             <button class="step-dot active" data-step="0" type="button">1</button>
             <button class="step-dot" data-step="1" type="button">2</button>
             <button class="step-dot" data-step="2" type="button">3</button>
-            <button class="step-dot" data-step="3" type="button">4</button>
           </div>
         </div>
 
@@ -2803,76 +2805,68 @@ if (wrongs.length === 0) {
         b.addEventListener("click", () => { t3LipidPreset = b.getAttribute("data-preset"); renderT3Lipid(); });
       });
 
-      // Sim 5: Type I IFN & IFIT1/IFIT2 (4-Step Walkthrough)
+     // Sim 5: Type I IFN & IFIT1/IFIT2 (Ribosomal 60S Docking & IFIT Wedge Blockade)
     const ifnSteps = [
       {
-        title: "Step 1: Unassembled Translation Machinery",
+        title: "Step 1: Pre-Initiation Complex on Viral mRNA (eIFs Bound)",
         boxClass: "teal",
-        desc: "Before translation begins, the initiator <strong>Met-tRNA</strong>, <strong>40S ribosomal subunit</strong>, and eukaryotic initiation factors <strong>eIF2</strong>, <strong>eIF3</strong> (a multi-subunit complex containing subunits <strong>C</strong> and <strong>E</strong>), and <strong>eIF4</strong> exist as separate free components in the cytosol."
+        desc: "The small <strong>40S ribosomal subunit</strong> binds the viral mRNA strand while eukaryotic initiation factors (<strong>eIFs</strong>, including <strong>eIF3</strong>) sit perched on top of the mRNA. The large <strong>60S ribosomal subunit</strong> (with its three E, P, and A tRNA slots) remains separated above until eIFs are released."
       },
       {
-        title: "Step 2: 43S Pre-Initiation Complex Assembles on 5'-Capped mRNA",
-        boxClass: "teal",
-        desc: "<strong>tRNA, the 40S ribosome subunit, eIF2, eIF3, and eIF4 assemble</strong> at the 5' cap of the mRNA to form a <strong>43S pre-initiation complex</strong>, positioning the initiator methionine-tRNA over the start codon."
-      },
-      {
-        title: "Step 3: 60S Subunit Joins & Initiation Factors Release",
+        title: "Step 2: eIFs Release & 60S Subunit Joins for Translation",
         boxClass: "indigo",
-        desc: "The large <strong>60S ribosomal subunit</strong> joins the 40S subunit to form the functional <strong>80S initiation complex</strong>, triggering the release of <strong>eIF2, eIF3, and eIF4</strong> so viral protein synthesis can proceed."
+        desc: "Upon start-codon recognition, the <strong>eIFs dissociate</strong> from the complex, allowing the large <strong>60S ribosomal subunit</strong> to clamp down onto the 40S subunit. Charged <strong>tRNAs</strong> enter the P/A slots and synthesize the growing <strong>viral polypeptide chain</strong>."
       },
       {
-        title: "Step 4: Type I IFN Response — IFIT1 & IFIT2 Bind eIF3 (C & E) to Block 43S Formation",
+        title: "Step 3: Type I IFN Response — IFIT1 & IFIT2 Wedge Under eIFs to Block 60S",
         boxClass: "rose",
-        desc: "Type I interferons induce expression of <strong>IFIT1 and IFIT2</strong>, which bind directly to <strong>subunits C and E of eIF3</strong>. This sterically blocks eIF3 from bridging the 40S subunit and mRNA, <strong>preventing formation of the 43S pre-initiation complex</strong> and halting viral translation."
+        desc: "Type I interferons induce <strong>IFIT1 and IFIT2</strong>, which bind directly to <strong>eIFs</strong> (subunits C and E of eIF3) and wedge between the initiation complex and the 40S–mRNA platform. Because <strong>eIFs remain trapped</strong>, the <strong>60S subunit cannot dock</strong> and viral protein synthesis is halted."
       }
     ];
 
-   function drawEif3Scaffold(cx, cy, scale = 1) {
-      return `
-        <g transform="translate(${cx},${cy}) scale(${scale})">
-          <path d="M -38 -16 Q 0 -34 38 -16 L 32 18 L -32 18 Z"
-                fill="#f97316" stroke="#9a3412" stroke-width="1.8" stroke-linejoin="round"/>
-          <text x="0" y="-6" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">eIF3</text>
-          <rect x="-26" y="4" width="22" height="16" rx="4" fill="#fed7aa" stroke="#9a3412" stroke-width="1.4"/>
-          <text x="-15" y="15.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">C</text>
-          <rect x="4" y="4" width="22" height="16" rx="4" fill="#fed7aa" stroke="#9a3412" stroke-width="1.4"/>
-          <text x="15" y="15.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">E</text>
-        </g>
-      `;
-    }
-
-    function drawMetTrna(cx, cy, scale = 1) {
-      return `
-        <g transform="translate(${cx},${cy}) scale(${scale})">
-          <rect x="-6" y="-12" width="12" height="28" rx="6" fill="#84cc16" stroke="#3f6212" stroke-width="1.6"/>
-          <line x1="-11" y1="-2" x2="11" y2="-2" stroke="#3f6212" stroke-width="2"/>
-          <circle cx="0" cy="-21" r="7.5" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/>
-        </g>
-      `;
-    }
-
-    function draw40SBar(cx, cy, label = "40S Subunit") {
-      return `
-        <g>
-          <rect x="${cx - 95}" y="${cy - 13}" width="190" height="26" rx="13" fill="#64748b" stroke="#334155" stroke-width="1.8"/>
-          <line x1="${cx - 22}" y1="${cy - 13}" x2="${cx - 22}" y2="${cy + 13}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
-          <line x1="${cx + 22}" y1="${cy - 13}" x2="${cx + 22}" y2="${cy + 13}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
-          ${label ? `<text x="${cx}" y="${cy + 30}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">${label}</text>` : ""}
-        </g>
-      `;
-    }
-
-    function drawMrnaStrand(x1, x2, y, showLabels = true) {
-      const ticks = [];
-      for (let x = x1 + 24; x < x2 - 12; x += 22) {
-        ticks.push(`<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 6}" stroke="#475569" stroke-width="1.5"/>`);
+    function drawRibbonMrna(startX, y, numBases = 18) {
+      const baseColors = [
+        { b: "G", c: "#2563eb" },
+        { b: "U", c: "#dc2626" },
+        { b: "C", c: "#16a34a" },
+        { b: "A", c: "#d97706" }
+      ];
+      const step = 13;
+      const totalW = numBases * step;
+      let html = `<rect x="${startX - 4}" y="${y}" width="${totalW + 8}" height="6" rx="3" fill="#94a3b8"/>`;
+      for (let i = 0; i < numBases; i++) {
+        const item = baseColors[(i * 3 + (i % 2)) % 4];
+        const bx = startX + i * step;
+        html += `
+          <rect x="${bx}" y="${y - 10}" width="10" height="10" rx="2" fill="${item.c}"/>
+          <text x="${bx + 5}" y="${y - 2.5}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">${item.b}</text>
+        `;
       }
+      return html;
+    }
+
+    function drawLarge60S(cx, cy, showSlots = true) {
       return `
-        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#334155" stroke-width="2.8" stroke-linecap="round"/>
-        <circle cx="${x1}" cy="${y}" r="7" fill="#0d9488" stroke="#115e59" stroke-width="1.5"/>
-        ${ticks.join("")}
-        ${showLabels ? `<text x="${x1}" y="${y - 12}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">5' cap</text>` : ""}
-        ${showLabels ? `<text x="${x2 + 8}" y="${y + 4}" text-anchor="start" font-size="10" font-weight="800" fill="#334155">Viral mRNA</text>` : ""}
+        <g transform="translate(${cx},${cy})">
+          <path d="M -78 24 C -84 24, -88 12, -78 2 C -74 -16, -54 -22, -40 -16 C -26 -36, 18 -38, 34 -18 C 56 -24, 82 -10, 82 12 C 82 22, 74 24, 64 24 Z"
+                fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+          ${showSlots ? `
+            <rect x="-38" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+            <rect x="-11" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+            <rect x="16" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+          ` : ""}
+          <text x="0" y="-34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">60S Large Subunit</text>
+        </g>
+      `;
+    }
+
+    function drawSmall40S(cx, cy) {
+      return `
+        <g transform="translate(${cx},${cy})">
+          <path d="M -66 -12 L 66 -12 C 74 -12, 76 0, 66 8 C 52 16, 22 14, 4 18 C -18 24, -52 20, -64 6 C -74 -2, -72 -12, -66 -12 Z"
+                fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+          <text x="0" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">40S Small Subunit</text>
+        </g>
       `;
     }
 
@@ -2880,141 +2874,119 @@ if (wrongs.length === 0) {
     function renderT3Ifn() {
       const s = ifnSteps[t3IfnStep];
       const stepBadge = document.getElementById("t3IfnStepBadge");
-      stepBadge.className = t3IfnStep === 3 ? "pill pill-rose" : "pill pill-teal";
-      stepBadge.textContent = `Step ${t3IfnStep + 1} of 4`;
+      stepBadge.className = t3IfnStep === 2 ? "pill pill-rose" : "pill pill-teal";
+      stepBadge.textContent = `Step ${t3IfnStep + 1} of 3`;
 
       const cap = document.getElementById("t3IfnCaption");
       cap.className = `notes-box ${s.boxClass}`;
       cap.innerHTML = `<strong>${s.title}:</strong> ${s.desc}`;
 
       document.getElementById("t3IfnPrev").disabled = t3IfnStep === 0;
-      document.getElementById("t3IfnNext").disabled = t3IfnStep === 3;
+      document.getElementById("t3IfnNext").disabled = t3IfnStep === 2;
       document.querySelectorAll("#t3IfnDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t3IfnStep));
 
       const layer = document.getElementById("t3IfnSvgLayer");
 
       if (t3IfnStep === 0) {
         layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="265" fill="#f8fafc"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#0f766e">1. UNASSEMBLED TRANSLATION FACTORS &amp; RIBOSOMAL SUBUNIT</text>
+          <rect x="0" y="0" width="760" height="270" fill="#f8fafc"/>
+          <text x="18" y="24" font-size="11" font-weight="800" fill="#0f766e">1. PRE-INITIATION COMPLEX: eIFs SIT ON 40S–mRNA (60S SEPARATED ABOVE)</text>
 
-          <!-- Left Card: Ternary Complex (Met-tRNA + eIF2) & eIF4 -->
-          <rect x="28" y="44" width="210" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="133" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">Initiator &amp; Cap Factors</text>
-          ${drawMetTrna(95, 122, 1)}
-          <text x="95" y="156" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3f6212">Met-tRNA</text>
-          <rect x="142" y="106" width="66" height="26" rx="13" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
-          <text x="175" y="123" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">eIF2</text>
-          <rect x="85" y="180" width="96" height="26" rx="13" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
-          <text x="133" y="197" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">eIF4 (Cap-bind)</text>
+          <!-- 60S Large Subunit hovering above -->
+          ${drawLarge60S(380, 74, true)}
 
-          <!-- Center Card: eIF3 Scaffold -->
-          <rect x="262" y="44" width="215" height="196" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.6"/>
-          <text x="369" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#9a3412">eIF3 Multi-Subunit Complex</text>
-          ${drawEif3Scaffold(369, 134, 1.25)}
-          <text x="369" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">Subunits C &amp; E exposed</text>
-          <text x="369" y="201" text-anchor="middle" font-size="9" font-weight="600" fill="#7c2d12">(Required to bridge 40S &amp; mRNA)</text>
+          <!-- Orange eIFs Circle perched on mRNA -->
+          <circle cx="380" cy="144" r="28" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+          <text x="380" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
+          <text x="424" y="148" font-size="9.5" font-weight="700" fill="#b45309">&larr; Blocks 60S docking until released</text>
 
-          <!-- Right Card: 40S Subunit -->
-          <rect x="501" y="44" width="231" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="616" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">Small Ribosomal Subunit</text>
-          ${draw40SBar(616, 138, "40S Ribosomal Subunit")}
+          <!-- Viral mRNA Ribbon -->
+          ${drawRibbonMrna(263, 180, 18)}
+          <text x="515" y="182" font-size="10" font-weight="800" fill="#334155">Viral mRNA</text>
+
+          <!-- 40S Small Subunit below -->
+          ${drawSmall40S(380, 198)}
         `;
       } else if (t3IfnStep === 1) {
         layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="265" fill="#f0fdfa"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#0f766e">2. 43S PRE-INITIATION COMPLEX DOCKS ON 5'-CAPPED VIRAL mRNA</text>
+          <rect x="0" y="0" width="760" height="270" fill="#eef2ff"/>
+          <text x="18" y="24" font-size="11" font-weight="800" fill="#3730a3">2. eIFs RELEASED &rarr; 60S DOCKS &amp; POLYPEPTIDE CHAIN ELONGATES</text>
 
-          <!-- eIF3 docked on top -->
-          ${drawEif3Scaffold(365, 86, 1.1)}
+          <!-- Released eIFs top-left with curved dissociation arrow -->
+          <circle cx="195" cy="76" r="28" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+          <text x="195" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
+          <text x="195" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">eIFs Released</text>
+          <path d="M 308 118 Q 268 82 229 78" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#t3ArrowSlate)" class="signal-flow"/>
 
-          <!-- Met-tRNA & eIF2 & eIF4 seated along mRNA -->
-          ${drawMetTrna(365, 134, 0.92)}
-          <text x="415" y="116" font-size="9.5" font-weight="800" fill="#5b21b6">Met-tRNA</text>
+          <!-- Assembled 60S docked directly onto 40S -->
+          <g transform="translate(390,136)">
+            <path d="M -78 24 C -84 24, -88 12, -78 2 C -74 -16, -54 -22, -40 -16 C -26 -36, 18 -38, 34 -18 C 56 -24, 82 -10, 82 12 C 82 22, 74 24, 64 24 Z"
+                  fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+            <!-- E site (empty) -->
+            <rect x="-38" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+            <!-- P site (occupied by active green tRNA) -->
+            <rect x="-11" y="-12" width="20" height="32" rx="5" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/>
+            <!-- A site (incoming) -->
+            <rect x="16" y="-12" width="20" height="32" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="1.4"/>
+            <text x="-88" y="-6" text-anchor="end" font-size="10.5" font-weight="800" fill="#334155">60S Subunit</text>
+          </g>
 
-          <rect x="234" y="124" width="56" height="22" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="1.4"/>
-          <text x="262" y="138.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">eIF4</text>
+          <!-- Growing Polypeptide Bead Chain emerging from P-site -->
+          <path d="M 389 124 C 389 102, 412 86, 434 86 C 454 86, 466 72, 488 70 C 508 68, 520 56, 536 46"
+                fill="none" stroke="#475569" stroke-width="2"/>
+          <circle cx="389" cy="112" r="6" fill="#86efac" stroke="#15803d" stroke-width="1.4"/>
+          <circle cx="408" cy="92" r="6.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.4"/>
+          <circle cx="432" cy="86" r="6.5" fill="#c084fc" stroke="#7e22ce" stroke-width="1.4"/>
+          <circle cx="456" cy="81" r="6.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4"/>
+          <circle cx="480" cy="71" r="6.5" fill="#f43f5e" stroke="#be123c" stroke-width="1.4"/>
+          <circle cx="504" cy="66" r="6.5" fill="#ec4899" stroke="#9d174d" stroke-width="1.4"/>
+          <circle cx="526" cy="53" r="6.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4"/>
+          <text x="542" y="56" font-size="10" font-weight="800" fill="#3730a3">Growing Viral Polypeptide</text>
 
-          <rect x="444" y="124" width="56" height="22" rx="11" fill="#0284c7" stroke="#0369a1" stroke-width="1.4"/>
-          <text x="472" y="138.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">eIF2</text>
+          <!-- Viral mRNA Ribbon -->
+          ${drawRibbonMrna(273, 172, 18)}
 
-          <!-- Viral mRNA strand -->
-          ${drawMrnaStrand(205, 535, 154, true)}
-
-          <!-- 40S base bar -->
-          ${draw40SBar(365, 174, "")}
-
-          <rect x="255" y="212" width="220" height="28" rx="14" fill="#0d9488"/>
-          <text x="365" y="230" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">43S Pre-Initiation Complex</text>
-        `;
-      } else if (t3IfnStep === 2) {
-        layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="265" fill="#eef2ff"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#3730a3">3. 60S SUBUNIT JOINS &rarr; INITIATION FACTORS RELEASED</text>
-
-          <!-- 60S Upper Cap -->
-          <rect x="210" y="64" width="210" height="44" rx="20" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-          <text x="315" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">60S Ribosomal Subunit</text>
-
-          <!-- Met-tRNA bridged across 60S/40S -->
-          ${drawMetTrna(315, 108, 0.92)}
-
-          <!-- Viral mRNA strand -->
-          ${drawMrnaStrand(175, 465, 128, true)}
-
-          <!-- 40S Base Bar -->
-          ${draw40SBar(315, 148, "80S Initiation Complex")}
-
-          <!-- Released Factors Box on Right -->
-          <rect x="538" y="56" width="196" height="176" rx="12" fill="#ffffff" stroke="#818cf8" stroke-width="1.8"/>
-          <text x="636" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3730a3">Released Factors</text>
-          ${drawEif3Scaffold(636, 118, 0.72)}
-          <rect x="572" y="150" width="56" height="20" rx="10" fill="#0284c7"/>
-          <text x="600" y="163.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">eIF2</text>
-          <rect x="642" y="150" width="56" height="20" rx="10" fill="#14b8a6"/>
-          <text x="670" y="163.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">eIF4</text>
-          <rect x="556" y="186" width="160" height="32" rx="8" fill="#4f46e5"/>
-          <text x="636" y="206" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">&rarr; Viral Protein Synthesis</text>
+          <!-- 40S Small Subunit -->
+          ${drawSmall40S(390, 190)}
         `;
       } else {
         layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="265" fill="#fff1f2"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#be123c">4. TYPE I IFN RESPONSE: IFIT1 &amp; IFIT2 PLUG SUBUNITS C &amp; E</text>
+          <rect x="0" y="0" width="760" height="270" fill="#fff1f2"/>
+          <text x="18" y="24" font-size="11" font-weight="800" fill="#be123c">3. TYPE I IFN RESPONSE: IFIT1 &amp; IFIT2 WEDGE UNDER eIFs &rarr; 60S BLOCKED</text>
 
-          <!-- Left Zone: Sequestered eIF3 + IFIT1/2 -->
-          <rect x="28" y="44" width="320" height="198" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
-          <text x="188" y="65" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">Sequestered eIF3 Complex</text>
+          <!-- 60S Large Subunit stranded above -->
+          ${drawLarge60S(340, 72, true)}
 
-          ${drawEif3Scaffold(188, 108, 1.15)}
+          <!-- Red steric barrier line between 60S and eIFs/IFIT complex -->
+          <line x1="215" y1="106" x2="465" y2="106" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>
+          <rect x="474" y="95" width="175" height="22" rx="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="561.5" y="109.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; 60S Docking Blocked</text>
 
-          <!-- IFIT1 & IFIT2 Wedge Plugs locking into C and E -->
-          <polygon points="154,132 184,132 180,166 150,166" fill="#e11d48" stroke="#9f1239" stroke-width="1.6"/>
-          <text x="167" y="153" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">IFIT1</text>
+          <!-- Orange eIFs Circle elevated by IFIT1 & IFIT2 -->
+          <circle cx="340" cy="138" r="27" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+          <text x="340" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
 
-          <polygon points="192,132 222,132 226,166 196,166" fill="#fb7185" stroke="#be123c" stroke-width="1.6"/>
-          <text x="209" y="153" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">IFIT2</text>
+          <!-- Left & Right Blue IFIT1 / IFIT2 Spheres wedged underneath eIFs -->
+          <circle cx="305" cy="156" r="19" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="305" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">IFIT1</text>
 
-          <text x="188" y="192" text-anchor="middle" font-size="9.8" font-weight="800" fill="#9f1239">IFIT1 &amp; IFIT2 occupy C &amp; E</text>
-          <text x="188" y="208" text-anchor="middle" font-size="9" font-weight="600" fill="#be123c">Prevents eIF3 binding to 40S &amp; mRNA</text>
+          <circle cx="375" cy="156" r="19" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="375" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">IFIT2</text>
 
-          <!-- Center Steric Barrier -->
-          <line x1="380" y1="54" x2="380" y2="232" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <rect x="334" y="128" width="92" height="24" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
-          <text x="380" y="143.5" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">&#10006; BLOCKED</text>
+          <text x="412" y="154" font-size="9.5" font-weight="800" fill="#1d4ed8">&larr; Bind eIF3 (C &amp; E) &amp; trap eIFs</text>
+          <text x="412" y="168" font-size="9" font-weight="700" fill="#9f1239">(Prevents 43S/80S assembly)</text>
 
-          <!-- Right Zone: Stranded Viral mRNA & 40S -->
-          <rect x="412" y="44" width="320" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-          <text x="572" y="65" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">43S Assembly Halted</text>
+          <!-- Viral mRNA Ribbon -->
+          ${drawRibbonMrna(223, 186, 18)}
 
-          ${drawMrnaStrand(445, 655, 112, true)}
-          ${draw40SBar(572, 162, "40S Subunit (Unassembled)")}
-          <text x="572" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">No 43S Complex &bull; No Viral Translation</text>
+          <!-- 40S Small Subunit below -->
+          ${drawSmall40S(340, 204)}
         `;
       }
     }
 
     document.getElementById("t3IfnPrev").addEventListener("click", () => { stopAllAutoTimers(); if (t3IfnStep > 0) { t3IfnStep--; renderT3Ifn(); } });
-    document.getElementById("t3IfnNext").addEventListener("click", () => { stopAllAutoTimers(); if (t3IfnStep < 3) { t3IfnStep++; renderT3Ifn(); } });
+    document.getElementById("t3IfnNext").addEventListener("click", () => { stopAllAutoTimers(); if (t3IfnStep < 2) { t3IfnStep++; renderT3Ifn(); } });
     document.getElementById("t3IfnReset").addEventListener("click", () => { stopAllAutoTimers(); t3IfnStep = 0; renderT3Ifn(); });
     document.querySelectorAll("#t3IfnDots .step-dot").forEach((d) => {
       d.addEventListener("click", () => { stopAllAutoTimers(); t3IfnStep = Number(d.getAttribute("data-step")); renderT3Ifn(); });
@@ -3024,9 +2996,9 @@ if (wrongs.length === 0) {
       stopAllAutoTimers();
       document.getElementById("t3IfnPlay").innerHTML = "&#9646;&#9646; Pause";
       autoTimers.ifn = setInterval(() => {
-        t3IfnStep = (t3IfnStep + 1) % 4;
+        t3IfnStep = (t3IfnStep + 1) % 3;
         renderT3Ifn();
-      }, 2000);
+      }, 2200);
     });
 
       /* ====================================================================
