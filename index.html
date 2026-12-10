@@ -1134,7 +1134,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Activated Macrophage Cytokines: Local &amp; Systemic Effects</h2>
-            <p class="card-desc">Activation of different PRRs leads to release of distinct cytokines and chemokines. Select a macrophage cytokine below to view its exact local and systemic actions.</p>
+            <p class="card-desc">Activation of different PRRs leads to release of distinct cytokines and chemokines.</p>
           </div>
           <span id="t2MacroCytoBadge" class="pill pill-rose">IL-1&beta;</span>
         </div>
@@ -2371,9 +2371,14 @@ if (wrongs.length === 0) {
           ${t2NsaidOn ? `<rect x="356" y="92" width="128" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><text x="420" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">NSAIDs (Aspirin/Ibuprofen)</text><text x="420" y="119" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">BLOCKED (X)</text>` : `<text x="356" y="110" text-anchor="start" font-size="8.8" fill="#64748b">(Target of NSAIDs)</text>`}
 
           <rect x="242" y="138" width="204" height="30" rx="8" fill="${pgBlocked ? "#f1f5f9" : "#f3e8ff"}" stroke="${pgBlocked ? "#cbd5e1" : "#9333ea"}" stroke-width="1.8"/>
-          <text x="344" y="157" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#6b21a8"}">Prostaglandin G2 &rarr; Prostaglandin H2</text>
+        <text x="344" y="157" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#6b21a8"}">Prostaglandin G2 &rarr; Prostaglandin H2</text>
 
-          <rect x="16" y="194" width="166" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#ffffff"}" stroke="${pgBlocked ? "#cbd5e1" : "#64748b"}" stroke-width="1.8"/>
+        <line x1="270" y1="168" x2="105" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+        <line x1="318" y1="168" x2="290" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+        <line x1="370" y1="168" x2="470" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+        <line x1="418" y1="168" x2="650" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+
+        <rect x="16" y="194" width="166" height="114" rx="10"
           <text x="99" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#0f172a"}">Thromboxane A2</text>
           <text x="99" y="236" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasoconstriction</text>
           <text x="99" y="254" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Platelet aggregation</text>
