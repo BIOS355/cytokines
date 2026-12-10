@@ -3039,24 +3039,22 @@ if (wrongs.length === 0) {
               <li><strong>TNF-&alpha;:</strong> Induces cell death, modulates mucus secretion, induces pro-inflammatory cytokines, stimulates adhesion proteins, increases brown adipose tissue thermogenesis.</li>
             </ul>`;
         } else if (t4ActiveNet === "redundant") {
-          badge.className = "pill pill-teal"; badge.textContent = "Redundant Effect";
-          layer.innerHTML = `
-            <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
-            <circle cx="115" cy="110" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-            <text x="115" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
-            <rect x="245" y="30" width="84" height="32" rx="16" fill="#0d9488"/>
-            <text x="287" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-2</text>
-            <rect x="245" y="94" width="84" height="32" rx="16" fill="#0d9488"/>
-            <text x="287" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
-            <rect x="245" y="158" width="84" height="32" rx="16" fill="#0d9488"/>
-            <text x="287" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-5</text>
-            <line x1="332" y1="46" x2="455" y2="98" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
-            <line x1="332" y1="110" x2="455" y2="110" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
-            <line x1="332" y1="174" x2="455" y2="122" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
-            <rect x="462" y="72" width="265" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-            <text x="594" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: B Cell</text>
-            <text x="594" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: Proliferation</text>
-          `;
+        badge.className = "pill pill-teal"; badge.textContent = "Redundant Effect";
+        layer.innerHTML = `
+          <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
+          <rect x="155" y="30" width="84" height="32" rx="16" fill="#0d9488"/>
+          <text x="197" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-2</text>
+          <rect x="155" y="94" width="84" height="32" rx="16" fill="#0d9488"/>
+          <text x="197" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
+          <rect x="155" y="158" width="84" height="32" rx="16" fill="#0d9488"/>
+          <text x="197" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-5</text>
+          <line x1="242" y1="46" x2="365" y2="98" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
+          <line x1="242" y1="110" x2="365" y2="110" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
+          <line x1="242" y1="174" x2="365" y2="122" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
+          <rect x="372" y="72" width="265" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+          <text x="504" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: B Cell</text>
+          <text x="504" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: Proliferation</text>
+        `;
           notes.className = "notes-box teal";
           notes.innerHTML = `<strong>Redundant Effect (Different cytokines act on the same cells with similar outcomes):</strong>
             <ul>
