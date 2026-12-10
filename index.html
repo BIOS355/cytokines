@@ -2805,7 +2805,7 @@ if (wrongs.length === 0) {
         b.addEventListener("click", () => { t3LipidPreset = b.getAttribute("data-preset"); renderT3Lipid(); });
       });
 
-     // Sim 5: Type I IFN & IFIT1/IFIT2 (Ribosomal 60S Docking & IFIT Wedge Blockade)
+     // Sim 5: Type I IFN & IFIT1/IFIT2 (Ribosomal 60S Docking & IFIT Blockade)
     const ifnSteps = [
       {
         title: "Step 1: Pre-Initiation Complex on Viral mRNA (eIFs Bound)",
@@ -2818,9 +2818,9 @@ if (wrongs.length === 0) {
         desc: "Upon start-codon recognition, the <strong>eIFs dissociate</strong> from the complex, allowing the large <strong>60S ribosomal subunit</strong> to clamp down onto the 40S subunit. Charged <strong>tRNAs</strong> enter the P/A slots and synthesize the growing <strong>viral polypeptide chain</strong>."
       },
       {
-        title: "Step 3: Type I IFN Response — IFIT1 & IFIT2 Wedge Under eIFs to Block 60S",
+        title: "Step 3: Type I IFN Response — IFIT1 & IFIT2 Binds to eIFs to Block 60S",
         boxClass: "rose",
-        desc: "Type I interferons induce <strong>IFIT1 and IFIT2</strong>, which bind directly to <strong>eIFs</strong> (subunits C and E of eIF3) and wedge between the initiation complex and the 40S–mRNA platform. Because <strong>eIFs remain trapped</strong>, the <strong>60S subunit cannot dock</strong> and viral protein synthesis is halted."
+        desc: "Type I interferons induce <strong>IFIT1 and IFIT2</strong>, which bind directly to <strong>eIFs</strong> (subunits C and E of eIF3) and sits between the initiation complex and the 40S–mRNA platform. Because <strong>eIFs remain trapped</strong>, the <strong>60S subunit cannot dock</strong> and viral protein synthesis is halted."
       }
     ];
 
@@ -2951,7 +2951,7 @@ if (wrongs.length === 0) {
       } else {
         layer.innerHTML = `
           <rect x="0" y="0" width="760" height="270" fill="#fff1f2"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#be123c">3. TYPE I IFN RESPONSE: IFIT1 &amp; IFIT2 WEDGE UNDER eIFs &rarr; 60S BLOCKED</text>
+          <text x="18" y="24" font-size="11" font-weight="800" fill="#be123c">3. TYPE I IFN RESPONSE: IFIT1 &amp; IFIT2 BINDS TO eIFs &rarr; 60S BLOCKED</text>
 
           <!-- 60S Large Subunit stranded above -->
           ${drawLarge60S(340, 72, true)}
