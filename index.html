@@ -1442,7 +1442,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Cytokine Network Properties Explorer</h2>
-            <p class="card-desc">Switch between the 5 fundamental properties of cytokine networks.</p>
+            <p class="card-desc">Switch between the 5 fundamental properties of cytokine networks. Each diagram illustrates <strong>one representative example</strong>—be sure to look at the <strong>full list of examples below</strong> each sketch.</p>
           </div>
           <span id="t4NetBadge" class="pill pill-indigo">Pleiotropic Effect</span>
         </div>
@@ -3006,126 +3006,158 @@ if (wrongs.length === 0) {
       let t4ActiveNet = "pleiotropic";
 
       function renderT4Net() {
-        const badge = document.getElementById("t4NetBadge");
-        const notes = document.getElementById("t4NetNotes");
-        const layer = document.getElementById("t4NetSvgLayer");
-        document.querySelectorAll("#t4NetGrid .cyto-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-net") === t4ActiveNet));
+      const badge = document.getElementById("t4NetBadge");
+      const notes = document.getElementById("t4NetNotes");
+      const layer = document.getElementById("t4NetSvgLayer");
+      document.querySelectorAll("#t4NetGrid .cyto-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-net") === t4ActiveNet));
 
-        if (t4ActiveNet === "pleiotropic") {
-          badge.className = "pill pill-indigo"; badge.textContent = "Pleiotropic Effect";
-          layer.innerHTML = `
-            <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
-            <circle cx="115" cy="110" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-            <text x="115" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
-            <rect x="235" y="93" width="84" height="34" rx="17" fill="#4f46e5"/>
-            <text x="277" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-4</text>
-            <line x1="154" y1="110" x2="230" y2="110" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-            <line x1="322" y1="100" x2="435" y2="44" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
-            <line x1="322" y1="110" x2="435" y2="110" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
-            <line x1="322" y1="120" x2="435" y2="176" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
-            <rect x="442" y="22" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="589" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B Cell &rarr; Activation, Proliferation, Differentiation</text>
-            <rect x="442" y="89" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="589" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Thymocyte &rarr; Proliferation, Differentiation</text>
-            <rect x="442" y="156" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="589" y="181" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Mast Cell &rarr; Proliferation</text>
-          `;
-          notes.className = "notes-box indigo";
-          notes.innerHTML = `<strong>Pleiotropic Effect (Same cytokine &rarr; multiple effects on different target cells):</strong>
-            <ul>
-              <li><strong>IL-4:</strong> Activation/proliferation/differentiation of B cells; proliferation/differentiation of thymocytes (T cells); proliferation of mast cells.</li>
-              <li><strong>IL-6:</strong> Growth and differentiation of B and T cells; liver antimicrobial peptides; increased brown adipose tissue thermogenesis.</li>
-              <li><strong>IL-10:</strong> Potent anti-inflammatory; increases B-cell survival, suppresses macrophage activity, downregulates pro-inflammatory cytokines.</li>
-              <li><strong>TNF-&alpha;:</strong> Induces cell death, modulates mucus secretion, induces pro-inflammatory cytokines, stimulates adhesion proteins, increases brown adipose tissue thermogenesis.</li>
-            </ul>`;
-        } else if (t4ActiveNet === "redundant") {
+      const exampleTag = (label, fill, stroke, textCol) => `
+        <rect x="14" y="12" width="${label.length * 6.5 + 18}" height="22" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>
+        <text x="${14 + (label.length * 6.5 + 18) / 2}" y="26.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="${textCol}" letter-spacing="0.04em">${label}</text>
+      `;
+
+      if (t4ActiveNet === "pleiotropic") {
+        badge.className = "pill pill-indigo"; badge.textContent = "Pleiotropic Effect";
+        layer.innerHTML = `
+          <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
+          ${exampleTag("EXAMPLE 1 OF 4: IL-4", "#eef2ff", "#6366f1", "#3730a3")}
+          <circle cx="115" cy="118" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
+          <rect x="235" y="101" width="84" height="34" rx="17" fill="#4f46e5"/>
+          <text x="277" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-4</text>
+          <line x1="154" y1="118" x2="230" y2="118" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+          <line x1="322" y1="108" x2="435" y2="48" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
+          <line x1="322" y1="118" x2="435" y2="114" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
+          <line x1="322" y1="128" x2="435" y2="180" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
+          <rect x="442" y="24" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="589" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B Cell &rarr; Activation, Proliferation, Differentiation</text>
+          <rect x="442" y="92" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="589" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Thymocyte &rarr; Proliferation, Differentiation</text>
+          <rect x="442" y="160" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="589" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Mast Cell &rarr; Proliferation</text>
+        `;
+        notes.className = "notes-box indigo";
+        notes.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+            <strong style="font-size:0.93rem;">Definition: Same cytokine &rarr; multiple effects on different target cells</strong>
+            <span class="pill pill-indigo">Study All 4 Examples Below</span>
+          </div>
+          <ul>
+            <li><strong>IL-4 <em>(shown in diagram above)</em>:</strong> Activation/proliferation/differentiation of B cells; proliferation/differentiation of thymocytes (T cells); proliferation of mast cells.</li>
+            <li><strong>IL-6:</strong> Growth and differentiation of B and T cells; liver antimicrobial peptides; increased brown adipose tissue thermogenesis.</li>
+            <li><strong>IL-10:</strong> Potent anti-inflammatory; increases B-cell survival, suppresses macrophage activity, downregulates pro-inflammatory cytokines.</li>
+            <li><strong>TNF-&alpha;:</strong> Induces cell death, modulates mucus secretion, induces pro-inflammatory cytokines, stimulates adhesion proteins, increases brown adipose tissue thermogenesis.</li>
+          </ul>`;
+      } else if (t4ActiveNet === "redundant") {
         badge.className = "pill pill-teal"; badge.textContent = "Redundant Effect";
         layer.innerHTML = `
           <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
-          <rect x="155" y="30" width="84" height="32" rx="16" fill="#0d9488"/>
-          <text x="197" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-2</text>
-          <rect x="155" y="94" width="84" height="32" rx="16" fill="#0d9488"/>
-          <text x="197" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
+          ${exampleTag("EXAMPLE 1 OF 4: IL-2, IL-4, IL-5", "#f0fdfa", "#0d9488", "#0f766e")}
+          <rect x="155" y="34" width="84" height="32" rx="16" fill="#0d9488"/>
+          <text x="197" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-2</text>
+          <rect x="155" y="96" width="84" height="32" rx="16" fill="#0d9488"/>
+          <text x="197" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
           <rect x="155" y="158" width="84" height="32" rx="16" fill="#0d9488"/>
           <text x="197" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-5</text>
-          <line x1="242" y1="46" x2="365" y2="98" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
-          <line x1="242" y1="110" x2="365" y2="110" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
-          <line x1="242" y1="174" x2="365" y2="122" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
-          <rect x="372" y="72" width="265" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-          <text x="504" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: B Cell</text>
-          <text x="504" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: Proliferation</text>
+          <line x1="242" y1="50" x2="365" y2="100" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
+          <line x1="242" y1="112" x2="365" y2="112" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
+          <line x1="242" y1="174" x2="365" y2="124" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)"/>
+          <rect x="372" y="74" width="265" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+          <text x="504" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: B Cell</text>
+          <text x="504" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: Proliferation</text>
         `;
-          notes.className = "notes-box teal";
-          notes.innerHTML = `<strong>Redundant Effect (Different cytokines act on the same cells with similar outcomes):</strong>
-            <ul>
-              <li><strong>IL-2, IL-4, IL-5:</strong> All induce proliferation of B cells.</li>
-              <li><strong>IL-6, TNF-&alpha;, IL-1&beta;:</strong> All increase brown adipose tissue thermogenesis.</li>
-              <li><strong>IFN-&alpha;, IFN-&beta;:</strong> Both increase expression of MHC I and antiviral response.</li>
-              <li><strong>IL-22, IL-6:</strong> Both induce production of antimicrobial peptides by the liver.</li>
-            </ul>`;
-        } else if (t4ActiveNet === "synergistic") {
-          badge.className = "pill pill-amber"; badge.textContent = "Synergistic Effect";
-          layer.innerHTML = `
-            <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
-            <circle cx="115" cy="110" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-            <text x="115" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
-            <rect x="235" y="80" width="118" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-            <text x="294" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">IL-4 + IL-5</text>
-            <text x="294" y="125" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">(Acting Together)</text>
-            <line x1="154" y1="110" x2="230" y2="110" stroke="#d97706" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)"/>
-            <line x1="356" y1="110" x2="455" y2="110" stroke="#d97706" stroke-width="3" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-            <rect x="462" y="72" width="265" height="76" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
-            <text x="594" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">Target: B Cell</text>
-            <text x="594" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Specific Outcome: Class Switch to IgE</text>
-          `;
-          notes.className = "notes-box amber";
-          notes.innerHTML = `<strong>Synergistic Effect (Cytokines acting together produce a specific outcome):</strong>
-            <ul>
-              <li><strong>IL-4 + IL-5:</strong> Lead to B-cell class switching to <strong>IgE</strong>.</li>
-              <li><strong>IL-12 + IL-18:</strong> Stimulate production of <strong>IFN-&gamma;</strong> by NK cells.</li>
-              <li><strong>IL-12 + TNF-&alpha;:</strong> Stimulate production of <strong>IFN-&gamma;</strong> by NK cells.</li>
-            </ul>`;
-        } else if (t4ActiveNet === "cascade") {
-          badge.className = "pill pill-teal"; badge.textContent = "Cascade Induction";
-          layer.innerHTML = `
-            <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
-            <circle cx="95" cy="110" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-            <text x="95" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
-            <line x1="132" y1="110" x2="232" y2="110" stroke="#0d9488" stroke-width="2.5" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-            <rect x="150" y="80" width="66" height="24" rx="12" fill="#0d9488"/>
-            <text x="183" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">IFN-&gamma;</text>
-            <circle cx="285" cy="110" r="40" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
-            <text x="285" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">Macrophage</text>
-            <line x1="328" y1="110" x2="430" y2="110" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-            <rect x="348" y="80" width="66" height="24" rx="12" fill="#4f46e5"/>
-            <text x="381" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">IL-12</text>
-            <circle cx="476" cy="110" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-            <text x="476" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
-            <line x1="513" y1="110" x2="575" y2="110" stroke="#d97706" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-            <rect x="582" y="84" width="160" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-            <text x="662" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">TNF-&alpha;, IL-2,</text>
-            <text x="662" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">other cytokines</text>
-          `;
-          notes.className = "notes-box teal";
-          notes.innerHTML = `<strong>Cascade Induction:</strong> A cytokine produced by a cell (<strong>TH cell &rarr; IFN-&gamma;</strong>) leads to production of a second cytokine (<strong>Macrophage &rarr; IL-12</strong>), which in turn has a final effect on a third cell population (<strong>TH cell &rarr; TNF-&alpha;, IL-2, other cytokines</strong>).`;
-        } else {
-          badge.className = "pill pill-rose"; badge.textContent = "Antagonistic Effect";
-          layer.innerHTML = `
-            <rect x="0" y="0" width="760" height="220" fill="#fff1f2"/>
-            <rect x="115" y="82" width="150" height="56" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
-            <text x="190" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">IL-10</text>
-            <text x="190" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">(Induced by Corticosteroids)</text>
-            <line x1="270" y1="110" x2="435" y2="110" stroke="#e11d48" stroke-width="3.5"/>
-            <line x1="435" y1="90" x2="435" y2="130" stroke="#e11d48" stroke-width="5"/>
-            <text x="352" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">ANTAGONIZES</text>
-            <rect x="455" y="72" width="215" height="76" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
-            <text x="562" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">Inhibited Cytokines:</text>
-            <text x="562" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">IFN-&gamma;, IL-4, TNF-&alpha;</text>
-          `;
-          notes.className = "notes-box rose";
-          notes.innerHTML = `<strong>Antagonistic Effect:</strong> Some cytokines have opposing effects with one another. <strong>IL-10</strong>, whose production is directly induced by <strong>corticosteroids</strong>, has an <strong>antagonistic effect</strong> on the production of <strong>IFN-&gamma;, IL-4, and TNF-&alpha;</strong>.`;
-        }
+        notes.className = "notes-box teal";
+        notes.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+            <strong style="font-size:0.93rem;">Definition: Different cytokines act on the same cells with similar outcomes</strong>
+            <span class="pill pill-teal">Study All 4 Examples Below</span>
+          </div>
+          <ul>
+            <li><strong>IL-2, IL-4, IL-5 <em>(shown in diagram above)</em>:</strong> All induce proliferation of B cells.</li>
+            <li><strong>IL-6, TNF-&alpha;, IL-1&beta;:</strong> All increase brown adipose tissue thermogenesis.</li>
+            <li><strong>IFN-&alpha;, IFN-&beta;:</strong> Both increase expression of MHC I and antiviral response.</li>
+            <li><strong>IL-22, IL-6:</strong> Both induce production of antimicrobial peptides by the liver.</li>
+          </ul>`;
+      } else if (t4ActiveNet === "synergistic") {
+        badge.className = "pill pill-amber"; badge.textContent = "Synergistic Effect";
+        layer.innerHTML = `
+          <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
+          ${exampleTag("EXAMPLE 1 OF 3: IL-4 + IL-5", "#fffbeb", "#d97706", "#92400e")}
+          <circle cx="115" cy="116" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="115" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
+          <rect x="235" y="86" width="118" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="294" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">IL-4 + IL-5</text>
+          <text x="294" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">(Acting Together)</text>
+          <line x1="154" y1="116" x2="230" y2="116" stroke="#d97706" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)"/>
+          <line x1="356" y1="116" x2="455" y2="116" stroke="#d97706" stroke-width="3" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+          <rect x="462" y="78" width="265" height="76" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+          <text x="594" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">Target: B Cell</text>
+          <text x="594" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Specific Outcome: Class Switch to IgE</text>
+        `;
+        notes.className = "notes-box amber";
+        notes.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+            <strong style="font-size:0.93rem;">Definition: Cytokines acting together produce a specific outcome</strong>
+            <span class="pill pill-amber">Study All 3 Examples Below</span>
+          </div>
+          <ul>
+            <li><strong>IL-4 + IL-5 <em>(shown in diagram above)</em>:</strong> Lead to B-cell class switching to <strong>IgE</strong>.</li>
+            <li><strong>IL-12 + IL-18:</strong> Stimulate production of <strong>IFN-&gamma;</strong> by NK cells.</li>
+            <li><strong>IL-12 + TNF-&alpha;:</strong> Stimulate production of <strong>IFN-&gamma;</strong> by NK cells.</li>
+          </ul>`;
+      } else if (t4ActiveNet === "cascade") {
+        badge.className = "pill pill-teal"; badge.textContent = "Cascade Induction";
+        layer.innerHTML = `
+          <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
+          ${exampleTag("REPRESENTATIVE CASCADE EXAMPLE", "#f0fdfa", "#0d9488", "#0f766e")}
+          <circle cx="95" cy="118" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="95" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
+          <line x1="132" y1="118" x2="232" y2="118" stroke="#0d9488" stroke-width="2.5" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+          <rect x="150" y="88" width="66" height="24" rx="12" fill="#0d9488"/>
+          <text x="183" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">IFN-&gamma;</text>
+          <circle cx="285" cy="118" r="40" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+          <text x="285" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">Macrophage</text>
+          <line x1="328" y1="118" x2="430" y2="118" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+          <rect x="348" y="88" width="66" height="24" rx="12" fill="#4f46e5"/>
+          <text x="381" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">IL-12</text>
+          <circle cx="476" cy="118" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="476" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
+          <line x1="513" y1="118" x2="575" y2="118" stroke="#d97706" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+          <rect x="582" y="92" width="160" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="662" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">TNF-&alpha;, IL-2,</text>
+          <text x="662" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">other cytokines</text>
+        `;
+        notes.className = "notes-box teal";
+        notes.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+            <strong style="font-size:0.93rem;">Definition: Sequential cytokine relay across cell populations</strong>
+            <span class="pill pill-teal">Key Mechanism to Know</span>
+          </div>
+          <p style="margin:0;">A cytokine produced by one cell (e.g., <strong>TH cell &rarr; IFN-&gamma;</strong>) stimulates a second cell to produce another cytokine (<strong>Macrophage &rarr; IL-12</strong>), which in turn acts on a third cell population to trigger downstream cytokines (<strong>TH cell &rarr; TNF-&alpha;, IL-2, and other cytokines</strong>).</p>`;
+      } else {
+        badge.className = "pill pill-rose"; badge.textContent = "Antagonistic Effect";
+        layer.innerHTML = `
+          <rect x="0" y="0" width="760" height="220" fill="#fff1f2"/>
+          ${exampleTag("REPRESENTATIVE ANTAGONISM EXAMPLE", "#ffffff", "#e11d48", "#be123c")}
+          <rect x="115" y="88" width="150" height="56" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+          <text x="190" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">IL-10</text>
+          <text x="190" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">(Induced by Corticosteroids)</text>
+          <line x1="270" y1="116" x2="435" y2="116" stroke="#e11d48" stroke-width="3.5"/>
+          <line x1="435" y1="96" x2="435" y2="136" stroke="#e11d48" stroke-width="5"/>
+          <text x="352" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">ANTAGONIZES</text>
+          <rect x="455" y="78" width="215" height="76" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+          <text x="562" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">Inhibited Cytokines:</text>
+          <text x="562" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">IFN-&gamma;, IL-4, TNF-&alpha;</text>
+        `;
+        notes.className = "notes-box rose";
+        notes.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
+            <strong style="font-size:0.93rem;">Definition: Cytokines with opposing effects on one another</strong>
+            <span class="pill pill-rose">Key Mechanism to Know</span>
+          </div>
+          <p style="margin:0;">Some cytokines counteract the production or activity of others. For example, <strong>IL-10</strong>—whose production is directly induced by <strong>corticosteroids</strong>—has an <strong>antagonistic effect</strong> on the production of <strong>IFN-&gamma;, IL-4, and TNF-&alpha;</strong>.</p>`;
       }
+    }
 
       document.querySelectorAll("#t4NetGrid .cyto-btn").forEach((b) => {
         b.addEventListener("click", () => { t4ActiveNet = b.getAttribute("data-net"); renderT4Net(); });
