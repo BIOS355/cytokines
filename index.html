@@ -659,42 +659,6 @@
       font-size: 0.84rem;
     }
 
-    .chemokine-table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      margin-top: 0.75rem;
-    }
-
-    .chemokine-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      text-align: left;
-    }
-
-    .chemokine-table th {
-      background: var(--navy-900);
-      color: #ffffff;
-      padding: 0.65rem 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .chemokine-table td {
-      padding: 0.65rem 0.75rem;
-      border-bottom: 1px solid var(--border-light);
-      vertical-align: top;
-    }
-
-    .chemokine-table tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    .chemokine-table tr:hover {
-      background: var(--teal-50);
-    }
-
     /* ==========================================================================
        TAB 3: PATHWAY SIMULATOR STYLES
        ========================================================================== */
@@ -777,60 +741,6 @@
     .cell-target-card ul {
       margin-left: 1.1rem;
       color: var(--navy-700);
-    }
-
-    .jakinib-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.55rem;
-      margin-bottom: 1rem;
-    }
-
-    @media (max-width: 780px) {
-      .jakinib-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .jakinib-btn {
-      padding: 0.65rem 0.7rem;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-med);
-      background: #ffffff;
-      text-align: left;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .jakinib-btn:hover {
-      border-color: var(--indigo-600);
-      background: var(--indigo-50);
-    }
-
-    .jakinib-btn.active {
-      border-color: var(--indigo-600);
-      background: var(--navy-900);
-      color: #ffffff;
-    }
-
-    .jak-group-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.7rem;
-      margin-top: 0.75rem;
-    }
-
-    .jak-group-card {
-      padding: 0.8rem;
-      border-radius: var(--radius-md);
-      border: 2px solid var(--border-light);
-      background: var(--bg-subtle);
-      transition: var(--transition);
-      font-size: 0.83rem;
-    }
-
-    .jak-group-card.blocked {
-      border-color: var(--rose-600);
-      background: var(--rose-50);
-      box-shadow: var(--shadow-sm);
     }
 
     /* ==========================================================================
@@ -927,19 +837,19 @@
        ====================================================================== -->
   <nav class="tab-nav-wrap" aria-label="Workbench Modules">
     <div class="tab-nav" role="tablist">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab1">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab1">
         <span class="tab-num">1</span> Cytokine Families &amp; Signaling
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab2">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab2">
         <span class="tab-num">2</span> Inflammation, Chemokines &amp; Systemic Effects
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab3">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab3">
         <span class="tab-num">3</span> Pathway Simulator
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab4">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab4">
         <span class="tab-num">4</span> Cytokine Network
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab5">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab5">
         <span class="tab-num">5</span> Self-Assessment
       </button>
     </div>
@@ -951,7 +861,7 @@
   <main class="main-container">
 
     <!-- ====================================================================
-         TAB 1: CYTOKINE FAMILIES & SIGNALING (From cytokine.txt)
+         TAB 1: CYTOKINE FAMILIES & SIGNALING
          ==================================================================== -->
     <section id="tab1" class="tab-panel active">
 
@@ -1005,9 +915,8 @@
             <p style="font-size:0.83rem; color:var(--slate-600); margin-top:0.3rem;">They affect the behavior of <strong>distant cells</strong>; they circulate in the <strong>blood</strong> to reach distal locations.</p>
           </div>
         </div>
-        </div>
+      </div>
 
-        
       <!-- 2. The 5 Cytokine Groups: Explorer & Challenge Mode -->
       <div class="card">
         <div class="card-header">
@@ -1037,10 +946,10 @@
             </div>
 
             <div id="t1FamStudyPanel" style="display:none;">
-  <div id="t1FamNotesBox" class="notes-box teal" style="margin-top:0;"></div>
-</div>
+              <div id="t1FamNotesBox" class="notes-box teal" style="margin-top:0;"></div>
+            </div>
 
-<div id="t1FamChallengePanel">
+            <div id="t1FamChallengePanel">
               <div style="padding:0.8rem 1rem; background:var(--indigo-50); border:1px solid var(--indigo-100); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
                 <span style="font-size:0.85rem; color:var(--navy-800);"><strong style="color:var(--indigo-700);">Challenge:</strong> Match the selected cytokine group to its representative cytokines and core mechanism.</span>
                 <button id="t1BtnRandomFam" class="btn btn-sm btn-navy" type="button">Random Group</button>
@@ -1057,7 +966,7 @@
                     <option value="IFN-α, IFN-β, IFN-γ, IFN-λ">IFN-&alpha;, IFN-&beta;, IFN-&gamma;, IFN-&lambda;</option>
                     <option value="CXCL8 (IL-8), CCL2 (MCP-1), CCL5 (RANTES), CX3CL1">CXCL8 (IL-8), CCL2 (MCP-1), CCL5 (RANTES), CX3CL1</option>
                   </select>
-                </div>                
+                </div>
                 <div class="field-group">
                   <label for="t1SelFamEffect">2. Defining Biological Property</label>
                   <select id="t1SelFamEffect">
@@ -1125,7 +1034,7 @@
     </section>
 
     <!-- ====================================================================
-         TAB 2: INFLAMMATION, CHEMOKINES & SYSTEMIC EFFECTS (From cytokine.txt)
+         TAB 2: INFLAMMATION, CHEMOKINES & SYSTEMIC EFFECTS
          ==================================================================== -->
     <section id="tab2" class="tab-panel">
 
@@ -1182,7 +1091,7 @@
 
             <div id="t2PyrogenInspector"></div>
           </div>
-        </div>      
+        </div>
       </div>
 
       <!-- 2. Interactive Eicosanoid Lipid Mediators & Drug Blockade Lab -->
@@ -1228,7 +1137,7 @@
         </div>
 
         <div class="sim-switcher" id="t3SimSwitcher">
-          <button type="button" class="sim-tab-btn active" data-sim="jakstat">1. JAK–STAT Cascade</button>
+          <button type="button" class="sim-tab-btn active" data-sim="jak">1. JAK–STAT Cascade</button>
           <button type="button" class="sim-tab-btn" data-sim="gpcr">2. Chemokine GPCR</button>
           <button type="button" class="sim-tab-btn" data-sim="extravasation">3. Leukocyte Extravasation</button>
           <button type="button" class="sim-tab-btn" data-sim="lipid">4. Lipid Mediators &amp; Drugs</button>
@@ -1236,38 +1145,38 @@
         </div>
 
         <!-- SIMULATOR 1: JAK-STAT -->
-      <div id="t3Sim-jak" class="t3-sim-pane">
-        <div class="status-badge-row">
-          <span id="t3JakStepBadge" class="pill pill-indigo">Step 1 of 4</span>
-          <span class="pill pill-slate">2 Receptor Chains &bull; JAKs &bull; STATs (1–4, 5a, 5b, 6)</span>
-          <button type="button" class="btn btn-sm" id="t3JakInhToggle" style="margin-left:auto;">JAK Inhibitor (e.g., Tofacitinib): OFF</button>
-        </div>
-        <div class="svg-stage">
-          <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JAK-STAT Signaling Simulator">
-            <defs>
-              <marker id="t3ArrowIndigo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5"/>
-              </marker>
-            </defs>
-            <g id="t3JakSvgLayer"></g>
-          </svg>
-        </div>
-        <div class="step-controls">
-          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button class="btn btn-sm" id="t3JakPrev" type="button">&larr; Prev</button>
-            <button class="btn btn-sm btn-primary" id="t3JakNext" type="button">Next Step &rarr;</button>
-            <button class="btn btn-sm btn-teal" id="t3JakPlay" type="button">&#9654; Auto-Step</button>
-            <button class="btn btn-sm" id="t3JakReset" type="button">Reset</button>
+        <div id="t3Sim-jak" class="t3-sim-pane">
+          <div class="status-badge-row">
+            <span id="t3JakStepBadge" class="pill pill-indigo">Step 1 of 4</span>
+            <span class="pill pill-slate">2 Receptor Chains &bull; JAKs &bull; STATs (1–4, 5a, 5b, 6)</span>
+            <button type="button" class="btn btn-sm" id="t3JakInhToggle" style="margin-left:auto;">JAK Inhibitor (e.g., Tofacitinib): OFF</button>
           </div>
-          <div class="step-dots" id="t3JakDots">
-            <span class="step-dot active" data-step="0"></span>
-            <span class="step-dot" data-step="1"></span>
-            <span class="step-dot" data-step="2"></span>
-            <span class="step-dot" data-step="3"></span>
+          <div class="svg-stage">
+            <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JAK-STAT Signaling Simulator">
+              <defs>
+                <marker id="t3ArrowIndigo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5"/>
+                </marker>
+              </defs>
+              <g id="t3JakSvgLayer"></g>
+            </svg>
           </div>
+          <div class="stepper-controls">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-indigo" id="t3JakPlay">&#9654; Auto-Step</button>
+              <button type="button" class="btn btn-sm" id="t3JakPrev">&larr; Prev</button>
+              <button type="button" class="btn btn-sm btn-primary" id="t3JakNext">Next &rarr;</button>
+              <button type="button" class="btn btn-sm" id="t3JakReset">Reset</button>
+            </div>
+            <div class="step-dots" id="t3JakDots">
+              <button class="step-dot active" data-step="0" type="button">1</button>
+              <button class="step-dot" data-step="1" type="button">2</button>
+              <button class="step-dot" data-step="2" type="button">3</button>
+              <button class="step-dot" data-step="3" type="button">4</button>
+            </div>
+          </div>
+          <div id="t3JakCaption" class="notes-box indigo"></div>
         </div>
-        <div id="t3JakCaption" class="notes-box indigo"></div>
-      </div>
 
         <!-- SIMULATOR 2: CHEMOKINE GPCR -->
         <div id="t3Sim-gpcr" class="t3-sim-pane" style="display:none;">
@@ -1366,42 +1275,42 @@
           <div id="t3LipidCaption" class="notes-box"></div>
         </div>
 
-      <!-- SIMULATOR 5: TYPE I IFN & IFIT1/IFIT2 RIBOSOMAL BLOCKADE -->
-      <div id="t3Sim-ifn" class="t3-sim-pane" style="display:none;">
-        <div class="status-badge-row">
-          <span id="t3IfnStepBadge" class="pill pill-teal">Step 1 of 3</span>
-          <span class="pill pill-slate">eIFs (eIF3 C &amp; E) &bull; 60S Ribosomal Docking &bull; IFIT1 / IFIT2 Blockade</span>
-        </div>
-
-        <div class="svg-stage">
-          <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Type I IFN IFIT1 IFIT2 Ribosomal Blockade">
-            <defs>
-              <marker id="t3ArrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
-              </marker>
-              <marker id="t3ArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
-              </marker>
-            </defs>
-            <g id="t3IfnSvgLayer"></g>
-          </svg>
-        </div>
-
-        <div class="stepper-controls">
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-indigo" id="t3IfnPlay">&#9654; Auto-Step</button>
-            <button type="button" class="btn btn-sm" id="t3IfnPrev">&larr; Prev</button>
-            <button type="button" class="btn btn-sm btn-primary" id="t3IfnNext">Next &rarr;</button>
-            <button type="button" class="btn btn-sm" id="t3IfnReset">Reset</button>
+        <!-- SIMULATOR 5: TYPE I IFN & IFIT1/IFIT2 RIBOSOMAL BLOCKADE -->
+        <div id="t3Sim-ifn" class="t3-sim-pane" style="display:none;">
+          <div class="status-badge-row">
+            <span id="t3IfnStepBadge" class="pill pill-teal">Step 1 of 3</span>
+            <span class="pill pill-slate">eIFs (eIF3 C &amp; E) &bull; 60S Ribosomal Docking &bull; IFIT1 / IFIT2 Blockade</span>
           </div>
-          <div class="step-dots" id="t3IfnDots">
-            <button class="step-dot active" data-step="0" type="button">1</button>
-            <button class="step-dot" data-step="1" type="button">2</button>
-            <button class="step-dot" data-step="2" type="button">3</button>
-          </div>
-        </div>
 
-        <div id="t3IfnCaption" class="notes-box teal"></div>
+          <div class="svg-stage">
+            <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Type I IFN IFIT1 IFIT2 Ribosomal Blockade">
+              <defs>
+                <marker id="t3ArrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                </marker>
+                <marker id="t3ArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                </marker>
+              </defs>
+              <g id="t3IfnSvgLayer"></g>
+            </svg>
+          </div>
+
+          <div class="stepper-controls">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-indigo" id="t3IfnPlay">&#9654; Auto-Step</button>
+              <button type="button" class="btn btn-sm" id="t3IfnPrev">&larr; Prev</button>
+              <button type="button" class="btn btn-sm btn-primary" id="t3IfnNext">Next &rarr;</button>
+              <button type="button" class="btn btn-sm" id="t3IfnReset">Reset</button>
+            </div>
+            <div class="step-dots" id="t3IfnDots">
+              <button class="step-dot active" data-step="0" type="button">1</button>
+              <button class="step-dot" data-step="1" type="button">2</button>
+              <button class="step-dot" data-step="2" type="button">3</button>
+            </div>
+          </div>
+
+          <div id="t3IfnCaption" class="notes-box teal"></div>
 
           <div class="ifn-effects-grid">
             <div class="ifn-effect-box">
@@ -1454,15 +1363,15 @@
           <button type="button" class="cyto-btn" data-net="synergistic"><strong>Synergistic</strong><div style="font-size:0.73rem; opacity:0.8;">Combined &rarr; specific outcome</div></button>
           <button type="button" class="cyto-btn" data-net="cascade"><strong>Cascade Induction</strong><div style="font-size:0.73rem; opacity:0.8;">Sequential cytokine relay</div></button>
           <button type="button" class="cyto-btn" data-net="antagonistic"><strong>Antagonistic</strong><div style="font-size:0.73rem; opacity:0.8;">Opposing cytokine actions</div></button>
-      </div>
+        </div>
 
-      <div id="t4ExampleSwitcherBar" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem; padding:0.55rem 0.75rem; background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-sm);">
-        <span style="font-size:0.8rem; font-weight:700; color:var(--navy-800);">Select Example to Sketch:</span>
-        <div class="segmented" id="t4ExampleSegmented" role="group" aria-label="Network Example Selector"></div>
-      </div>
+        <div id="t4ExampleSwitcherBar" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem; padding:0.55rem 0.75rem; background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-sm);">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--navy-800);">Select Example to Sketch:</span>
+          <div class="segmented" id="t4ExampleSegmented" role="group" aria-label="Network Example Selector"></div>
+        </div>
 
-      <div class="svg-stage">
-        <svg class="diagram-svg" viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cytokine Network Properties">
+        <div class="svg-stage">
+          <svg class="diagram-svg" viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cytokine Network Properties">
             <defs>
               <marker id="t4ArrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
@@ -1524,27 +1433,27 @@
     <section id="tab5" class="tab-panel">
       <div class="card" style="max-width: 880px; margin: 0 auto;">
         <div class="card-header">
-        <div>
-          <h2 class="card-title">Self-Assessment Quiz</h2>
-          <p class="card-desc">16 college-level multiple-choice questions covering cytokine signaling, inflammation, interferons, and cytokine networks. Filter by topic or test yourself on all 16.</p>
+          <div>
+            <h2 class="card-title">Self-Assessment Quiz</h2>
+            <p class="card-desc">16 college-level multiple-choice questions covering cytokine signaling, inflammation, interferons, and cytokine networks. Filter by topic or test yourself on all 16.</p>
+          </div>
+          <span id="t5ScorePill" class="pill pill-indigo">Score: 0 / 0</span>
         </div>
-        <span id="t5ScorePill" class="pill pill-indigo">Score: 0 / 0</span>
-      </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem;">
-        <div class="segmented" id="t5TopicFilter" role="group" aria-label="Quiz Topic Filter">
-          <button type="button" class="active" data-filter="ALL">All Questions (16)</button>
-          <button type="button" data-filter="1.7">Cytokines &amp; Inflammation (8)</button>
-          <button type="button" data-filter="1.8">Interferons &amp; Networks (8)</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem;">
+          <div class="segmented" id="t5TopicFilter" role="group" aria-label="Quiz Topic Filter">
+            <button type="button" class="active" data-filter="ALL">All Questions (16)</button>
+            <button type="button" data-filter="1.7">Cytokines &amp; Inflammation (8)</button>
+            <button type="button" data-filter="1.8">Interferons &amp; Networks (8)</button>
+          </div>
+          <button id="t5BtnRestart" class="btn btn-sm" type="button">Restart Quiz</button>
         </div>
-        <button id="t5BtnRestart" class="btn btn-sm" type="button">Restart Quiz</button>
-      </div>
 
-      <div class="flashcard">
-        <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
-          <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 16</span>
-          <span id="t5LecturePill" class="pill pill-teal">Cytokines &amp; Inflammation</span>
-        </div>
+        <div class="flashcard">
+          <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
+            <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 16</span>
+            <span id="t5LecturePill" class="pill pill-teal">Cytokines &amp; Inflammation</span>
+          </div>
           <div id="t5QuestionText" class="flashcard-term"></div>
           <div id="t5QuestionHint" class="flashcard-hint"></div>
         </div>
@@ -1573,77 +1482,86 @@
       "use strict";
 
       /* ====================================================================
-         GLOBAL 5-TAB NAVIGATION
+         GLOBAL 5-TAB NAVIGATION (Delegated & DOM-Safe)
          ==================================================================== */
-      const tabButtons = document.querySelectorAll(".tab-btn");
-      const tabPanels = document.querySelectorAll(".tab-panel");
+      function initMainTabs() {
+        const tabNav = document.querySelector(".tab-nav");
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        const tabPanels = document.querySelectorAll(".tab-panel");
 
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-tab");
+        if (!tabNav) return;
+
+        tabNav.addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (!btn) return;
+          const targetId = btn.getAttribute("data-tab");
+          const targetPanel = document.getElementById(targetId);
+          if (!targetPanel) return;
+
           tabButtons.forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
+            const isActive = b === btn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", isActive ? "true" : "false");
           });
-          tabPanels.forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          document.getElementById(target).classList.add("active");
+
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle("active", panel === targetPanel);
+          });
         });
-      });
+      }
 
       /* ====================================================================
          TAB 1A: 3 MODES OF ACTION SVG
          ==================================================================== */
       let t1ActiveMode = "autocrine";
 
-     function renderT1ModesSvg() {
-  const layer = document.getElementById("t1ModesSvgLayer");
-  const isAuto = t1ActiveMode === "autocrine";
-  const isPara = t1ActiveMode === "paracrine";
-  const isEndo = t1ActiveMode === "endocrine";
+      function renderT1ModesSvg() {
+        const layer = document.getElementById("t1ModesSvgLayer");
+        const isAuto = t1ActiveMode === "autocrine";
+        const isPara = t1ActiveMode === "paracrine";
+        const isEndo = t1ActiveMode === "endocrine";
 
-  layer.innerHTML = `
-    <rect x="10" y="10" width="465" height="198" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
-    <text x="24" y="30" font-size="10.5" font-weight="800" fill="#0f766e" letter-spacing="0.05em">PERIPHERAL TISSUE (E.G., DERMIS)</text>
+        layer.innerHTML = `
+          <rect x="10" y="10" width="465" height="198" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+          <text x="24" y="30" font-size="10.5" font-weight="800" fill="#0f766e" letter-spacing="0.05em">PERIPHERAL TISSUE (E.G., DERMIS)</text>
 
-    <circle cx="135" cy="112" r="36" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
-    <circle cx="135" cy="112" r="15" fill="#6366f1" opacity="0.8"/>
-    <text x="135" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Producing Cell</text>
+          <circle cx="135" cy="112" r="36" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+          <circle cx="135" cy="112" r="15" fill="#6366f1" opacity="0.8"/>
+          <text x="135" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Producing Cell</text>
 
-    <path d="M 104 88 C 54 58, 54 160, 102 134"
-          fill="none" stroke="${isAuto ? "#0d9488" : "#cbd5e1"}" stroke-width="${isAuto ? "3.2" : "1.8"}"
-          marker-end="url(#t1ModeArrowTeal)" class="${isAuto ? "signal-flow" : ""}"/>
-    <rect x="20" y="44" width="90" height="24" rx="12" fill="${isAuto ? "#0d9488" : "#ffffff"}" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="65" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="${isAuto ? "#ffffff" : "#0f766e"}">Autocrine</text>
+          <path d="M 104 88 C 54 58, 54 160, 102 134"
+                fill="none" stroke="${isAuto ? "#0d9488" : "#cbd5e1"}" stroke-width="${isAuto ? "3.2" : "1.8"}"
+                marker-end="url(#t1ModeArrowTeal)" class="${isAuto ? "signal-flow" : ""}"/>
+          <rect x="20" y="44" width="90" height="24" rx="12" fill="${isAuto ? "#0d9488" : "#ffffff"}" stroke="#0d9488" stroke-width="1.5"/>
+          <text x="65" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="${isAuto ? "#ffffff" : "#0f766e"}">Autocrine</text>
 
-    <circle cx="365" cy="112" r="34" fill="${isPara ? "#d1fae5" : "#f1f5f9"}" stroke="${isPara ? "#059669" : "#94a3b8"}" stroke-width="2.5"/>
-    <circle cx="365" cy="112" r="14" fill="${isPara ? "#10b981" : "#94a3b8"}" opacity="0.8"/>
-    <text x="365" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Adjacent Cell</text>
+          <circle cx="365" cy="112" r="34" fill="${isPara ? "#d1fae5" : "#f1f5f9"}" stroke="${isPara ? "#059669" : "#94a3b8"}" stroke-width="2.5"/>
+          <circle cx="365" cy="112" r="14" fill="${isPara ? "#10b981" : "#94a3b8"}" opacity="0.8"/>
+          <text x="365" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Adjacent Cell</text>
 
-    <line x1="176" y1="112" x2="324" y2="112"
-          stroke="${isPara ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isPara ? "3.2" : "1.8"}"
-          marker-end="url(#t1ModeArrowIndigo)" class="${isPara ? "signal-flow" : ""}"/>
-    <rect x="205" y="82" width="90" height="24" rx="12" fill="${isPara ? "#4f46e5" : "#ffffff"}" stroke="#4f46e5" stroke-width="1.5"/>
-    <text x="250" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="${isPara ? "#ffffff" : "#3730a3"}">Paracrine</text>
+          <line x1="176" y1="112" x2="324" y2="112"
+                stroke="${isPara ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isPara ? "3.2" : "1.8"}"
+                marker-end="url(#t1ModeArrowIndigo)" class="${isPara ? "signal-flow" : ""}"/>
+          <rect x="205" y="82" width="90" height="24" rx="12" fill="${isPara ? "#4f46e5" : "#ffffff"}" stroke="#4f46e5" stroke-width="1.5"/>
+          <text x="250" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="${isPara ? "#ffffff" : "#3730a3"}">Paracrine</text>
 
-    <rect x="490" y="10" width="260" height="198" rx="12" fill="${isEndo ? "#fff1f2" : "#f8fafc"}" stroke="${isEndo ? "#fb7185" : "#cbd5e1"}" stroke-width="1.8"/>
-    <text x="620" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c" letter-spacing="0.05em">BLOODSTREAM &rarr; DISTANT TARGET</text>
+          <rect x="490" y="10" width="260" height="198" rx="12" fill="${isEndo ? "#fff1f2" : "#f8fafc"}" stroke="${isEndo ? "#fb7185" : "#cbd5e1"}" stroke-width="1.8"/>
+          <text x="620" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c" letter-spacing="0.05em">BLOODSTREAM &rarr; DISTANT TARGET</text>
 
-    <rect x="490" y="92" width="145" height="46" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.5"/>
-    <text x="562" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Circulation</text>
+          <rect x="490" y="92" width="145" height="46" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="562" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Circulation</text>
 
-    <circle cx="690" cy="112" r="36" fill="${isEndo ? "#ffe4e6" : "#f1f5f9"}" stroke="${isEndo ? "#e11d48" : "#94a3b8"}" stroke-width="2.5"/>
-    <circle cx="690" cy="112" r="14" fill="${isEndo ? "#e11d48" : "#94a3b8"}" opacity="0.8"/>
-    <text x="690" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Distant Cell</text>
+          <circle cx="690" cy="112" r="36" fill="${isEndo ? "#ffe4e6" : "#f1f5f9"}" stroke="${isEndo ? "#e11d48" : "#94a3b8"}" stroke-width="2.5"/>
+          <circle cx="690" cy="112" r="14" fill="${isEndo ? "#e11d48" : "#94a3b8"}" opacity="0.8"/>
+          <text x="690" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Distant Cell</text>
 
-    <path d="M 162 134 C 215 202, 415 202, 488 126 L 652 122"
-          fill="none" stroke="${isEndo ? "#e11d48" : "#cbd5e1"}" stroke-width="${isEndo ? "3.2" : "1.8"}"
-          marker-end="url(#t1ModeArrowRose)" class="${isEndo ? "signal-flow" : ""}"/>
-    <rect x="515" y="54" width="94" height="24" rx="12" fill="${isEndo ? "#e11d48" : "#ffffff"}" stroke="#e11d48" stroke-width="1.5"/>
-    <text x="562" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="${isEndo ? "#ffffff" : "#be123c"}">Endocrine</text>
-  `;
-}
+          <path d="M 162 134 C 215 202, 415 202, 488 126 L 652 122"
+                fill="none" stroke="${isEndo ? "#e11d48" : "#cbd5e1"}" stroke-width="${isEndo ? "3.2" : "1.8"}"
+                marker-end="url(#t1ModeArrowRose)" class="${isEndo ? "signal-flow" : ""}"/>
+          <rect x="515" y="54" width="94" height="24" rx="12" fill="${isEndo ? "#e11d48" : "#ffffff"}" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="562" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="${isEndo ? "#ffffff" : "#be123c"}">Endocrine</text>
+        `;
+      }
 
       document.querySelectorAll("#t1ActionModeCards .mode-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -1823,24 +1741,24 @@
       document.getElementById("t1BtnCheckFam").addEventListener("click", () => {
         const fam = cytokineFamilies.find((x) => x.id === t1ActiveFamId);
         const s2 = document.getElementById("t1SelFamMembers").value;
-const s4 = document.getElementById("t1SelFamEffect").value;
-const fb = document.getElementById("t1FamFeedback");
+        const s4 = document.getElementById("t1SelFamEffect").value;
+        const fb = document.getElementById("t1FamFeedback");
 
-if (!s2 || !s4) {
-  fb.className = "feedback-banner show error";
-  fb.textContent = "Please complete both fields before checking.";
-  return;
-}
+        if (!s2 || !s4) {
+          fb.className = "feedback-banner show error";
+          fb.textContent = "Please complete both fields before checking.";
+          return;
+        }
 
-t1FamAttempts++;
-const wrongs = [];
-if (s2 !== fam.members) wrongs.push(`Members (${fam.members})`);
-if (s4 !== fam.effect) wrongs.push(`Property (${fam.effect})`);
+        t1FamAttempts++;
+        const wrongs = [];
+        if (s2 !== fam.members) wrongs.push(`Members (${fam.members})`);
+        if (s4 !== fam.effect) wrongs.push(`Property (${fam.effect})`);
 
-if (wrongs.length === 0) {
-  t1FamScore++;
-  fb.className = "feedback-banner show success";
-  fb.innerHTML = `<strong>Correct!</strong> Both properties match <strong>${fam.name}</strong>.`;
+        if (wrongs.length === 0) {
+          t1FamScore++;
+          fb.className = "feedback-banner show success";
+          fb.innerHTML = `<strong>Correct!</strong> Both properties match <strong>${fam.name}</strong>.`;
         } else {
           fb.className = "feedback-banner show error";
           fb.innerHTML = `<strong>Review needed:</strong> ${wrongs.join(" &bull; ")}.`;
@@ -2398,37 +2316,38 @@ if (wrongs.length === 0) {
           ${t2NsaidOn ? `<rect x="356" y="92" width="128" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><text x="420" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">NSAIDs (Aspirin/Ibuprofen)</text><text x="420" y="119" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">BLOCKED (X)</text>` : `<text x="356" y="110" text-anchor="start" font-size="8.8" fill="#64748b">(Target of NSAIDs)</text>`}
 
           <rect x="242" y="138" width="204" height="30" rx="8" fill="${pgBlocked ? "#f1f5f9" : "#f3e8ff"}" stroke="${pgBlocked ? "#cbd5e1" : "#9333ea"}" stroke-width="1.8"/>
-        <text x="344" y="157" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#6b21a8"}">Prostaglandin G2 &rarr; Prostaglandin H2</text>
+          <text x="344" y="157" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#6b21a8"}">Prostaglandin G2 &rarr; Prostaglandin H2</text>
 
-        <line x1="270" y1="168" x2="105" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
-        <line x1="318" y1="168" x2="290" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
-        <line x1="370" y1="168" x2="470" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
-        <line x1="418" y1="168" x2="650" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+          <line x1="270" y1="168" x2="105" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+          <line x1="318" y1="168" x2="290" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+          <line x1="370" y1="168" x2="470" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
+          <line x1="418" y1="168" x2="650" y2="190" stroke="${pgBlocked ? "#cbd5e1" : "#334155"}" stroke-width="2" marker-end="url(#t2LipArrowDark)"/>
 
-        <rect x="16" y="194" width="166" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#ffffff"}" stroke="${pgBlocked ? "#cbd5e1" : "#64748b"}" stroke-width="1.8"/>
-        <text x="99" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#0f172a"}">Thromboxane A2</text>
-        <text x="99" y="236" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasoconstriction</text>
-        <text x="99" y="254" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Platelet aggregation</text>
+          <rect x="16" y="194" width="166" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#ffffff"}" stroke="${pgBlocked ? "#cbd5e1" : "#64748b"}" stroke-width="1.8"/>
+          <text x="99" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#0f172a"}">Thromboxane A2</text>
+          <text x="99" y="236" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasoconstriction</text>
+          <text x="99" y="254" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Platelet aggregation</text>
 
-        <rect x="194" y="194" width="186" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#fffbeb"}" stroke="${pgBlocked ? "#cbd5e1" : "#d97706"}" stroke-width="1.8"/>
-        <text x="287" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#92400e"}">Prostaglandin E2 (PGE2)</text>
-        <text x="287" y="232" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasoconstriction &amp; Fever</text>
-        <text x="287" y="248" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Mucus production</text>
-        <text x="287" y="264" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Smooth muscle contraction</text>
-        <text x="287" y="280" text-anchor="middle" font-size="9" font-weight="700" fill="${pgBlocked ? "#94a3b8" : "#b45309"}">&bull; Pro- &amp; anti-inflammatory</text>
-        <text x="287" y="294" text-anchor="middle" font-size="8.5" fill="${pgBlocked ? "#94a3b8" : "#64748b"}">(depending on situation)</text>
+          <rect x="194" y="194" width="186" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#fffbeb"}" stroke="${pgBlocked ? "#cbd5e1" : "#d97706"}" stroke-width="1.8"/>
+          <text x="287" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#92400e"}">Prostaglandin E2 (PGE2)</text>
+          <text x="287" y="232" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasoconstriction &amp; Fever</text>
+          <text x="287" y="248" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Mucus production</text>
+          <text x="287" y="264" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Smooth muscle contraction</text>
+          <text x="287" y="280" text-anchor="middle" font-size="9" font-weight="700" fill="${pgBlocked ? "#94a3b8" : "#b45309"}">&bull; Pro- &amp; anti-inflammatory</text>
+          <text x="287" y="294" text-anchor="middle" font-size="8.5" fill="${pgBlocked ? "#94a3b8" : "#64748b"}">(depending on situation)</text>
 
-        <rect x="392" y="194" width="166" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#ffffff"}" stroke="${pgBlocked ? "#cbd5e1" : "#0d9488"}" stroke-width="1.8"/>
-        <text x="475" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#0f766e"}">Prostaglandin I2</text>
-        <text x="475" y="236" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasodilation</text>
-        <text x="475" y="254" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Platelet inactivation</text>
+          <rect x="392" y="194" width="166" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#ffffff"}" stroke="${pgBlocked ? "#cbd5e1" : "#0d9488"}" stroke-width="1.8"/>
+          <text x="475" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#0f766e"}">Prostaglandin I2</text>
+          <text x="475" y="236" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasodilation</text>
+          <text x="475" y="254" text-anchor="middle" font-size="9.5" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Platelet inactivation</text>
 
-        <rect x="570" y="194" width="174" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#eef2ff"}" stroke="${pgBlocked ? "#cbd5e1" : "#4f46e5"}" stroke-width="1.8"/>
-        <text x="657" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#3730a3"}">Prostaglandin D2</text>
-        <text x="657" y="234" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasodilation</text>
-        <text x="657" y="250" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Allergic response</text>
-        <text x="657" y="264" text-anchor="middle" font-size="8.8" font-weight="700" fill="${pgBlocked ? "#94a3b8" : "#4338ca"}">(produced by mast cells)</text>
-        <text x="657" y="282" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Reduce fever</text>        `;
+          <rect x="570" y="194" width="174" height="114" rx="10" fill="${pgBlocked ? "#f1f5f9" : "#eef2ff"}" stroke="${pgBlocked ? "#cbd5e1" : "#4f46e5"}" stroke-width="1.8"/>
+          <text x="657" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#3730a3"}">Prostaglandin D2</text>
+          <text x="657" y="234" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasodilation</text>
+          <text x="657" y="250" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Allergic response</text>
+          <text x="657" y="264" text-anchor="middle" font-size="8.8" font-weight="700" fill="${pgBlocked ? "#94a3b8" : "#4338ca"}">(produced by mast cells)</text>
+          <text x="657" y="282" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Reduce fever</text>
+        `;
 
         const box = document.getElementById("t2LipidStatusBox");
         if (t2GlucoOn) {
@@ -2445,7 +2364,8 @@ if (wrongs.length === 0) {
 
       document.getElementById("t2BtnToggleGluco").addEventListener("click", () => { t2GlucoOn = !t2GlucoOn; renderT2LipidLab(); });
       document.getElementById("t2BtnToggleNsaid").addEventListener("click", () => { t2NsaidOn = !t2NsaidOn; renderT2LipidLab(); });
-/* ====================================================================
+
+      /* ====================================================================
          TAB 2C: SYSTEMIC ENDOGENOUS PYROGENS BODY-MAP & INSPECTOR
          ==================================================================== */
       const pyrogenOrgans = {
@@ -2521,7 +2441,6 @@ if (wrongs.length === 0) {
         document.getElementById("t2PyrogenSvgLayer").innerHTML = `
           <rect x="0" y="0" width="520" height="330" fill="#f8fafc"/>
 
-          <!-- LEFT: Activated Macrophage in Inflamed Tissue -->
           <rect x="12" y="24" width="148" height="282" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.6"/>
           <text x="86" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e" letter-spacing="0.05em">INFLAMED TISSUE</text>
 
@@ -2535,23 +2454,19 @@ if (wrongs.length === 0) {
           <text x="86" y="234" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">TNF-&alpha; &bull; IL-1&beta; &bull; IL-6</text>
           <text x="86" y="253" text-anchor="middle" font-size="8.8" font-weight="600" fill="#64748b">(Endocrine Action)</text>
 
-          <!-- Release Arrows: Macrophage -> Bloodstream -->
           <line x1="160" y1="112" x2="196" y2="112" stroke="#e11d48" stroke-width="2.4" marker-end="url(#t2PyrArrowRose)" class="signal-flow"/>
           <line x1="160" y1="165" x2="196" y2="165" stroke="#e11d48" stroke-width="2.4" marker-end="url(#t2PyrArrowRose)" class="signal-flow"/>
           <line x1="160" y1="218" x2="196" y2="218" stroke="#e11d48" stroke-width="2.4" marker-end="url(#t2PyrArrowRose)" class="signal-flow"/>
 
-          <!-- CENTER: Bloodstream -->
           <rect x="200" y="24" width="48" height="282" rx="10" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.8"/>
           <line x1="212" y1="34" x2="212" y2="296" stroke="#e11d48" stroke-width="2.4" class="signal-flow"/>
           <text x="234" y="165" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9f1239" transform="rotate(-90 234 165)" letter-spacing="0.08em">BLOODSTREAM</text>
 
-          <!-- Branch Arrows: Bloodstream -> Right Organs -->
           <line x1="248" y1="53" x2="290" y2="53" stroke="${isLiver ? "#e11d48" : "#94a3b8"}" stroke-width="${isLiver ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isLiver ? "signal-flow" : ""}"/>
           <line x1="248" y1="127" x2="290" y2="127" stroke="${isMarrow ? "#e11d48" : "#94a3b8"}" stroke-width="${isMarrow ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isMarrow ? "signal-flow" : ""}"/>
           <line x1="248" y1="202" x2="290" y2="202" stroke="${isHypo ? "#e11d48" : "#94a3b8"}" stroke-width="${isHypo ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isHypo ? "signal-flow" : ""}"/>
           <line x1="248" y1="277" x2="290" y2="277" stroke="${isFat ? "#e11d48" : "#94a3b8"}" stroke-width="${isFat ? "3" : "1.8"}" marker-end="url(#t2PyrArrowRose)" class="${isFat ? "signal-flow" : ""}"/>
 
-          <!-- RIGHT: 4 Target Organs (Stacked 1 -> 4) -->
           <g class="svg-node-group" data-organ-node="liver">
             <rect x="294" y="24" width="214" height="58" rx="10" fill="${isLiver ? "#eef2ff" : "#ffffff"}" stroke="${isLiver ? "#4f46e5" : "#cbd5e1"}" stroke-width="${isLiver ? "2.4" : "1.6"}"/>
             <text x="401" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="${isLiver ? "#3730a3" : "#0f172a"}">1. Liver (Hepatocytes)</text>
@@ -2634,12 +2549,12 @@ if (wrongs.length === 0) {
         t2ActiveApp = appBtn.getAttribute("data-app");
         renderT2PyrogenMap();
       });
-     
+
       /* ====================================================================
          TAB 3: UNIFIED 5-PATHWAY SIMULATOR
          ==================================================================== */
       const simNames = {
-        jakstat: "1. JAK–STAT Cascade",
+        jak: "1. JAK–STAT Cascade",
         gpcr: "2. Chemokine GPCR",
         extravasation: "3. Leukocyte Extravasation",
         lipid: "4. Lipid Mediators & Drugs",
@@ -2647,259 +2562,250 @@ if (wrongs.length === 0) {
       };
 
       let autoTimers = { jak: null, gpcr: null, ext: null, ifn: null };
-    function stopAllAutoTimers() {
-      ["jak", "gpcr", "ext", "ifn"].forEach((k) => {
-        if (autoTimers[k]) {
-          clearInterval(autoTimers[k]);
-          autoTimers[k] = null;
-        }
-      });
-      document.getElementById("t3JakPlay").innerHTML = "&#9654; Auto-Step";
-      document.getElementById("t3GpcrPlay").innerHTML = "&#9654; Auto-Step";
-      document.getElementById("t3ExtPlay").innerHTML = "&#9654; Auto-Step";
-      document.getElementById("t3IfnPlay").innerHTML = "&#9654; Auto-Step";
-    }
-
-      document.querySelectorAll("#t3SimSelect button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        stopAllAutoTimers();
-        const simKey = btn.getAttribute("data-sim");
-        document.querySelectorAll("#t3SimSelect button").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".t3-sim-pane").forEach((pane) => {
-          pane.style.display = pane.id === `t3Sim-${simKey}` ? "block" : "none";
+      function stopAllAutoTimers() {
+        ["jak", "gpcr", "ext", "ifn"].forEach((k) => {
+          if (autoTimers[k]) {
+            clearInterval(autoTimers[k]);
+            autoTimers[k] = null;
+          }
         });
-        if (simKey === "jak") renderT3Jak();
+        document.getElementById("t3JakPlay").innerHTML = "&#9654; Auto-Step";
+        document.getElementById("t3GpcrPlay").innerHTML = "&#9654; Auto-Step";
+        document.getElementById("t3ExtPlay").innerHTML = "&#9654; Auto-Step";
+        document.getElementById("t3IfnPlay").innerHTML = "&#9654; Auto-Step";
+      }
+
+      document.querySelectorAll("#t3SimSwitcher button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopAllAutoTimers();
+          const simKey = btn.getAttribute("data-sim");
+          document.querySelectorAll("#t3SimSwitcher button").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".t3-sim-pane").forEach((pane) => {
+            pane.style.display = pane.id === `t3Sim-${simKey}` ? "block" : "none";
+          });
+          const badge = document.getElementById("t3SimActiveBadge");
+          if (badge && simNames[simKey]) badge.textContent = simNames[simKey];
+          if (simKey === "jak") renderT3Jak();
+        });
       });
-    });
 
       // Sim 1: JAK-STAT (with Illustrative JAK Inhibitor Toggle)
-    let t3JakInhibited = false;
+      let t3JakInhibited = false;
 
-    const jakStepsNormal = [
-      {
-        title: "Step 1: Unbound State (2 Receptor Chains + Inactive JAKs)",
-        desc: "Most cytokine receptors consist of <strong>at least two chains</strong> whose cytoplasmic domains bind <strong>Janus kinases (JAKs)</strong>. Before cytokine binding, the chains remain separated and JAKs are inactive."
-      },
-      {
-        title: "Step 2: Cytokine Binding Dimerizes Receptor & Activates JAKs",
-        desc: "Cytokine binding (e.g., <strong>IL-2, IL-4, IL-7, IL-9, IL-15, or IL-21</strong>) brings the receptor chains together (dimerization), allowing the cytoplasmic <strong>JAKs (e.g., Jak1 &amp; Jak3)</strong> to activate each other and <strong>phosphorylate tyrosine residues</strong> on the cytoplasmic tails of the receptor."
-      },
-      {
-        title: "Step 3: STATs Bind Phosphorylated Receptor & Are Phosphorylated",
-        desc: "Inactive transcription factors of the <strong>STAT family</strong> (STAT1–4, 5a, 5b, or 6) bind via their <strong>SH2 domains</strong> to the phosphorylated receptor tails and are in turn phosphorylated by the activated JAKs."
-      },
-      {
-        title: "Step 4: Active STAT Dimer Translocates to Nucleus",
-        desc: "Phosphorylated STATs dissociate from the receptor, form <strong>active STAT dimers</strong>, and translocate into the <strong>nucleus</strong> to initiate target gene transcription."
+      const jakStepsNormal = [
+        {
+          title: "Step 1: Unbound State (2 Receptor Chains + Inactive JAKs)",
+          desc: "Most cytokine receptors consist of <strong>at least two chains</strong> whose cytoplasmic domains bind <strong>Janus kinases (JAKs)</strong>. Before cytokine binding, the chains remain separated and JAKs are inactive."
+        },
+        {
+          title: "Step 2: Cytokine Binding Dimerizes Receptor & Activates JAKs",
+          desc: "Cytokine binding (e.g., <strong>IL-2, IL-4, IL-7, IL-9, IL-15, or IL-21</strong>) brings the receptor chains together (dimerization), allowing the cytoplasmic <strong>JAKs (e.g., Jak1 &amp; Jak3)</strong> to activate each other and <strong>phosphorylate tyrosine residues</strong> on the cytoplasmic tails of the receptor."
+        },
+        {
+          title: "Step 3: STATs Bind Phosphorylated Receptor & Are Phosphorylated",
+          desc: "Inactive transcription factors of the <strong>STAT family</strong> (STAT1–4, 5a, 5b, or 6) bind via their <strong>SH2 domains</strong> to the phosphorylated receptor tails and are in turn phosphorylated by the activated JAKs."
+        },
+        {
+          title: "Step 4: Active STAT Dimer Translocates to Nucleus",
+          desc: "Phosphorylated STATs dissociate from the receptor, form <strong>active STAT dimers</strong>, and translocate into the <strong>nucleus</strong> to initiate target gene transcription."
+        }
+      ];
+
+      const jakStepsInhibited = [
+        {
+          title: "Step 1: JAK Inhibitor Bound to Cytoplasmic JAKs (Example: Tofacitinib)",
+          desc: "<strong>Note — Illustrative Example:</strong> Here, <strong>Tofacitinib</strong> (an approved <strong>Jak1/Jak3</strong> inhibitor used in rheumatoid arthritis and psoriatic arthritis) is shown as an example blocking a <strong>Jak1/Jak3-dependent cytokine</strong> (such as <strong>IL-2, IL-4, IL-7, IL-9, IL-15, or IL-21</strong>). Other JAK inhibitors target different JAK pairs and cytokines."
+        },
+        {
+          title: "Step 2: Cytokine Binds & Receptor Dimerizes, but JAKs Cannot Phosphorylate Tails",
+          desc: "Even though the cytokine (e.g., <strong>IL-2 or IL-4</strong>) binds and dimerizes the two receptor chains, the bound <strong>JAK inhibitor (e.g., Tofacitinib)</strong> blocks Jak1/Jak3 kinase activity—preventing phosphorylation of the receptor's cytoplasmic tails."
+        },
+        {
+          title: "Step 3: STAT Recruitment & Phosphorylation Are Blocked",
+          desc: "Because the cytoplasmic receptor tails lack phosphorylated tyrosine docking sites, inactive <strong>STATs</strong> cannot bind via their SH2 domains or become phosphorylated by JAKs."
+        },
+        {
+          title: "Step 4: No STAT Dimerization & No Gene Transcription",
+          desc: "Without phosphorylated STAT dimers translocating into the nucleus, downstream cytokine-driven gene expression is silenced (reducing inflammation, though targeting a JAK pair affects multiple cytokines that share those JAKs)."
+        }
+      ];
+
+      let t3JakStep = 0;
+      function renderT3Jak() {
+        const steps = t3JakInhibited ? jakStepsInhibited : jakStepsNormal;
+        const s = steps[t3JakStep];
+
+        const stepBadge = document.getElementById("t3JakStepBadge");
+        stepBadge.className = t3JakInhibited ? "pill pill-rose" : "pill pill-indigo";
+        stepBadge.textContent = `Step ${t3JakStep + 1} of 4`;
+
+        const inhBtn = document.getElementById("t3JakInhToggle");
+        inhBtn.textContent = `JAK Inhibitor (e.g., Tofacitinib): ${t3JakInhibited ? "ON" : "OFF"}`;
+        inhBtn.className = t3JakInhibited ? "btn btn-sm btn-rose" : "btn btn-sm";
+
+        const cap = document.getElementById("t3JakCaption");
+        cap.className = t3JakInhibited ? "notes-box rose" : "notes-box indigo";
+        cap.innerHTML = `<strong>${s.title}:</strong> ${s.desc}`;
+
+        document.getElementById("t3JakPrev").disabled = t3JakStep === 0;
+        document.getElementById("t3JakNext").disabled = t3JakStep === 3;
+        document.querySelectorAll("#t3JakDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t3JakStep));
+
+        const layer = document.getElementById("t3JakSvgLayer");
+
+        const cellScaffold = `
+          <rect x="0" y="0" width="760" height="270" fill="#f8fafc"/>
+          <rect x="0" y="88" width="760" height="14" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+          <text x="14" y="81" font-size="9.5" font-weight="800" fill="#64748b" letter-spacing="0.04em">EXTRACELLULAR</text>
+          <text x="14" y="116" font-size="9.5" font-weight="800" fill="#64748b" letter-spacing="0.04em">CYTOPLASM</text>
+          <text x="746" y="81" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">Plasma Membrane</text>
+
+          <path d="M 485 270 C 485 182, 560 152, 760 152 L 760 270 Z" fill="#e0e7ff" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="632" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3" letter-spacing="0.04em">NUCLEUS</text>
+          <line x1="540" y1="234" x2="725" y2="234" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+          <line x1="540" y1="240" x2="725" y2="240" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+          <text x="632" y="256" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3730a3">Target Gene DNA</text>
+        `;
+
+        const inhNotice = t3JakInhibited
+          ? `<rect x="14" y="8" width="465" height="22" rx="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.3"/>
+             <text x="246.5" y="22.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">EXAMPLE INHIBITOR: Tofacitinib (blocks Jak1/Jak3 &rarr; e.g., IL-2, IL-4, IL-7, IL-15)</text>`
+          : "";
+
+        if (t3JakStep === 0) {
+          layer.innerHTML = `
+            ${cellScaffold}
+            ${inhNotice}
+            <polygon points="220,48 234,68 206,68" fill="#f97316"/>
+            <text x="220" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Cytokine (e.g., IL-2 / IL-4)</text>
+
+            <rect x="160" y="64" width="15" height="104" rx="6" fill="#0284c7"/>
+            <rect x="265" y="64" width="15" height="104" rx="6" fill="#7c3aed"/>
+
+            <rect x="140" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
+            <text x="133" y="138" text-anchor="end" font-size="10" font-weight="800" fill="${t3JakInhibited ? "#475569" : "#3f6212"}">Jak1</text>
+            <rect x="279" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
+            <text x="307" y="138" font-size="10" font-weight="800" fill="${t3JakInhibited ? "#475569" : "#115e59"}">Jak3</text>
+
+            ${t3JakInhibited ? `
+              <rect x="136" y="142" width="29" height="14" rx="4" fill="#e11d48"/>
+              <text x="150.5" y="152" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+              <rect x="275" y="142" width="29" height="14" rx="4" fill="#e11d48"/>
+              <text x="289.5" y="152" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+            ` : ""}
+
+            <rect x="345" y="176" width="102" height="26" rx="13" fill="#eab308" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="396" y="193" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Inactive STAT</text>
+          `;
+        } else if (t3JakStep === 1) {
+          layer.innerHTML = `
+            ${cellScaffold}
+            ${inhNotice}
+            <polygon points="220,52 234,72 206,72" fill="#f97316"/>
+            <rect x="203" y="68" width="15" height="104" rx="6" fill="#0284c7"/>
+            <rect x="222" y="68" width="15" height="104" rx="6" fill="#7c3aed"/>
+
+            <rect x="182" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
+            <rect x="237" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
+
+            ${t3JakInhibited ? `
+              <rect x="178" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
+              <text x="192.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+              <rect x="233" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
+              <text x="247.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+              <rect x="285" y="122" width="275" height="24" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.3"/>
+              <text x="422.5" y="137.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; Jak1/Jak3 Blocked — No Tail Phosphorylation</text>
+            ` : `
+              <circle cx="198" cy="164" r="6" fill="#e11d48"/><text x="187" y="168" text-anchor="end" font-size="9.5" font-weight="800" fill="#be123c">P</text>
+              <circle cx="242" cy="164" r="6" fill="#e11d48"/><text x="253" y="168" font-size="9.5" font-weight="800" fill="#be123c">P</text>
+              <text x="280" y="138" font-size="10" font-weight="800" fill="#3f6212">JAKs Activated &rarr; Receptor Tails Phosphorylated</text>
+            `}
+
+            <rect x="345" y="182" width="102" height="26" rx="13" fill="#eab308" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="396" y="199" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Inactive STAT</text>
+          `;
+        } else if (t3JakStep === 2) {
+          layer.innerHTML = `
+            ${cellScaffold}
+            ${inhNotice}
+            <polygon points="220,52 234,72 206,72" fill="#f97316"/>
+            <rect x="203" y="68" width="15" height="104" rx="6" fill="#0284c7"/>
+            <rect x="222" y="68" width="15" height="104" rx="6" fill="#7c3aed"/>
+            <rect x="182" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
+            <rect x="237" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
+
+            ${t3JakInhibited ? `
+              <rect x="178" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
+              <text x="192.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+              <rect x="233" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
+              <text x="247.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+              <rect x="325" y="162" width="118" height="26" rx="13" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="384" y="179" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">STAT Cannot Dock</text>
+              <text x="225" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; No P-Tyr docking sites &rarr; STATs stay unphosphorylated</text>
+            ` : `
+              <circle cx="198" cy="164" r="6" fill="#e11d48"/>
+              <circle cx="242" cy="164" r="6" fill="#e11d48"/>
+              <rect x="115" y="158" width="78" height="24" rx="12" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="154" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">STAT-P</text>
+              <rect x="247" y="158" width="78" height="24" rx="12" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="286" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">STAT-P</text>
+              <text x="220" y="202" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">STATs Bind via SH2 Domain &amp; Get Phosphorylated</text>
+            `}
+          `;
+        } else {
+          layer.innerHTML = `
+            ${cellScaffold}
+            ${inhNotice}
+            <polygon points="220,52 234,72 206,72" fill="#f97316"/>
+            <rect x="203" y="68" width="15" height="104" rx="6" fill="#0284c7"/>
+            <rect x="222" y="68" width="15" height="104" rx="6" fill="#7c3aed"/>
+            <rect x="182" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
+            <rect x="237" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
+
+            ${t3JakInhibited ? `
+              <rect x="178" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
+              <text x="192.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+              <rect x="233" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
+              <text x="247.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
+              <rect x="200" y="204" width="235" height="28" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+              <text x="317.5" y="222" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; No STAT Dimer Translocation</text>
+              <text x="632" y="212" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; Transcription Silenced</text>
+            ` : `
+              <rect x="275" y="176" width="76" height="28" rx="8" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+              <text x="313" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#713f12">STAT-P</text>
+              <circle cx="275" cy="190" r="6.5" fill="#e11d48"/>
+
+              <rect x="351" y="176" width="76" height="28" rx="8" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+              <text x="389" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#713f12">STAT-P</text>
+              <circle cx="427" cy="190" r="6.5" fill="#e11d48"/>
+
+              <line x1="440" y1="192" x2="515" y2="208" stroke="#4f46e5" stroke-width="2.8" stroke-dasharray="6 4" marker-end="url(#t3ArrowIndigo)" class="signal-flow"/>
+              <text x="632" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">Gene Transcription (STAT)</text>
+            `}
+          `;
+        }
       }
-    ];
 
-    const jakStepsInhibited = [
-      {
-        title: "Step 1: JAK Inhibitor Bound to Cytoplasmic JAKs (Example: Tofacitinib)",
-        desc: "<strong>Note — Illustrative Example:</strong> Here, <strong>Tofacitinib</strong> (an approved <strong>Jak1/Jak3</strong> inhibitor used in rheumatoid arthritis and psoriatic arthritis) is shown as an example blocking a <strong>Jak1/Jak3-dependent cytokine</strong> (such as <strong>IL-2, IL-4, IL-7, IL-9, IL-15, or IL-21</strong>). Other JAK inhibitors target different JAK pairs and cytokines."
-      },
-      {
-        title: "Step 2: Cytokine Binds & Receptor Dimerizes, but JAKs Cannot Phosphorylate Tails",
-        desc: "Even though the cytokine (e.g., <strong>IL-2 or IL-4</strong>) binds and dimerizes the two receptor chains, the bound <strong>JAK inhibitor (e.g., Tofacitinib)</strong> blocks Jak1/Jak3 kinase activity—preventing phosphorylation of the receptor's cytoplasmic tails."
-      },
-      {
-        title: "Step 3: STAT Recruitment & Phosphorylation Are Blocked",
-        desc: "Because the cytoplasmic receptor tails lack phosphorylated tyrosine docking sites, inactive <strong>STATs</strong> cannot bind via their SH2 domains or become phosphorylated by JAKs."
-      },
-      {
-        title: "Step 4: No STAT Dimerization & No Gene Transcription",
-        desc: "Without phosphorylated STAT dimers translocating into the nucleus, downstream cytokine-driven gene expression is silenced (reducing inflammation, though targeting a JAK pair affects multiple cytokines that share those JAKs)."
-      }
-    ];
-
-    let t3JakStep = 0;
-    function renderT3Jak() {
-      const steps = t3JakInhibited ? jakStepsInhibited : jakStepsNormal;
-      const s = steps[t3JakStep];
-
-      const stepBadge = document.getElementById("t3JakStepBadge");
-      stepBadge.className = t3JakInhibited ? "pill pill-rose" : "pill pill-indigo";
-      stepBadge.textContent = `Step ${t3JakStep + 1} of 4`;
-
-      const inhBtn = document.getElementById("t3JakInhToggle");
-      inhBtn.textContent = `JAK Inhibitor (e.g., Tofacitinib): ${t3JakInhibited ? "ON" : "OFF"}`;
-      inhBtn.className = t3JakInhibited ? "btn btn-sm btn-rose" : "btn btn-sm";
-
-      const cap = document.getElementById("t3JakCaption");
-      cap.className = t3JakInhibited ? "notes-box rose" : "notes-box indigo";
-      cap.innerHTML = `<strong>${s.title}:</strong> ${s.desc}`;
-
-      document.getElementById("t3JakPrev").disabled = t3JakStep === 0;
-      document.getElementById("t3JakNext").disabled = t3JakStep === 3;
-      document.querySelectorAll("#t3JakDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t3JakStep));
-
-      const layer = document.getElementById("t3JakSvgLayer");
-
-      // Shared cellular backdrop: Extracellular space, Plasma Membrane, Cytoplasm, and Nucleus
-      const cellScaffold = `
-        <rect x="0" y="0" width="760" height="270" fill="#f8fafc"/>
-        <!-- Plasma Membrane -->
-        <rect x="0" y="88" width="760" height="14" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
-        <text x="14" y="81" font-size="9.5" font-weight="800" fill="#64748b" letter-spacing="0.04em">EXTRACELLULAR</text>
-        <text x="14" y="116" font-size="9.5" font-weight="800" fill="#64748b" letter-spacing="0.04em">CYTOPLASM</text>
-        <text x="746" y="81" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">Plasma Membrane</text>
-
-        <!-- Nucleus (Bottom Right) -->
-        <path d="M 485 270 C 485 182, 560 152, 760 152 L 760 270 Z" fill="#e0e7ff" stroke="#818cf8" stroke-width="2.5" stroke-dasharray="6 4"/>
-        <text x="632" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3" letter-spacing="0.04em">NUCLEUS</text>
-        <!-- DNA Double-Strand Line inside Nucleus -->
-        <line x1="540" y1="234" x2="725" y2="234" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
-        <line x1="540" y1="240" x2="725" y2="240" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
-        <text x="632" y="256" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3730a3">Target Gene DNA</text>
-      `;
-
-      const inhNotice = t3JakInhibited
-        ? `<rect x="14" y="8" width="465" height="22" rx="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.3"/>
-           <text x="246.5" y="22.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">EXAMPLE INHIBITOR: Tofacitinib (blocks Jak1/Jak3 &rarr; e.g., IL-2, IL-4, IL-7, IL-15)</text>`
-        : "";
-
-      if (t3JakStep === 0) {
-        layer.innerHTML = `
-          ${cellScaffold}
-          ${inhNotice}
-          <!-- Unbound Cytokine -->
-          <polygon points="220,48 234,68 206,68" fill="#f97316"/>
-          <text x="220" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Cytokine (e.g., IL-2 / IL-4)</text>
-
-          <!-- Separated Receptor Chains spanning Plasma Membrane (y=88..102) -->
-          <rect x="160" y="64" width="15" height="104" rx="6" fill="#0284c7"/>
-          <rect x="265" y="64" width="15" height="104" rx="6" fill="#7c3aed"/>
-
-          <!-- Cytoplasmic JAKs -->
-          <rect x="140" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
-          <text x="133" y="138" text-anchor="end" font-size="10" font-weight="800" fill="${t3JakInhibited ? "#475569" : "#3f6212"}">Jak1</text>
-          <rect x="279" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
-          <text x="307" y="138" font-size="10" font-weight="800" fill="${t3JakInhibited ? "#475569" : "#115e59"}">Jak3</text>
-
-          ${t3JakInhibited ? `
-            <rect x="136" y="142" width="29" height="14" rx="4" fill="#e11d48"/>
-            <text x="150.5" y="152" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-            <rect x="275" y="142" width="29" height="14" rx="4" fill="#e11d48"/>
-            <text x="289.5" y="152" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-          ` : ""}
-
-          <!-- Inactive STAT in Cytoplasm -->
-          <rect x="345" y="176" width="102" height="26" rx="13" fill="#eab308" stroke="#ca8a04" stroke-width="1.5"/>
-          <text x="396" y="193" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Inactive STAT</text>
-        `;
-      } else if (t3JakStep === 1) {
-        layer.innerHTML = `
-          ${cellScaffold}
-          ${inhNotice}
-          <!-- Bound Cytokine & Dimerized Receptor spanning Plasma Membrane -->
-          <polygon points="220,52 234,72 206,72" fill="#f97316"/>
-          <rect x="203" y="68" width="15" height="104" rx="6" fill="#0284c7"/>
-          <rect x="222" y="68" width="15" height="104" rx="6" fill="#7c3aed"/>
-
-          <!-- Dimerized Cytoplasmic JAKs -->
-          <rect x="182" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
-          <rect x="237" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
-
-          ${t3JakInhibited ? `
-            <rect x="178" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
-            <text x="192.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-            <rect x="233" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
-            <text x="247.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-            <rect x="285" y="122" width="275" height="24" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.3"/>
-            <text x="422.5" y="137.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; Jak1/Jak3 Blocked — No Tail Phosphorylation</text>
-          ` : `
-            <circle cx="198" cy="164" r="6" fill="#e11d48"/><text x="187" y="168" text-anchor="end" font-size="9.5" font-weight="800" fill="#be123c">P</text>
-            <circle cx="242" cy="164" r="6" fill="#e11d48"/><text x="253" y="168" font-size="9.5" font-weight="800" fill="#be123c">P</text>
-            <text x="280" y="138" font-size="10" font-weight="800" fill="#3f6212">JAKs Activated &rarr; Receptor Tails Phosphorylated</text>
-          `}
-
-          <rect x="345" y="182" width="102" height="26" rx="13" fill="#eab308" stroke="#ca8a04" stroke-width="1.5"/>
-          <text x="396" y="199" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Inactive STAT</text>
-        `;
-      } else if (t3JakStep === 2) {
-        layer.innerHTML = `
-          ${cellScaffold}
-          ${inhNotice}
-          <polygon points="220,52 234,72 206,72" fill="#f97316"/>
-          <rect x="203" y="68" width="15" height="104" rx="6" fill="#0284c7"/>
-          <rect x="222" y="68" width="15" height="104" rx="6" fill="#7c3aed"/>
-          <rect x="182" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
-          <rect x="237" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
-
-          ${t3JakInhibited ? `
-            <rect x="178" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
-            <text x="192.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-            <rect x="233" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
-            <text x="247.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-            <rect x="325" y="162" width="118" height="26" rx="13" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="384" y="179" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">STAT Cannot Dock</text>
-            <text x="225" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; No P-Tyr docking sites &rarr; STATs stay unphosphorylated</text>
-          ` : `
-            <circle cx="198" cy="164" r="6" fill="#e11d48"/>
-            <circle cx="242" cy="164" r="6" fill="#e11d48"/>
-            <rect x="115" y="158" width="78" height="24" rx="12" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-            <text x="154" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">STAT-P</text>
-            <rect x="247" y="158" width="78" height="24" rx="12" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-            <text x="286" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">STAT-P</text>
-            <text x="220" y="202" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">STATs Bind via SH2 Domain &amp; Get Phosphorylated</text>
-          `}
-        `;
-      } else {
-        layer.innerHTML = `
-          ${cellScaffold}
-          ${inhNotice}
-          <polygon points="220,52 234,72 206,72" fill="#f97316"/>
-          <rect x="203" y="68" width="15" height="104" rx="6" fill="#0284c7"/>
-          <rect x="222" y="68" width="15" height="104" rx="6" fill="#7c3aed"/>
-          <rect x="182" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#65a30d"}"/>
-          <rect x="237" y="118" width="21" height="32" rx="6" fill="${t3JakInhibited ? "#94a3b8" : "#0d9488"}"/>
-
-          ${t3JakInhibited ? `
-            <rect x="178" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
-            <text x="192.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-            <rect x="233" y="142" width="29" height="15" rx="4" fill="#e11d48"/>
-            <text x="247.5" y="152.5" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">INH</text>
-            <rect x="200" y="204" width="235" height="28" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
-            <text x="317.5" y="222" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; No STAT Dimer Translocation</text>
-            <text x="632" y="212" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; Transcription Silenced</text>
-          ` : `
-            <!-- Two Bound STAT-P Pills with Red Phosphate Circles pointing into Nucleus -->
-            <rect x="275" y="176" width="76" height="28" rx="8" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
-            <text x="313" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#713f12">STAT-P</text>
-            <circle cx="275" cy="190" r="6.5" fill="#e11d48"/>
-
-            <rect x="351" y="176" width="76" height="28" rx="8" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
-            <text x="389" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#713f12">STAT-P</text>
-            <circle cx="427" cy="190" r="6.5" fill="#e11d48"/>
-
-            <!-- Dashed Arrow pointing from STAT-P Dimer into the Nucleus -->
-            <line x1="440" y1="192" x2="515" y2="208" stroke="#4f46e5" stroke-width="2.8" stroke-dasharray="6 4" marker-end="url(#t3ArrowIndigo)" class="signal-flow"/>
-            <text x="632" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">Gene Transcription (STAT)</text>
-          `}
-        `;
-      }
-    }
-
-    document.getElementById("t3JakInhToggle").addEventListener("click", () => {
-      t3JakInhibited = !t3JakInhibited;
-      renderT3Jak();
-    });
-    document.getElementById("t3JakPrev").addEventListener("click", () => { stopAllAutoTimers(); if (t3JakStep > 0) { t3JakStep--; renderT3Jak(); } });
-    document.getElementById("t3JakNext").addEventListener("click", () => { stopAllAutoTimers(); if (t3JakStep < 3) { t3JakStep++; renderT3Jak(); } });
-    document.getElementById("t3JakReset").addEventListener("click", () => { stopAllAutoTimers(); t3JakStep = 0; t3JakInhibited = false; renderT3Jak(); });
-    document.querySelectorAll("#t3JakDots .step-dot").forEach((d) => {
-      d.addEventListener("click", () => { stopAllAutoTimers(); t3JakStep = Number(d.getAttribute("data-step")); renderT3Jak(); });
-    });
-    document.getElementById("t3JakPlay").addEventListener("click", () => {
-      if (autoTimers.jak) { stopAllAutoTimers(); return; }
-      stopAllAutoTimers();
-      document.getElementById("t3JakPlay").innerHTML = "&#9646;&#9646; Pause";
-      autoTimers.jak = setInterval(() => {
-        t3JakStep = (t3JakStep + 1) % 4;
+      document.getElementById("t3JakInhToggle").addEventListener("click", () => {
+        t3JakInhibited = !t3JakInhibited;
         renderT3Jak();
-      }, 2200);
-    });
+      });
+      document.getElementById("t3JakPrev").addEventListener("click", () => { stopAllAutoTimers(); if (t3JakStep > 0) { t3JakStep--; renderT3Jak(); } });
+      document.getElementById("t3JakNext").addEventListener("click", () => { stopAllAutoTimers(); if (t3JakStep < 3) { t3JakStep++; renderT3Jak(); } });
+      document.getElementById("t3JakReset").addEventListener("click", () => { stopAllAutoTimers(); t3JakStep = 0; t3JakInhibited = false; renderT3Jak(); });
+      document.querySelectorAll("#t3JakDots .step-dot").forEach((d) => {
+        d.addEventListener("click", () => { stopAllAutoTimers(); t3JakStep = Number(d.getAttribute("data-step")); renderT3Jak(); });
+      });
+      document.getElementById("t3JakPlay").addEventListener("click", () => {
+        if (autoTimers.jak) { stopAllAutoTimers(); return; }
+        stopAllAutoTimers();
+        document.getElementById("t3JakPlay").innerHTML = "&#9646;&#9646; Pause";
+        autoTimers.jak = setInterval(() => {
+          t3JakStep = (t3JakStep + 1) % 4;
+          renderT3Jak();
+        }, 2200);
+      });
+
       // Sim 2: GPCR
       let t3GpcrStep = 0;
       function renderT3Gpcr() {
@@ -2931,7 +2837,7 @@ if (wrongs.length === 0) {
       let t3ExtStep = 0;
       function renderT3Ext() {
         const ph = extravPhases[t3ExtStep];
-        document.getElementById("t3ExtSvgLayer").innerHTML = buildExtravSvg(t3ExtStep, "t3ExtArrow");
+        document.getElementById("t3ExtSvgLayer").innerHTML = buildExtravSvg(t3ExtStep);
         document.getElementById("t3ExtCaption").innerHTML = `<strong>${ph.title}:</strong> ${ph.desc}`;
         document.getElementById("t3ExtStepBadge").textContent = `Phase ${t3ExtStep + 1} of 4: ${ph.title.replace(/^Phase \d: /, "")}`;
         document.getElementById("t3ExtPrev").disabled = t3ExtStep === 0;
@@ -3012,792 +2918,799 @@ if (wrongs.length === 0) {
         b.addEventListener("click", () => { t3LipidPreset = b.getAttribute("data-preset"); renderT3Lipid(); });
       });
 
-     // Sim 5: Type I IFN & IFIT1/IFIT2 (Ribosomal 60S Docking & IFIT Blockade)
-    const ifnSteps = [
-      {
-        title: "Step 1: Pre-Initiation Complex on Viral mRNA (eIFs Bound)",
-        boxClass: "teal",
-        desc: "The small <strong>40S ribosomal subunit</strong> binds the viral mRNA strand while eukaryotic initiation factors (<strong>eIFs</strong>, including <strong>eIF3</strong>) sit perched on top of the mRNA. The large <strong>60S ribosomal subunit</strong> (with its three E, P, and A tRNA slots) remains separated above until eIFs are released."
-      },
-      {
-        title: "Step 2: eIFs Release & 60S Subunit Joins for Translation",
-        boxClass: "indigo",
-        desc: "Upon start-codon recognition, the <strong>eIFs dissociate</strong> from the complex, allowing the large <strong>60S ribosomal subunit</strong> to clamp down onto the 40S subunit. Charged <strong>tRNAs</strong> enter the P/A slots and synthesize the growing <strong>viral polypeptide chain</strong>."
-      },
-      {
-        title: "Step 3: Type I IFN Response — IFIT1 & IFIT2 Binds to eIFs to Block 60S",
-        boxClass: "rose",
-        desc: "Type I interferons induce <strong>IFIT1 and IFIT2</strong>, which bind directly to <strong>eIFs</strong> (subunits C and E of eIF3) and sits between the initiation complex and the 40S–mRNA platform. Because <strong>eIFs remain trapped</strong>, the <strong>60S subunit cannot dock</strong> and viral protein synthesis is halted."
-      }
-    ];
-
-    function drawRibbonMrna(startX, y, numBases = 18) {
-      const baseColors = [
-        { b: "G", c: "#2563eb" },
-        { b: "U", c: "#dc2626" },
-        { b: "C", c: "#16a34a" },
-        { b: "A", c: "#d97706" }
+      // Sim 5: Type I IFN & IFIT1/IFIT2 (Ribosomal 60S Docking & IFIT Blockade)
+      const ifnSteps = [
+        {
+          title: "Step 1: Pre-Initiation Complex on Viral mRNA (eIFs Bound)",
+          boxClass: "teal",
+          desc: "The small <strong>40S ribosomal subunit</strong> binds the viral mRNA strand while eukaryotic initiation factors (<strong>eIFs</strong>, including <strong>eIF3</strong>) sit perched on top of the mRNA. The large <strong>60S ribosomal subunit</strong> (with its three E, P, and A tRNA slots) remains separated above until eIFs are released."
+        },
+        {
+          title: "Step 2: eIFs Release & 60S Subunit Joins for Translation",
+          boxClass: "indigo",
+          desc: "Upon start-codon recognition, the <strong>eIFs dissociate</strong> from the complex, allowing the large <strong>60S ribosomal subunit</strong> to clamp down onto the 40S subunit. Charged <strong>tRNAs</strong> enter the P/A slots and synthesize the growing <strong>viral polypeptide chain</strong>."
+        },
+        {
+          title: "Step 3: Type I IFN Response — IFIT1 & IFIT2 Binds to eIFs to Block 60S",
+          boxClass: "rose",
+          desc: "Type I interferons induce <strong>IFIT1 and IFIT2</strong>, which bind directly to <strong>eIFs</strong> (subunits C and E of eIF3) and sits between the initiation complex and the 40S–mRNA platform. Because <strong>eIFs remain trapped</strong>, the <strong>60S subunit cannot dock</strong> and viral protein synthesis is halted."
+        }
       ];
-      const step = 13;
-      const totalW = numBases * step;
-      let html = `<rect x="${startX - 4}" y="${y}" width="${totalW + 8}" height="6" rx="3" fill="#94a3b8"/>`;
-      for (let i = 0; i < numBases; i++) {
-        const item = baseColors[(i * 3 + (i % 2)) % 4];
-        const bx = startX + i * step;
-        html += `
-          <rect x="${bx}" y="${y - 10}" width="10" height="10" rx="2" fill="${item.c}"/>
-          <text x="${bx + 5}" y="${y - 2.5}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">${item.b}</text>
-        `;
+
+      function drawRibbonMrna(startX, y, numBases = 18) {
+        const baseColors = [
+          { b: "G", c: "#2563eb" },
+          { b: "U", c: "#dc2626" },
+          { b: "C", c: "#16a34a" },
+          { b: "A", c: "#d97706" }
+        ];
+        const step = 13;
+        const totalW = numBases * step;
+        let html = `<rect x="${startX - 4}" y="${y}" width="${totalW + 8}" height="6" rx="3" fill="#94a3b8"/>`;
+        for (let i = 0; i < numBases; i++) {
+          const item = baseColors[(i * 3 + (i % 2)) % 4];
+          const bx = startX + i * step;
+          html += `
+            <rect x="${bx}" y="${y - 10}" width="10" height="10" rx="2" fill="${item.c}"/>
+            <text x="${bx + 5}" y="${y - 2.5}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">${item.b}</text>
+          `;
+        }
+        return html;
       }
-      return html;
-    }
 
-    function drawLarge60S(cx, cy, showSlots = true) {
-      return `
-        <g transform="translate(${cx},${cy})">
-          <path d="M -78 24 C -84 24, -88 12, -78 2 C -74 -16, -54 -22, -40 -16 C -26 -36, 18 -38, 34 -18 C 56 -24, 82 -10, 82 12 C 82 22, 74 24, 64 24 Z"
-                fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
-          ${showSlots ? `
-            <rect x="-38" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
-            <rect x="-11" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
-            <rect x="16" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
-          ` : ""}
-          <text x="0" y="-34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">60S Large Subunit</text>
-        </g>
-      `;
-    }
-
-    function drawSmall40S(cx, cy) {
-      return `
-        <g transform="translate(${cx},${cy})">
-          <path d="M -66 -12 L 66 -12 C 74 -12, 76 0, 66 8 C 52 16, 22 14, 4 18 C -18 24, -52 20, -64 6 C -74 -2, -72 -12, -66 -12 Z"
-                fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
-          <text x="0" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">40S Small Subunit</text>
-        </g>
-      `;
-    }
-
-    let t3IfnStep = 0;
-    function renderT3Ifn() {
-      const s = ifnSteps[t3IfnStep];
-      const stepBadge = document.getElementById("t3IfnStepBadge");
-      stepBadge.className = t3IfnStep === 2 ? "pill pill-rose" : "pill pill-teal";
-      stepBadge.textContent = `Step ${t3IfnStep + 1} of 3`;
-
-      const cap = document.getElementById("t3IfnCaption");
-      cap.className = `notes-box ${s.boxClass}`;
-      cap.innerHTML = `<strong>${s.title}:</strong> ${s.desc}`;
-
-      document.getElementById("t3IfnPrev").disabled = t3IfnStep === 0;
-      document.getElementById("t3IfnNext").disabled = t3IfnStep === 2;
-      document.querySelectorAll("#t3IfnDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t3IfnStep));
-
-      const layer = document.getElementById("t3IfnSvgLayer");
-
-      if (t3IfnStep === 0) {
-        layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="270" fill="#f8fafc"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#0f766e">1. PRE-INITIATION COMPLEX: eIFs SIT ON 40S–mRNA (60S SEPARATED ABOVE)</text>
-
-          <!-- 60S Large Subunit hovering above -->
-          ${drawLarge60S(380, 74, true)}
-
-          <!-- Orange eIFs Circle perched on mRNA -->
-          <circle cx="380" cy="144" r="28" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
-          <text x="380" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
-
-          <!-- Viral mRNA Ribbon -->
-          ${drawRibbonMrna(263, 180, 18)}
-          <text x="515" y="182" font-size="10" font-weight="800" fill="#334155">Viral mRNA</text>
-
-          <!-- 40S Small Subunit below -->
-          ${drawSmall40S(380, 198)}
-        `;
-      } else if (t3IfnStep === 1) {
-        layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="270" fill="#eef2ff"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#3730a3">2. eIFs RELEASED &rarr; 60S DOCKS &amp; POLYPEPTIDE CHAIN ELONGATES</text>
-
-          <!-- Released eIFs top-left with curved dissociation arrow -->
-          <circle cx="195" cy="76" r="28" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
-          <text x="195" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
-          <text x="195" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">eIFs Released</text>
-          <path d="M 308 118 Q 268 82 229 78" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#t3ArrowSlate)" class="signal-flow"/>
-
-          <!-- Assembled 60S docked directly onto 40S -->
-          <g transform="translate(390,136)">
+      function drawLarge60S(cx, cy, showSlots = true) {
+        return `
+          <g transform="translate(${cx},${cy})">
             <path d="M -78 24 C -84 24, -88 12, -78 2 C -74 -16, -54 -22, -40 -16 C -26 -36, 18 -38, 34 -18 C 56 -24, 82 -10, 82 12 C 82 22, 74 24, 64 24 Z"
                   fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
-            <!-- E site (empty) -->
-            <rect x="-38" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
-            <!-- P site (occupied by active green tRNA) -->
-            <rect x="-11" y="-12" width="20" height="32" rx="5" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/>
-            <!-- A site (incoming) -->
-            <rect x="16" y="-12" width="20" height="32" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="1.4"/>
-            <text x="-88" y="-6" text-anchor="end" font-size="10.5" font-weight="800" fill="#334155">60S Subunit</text>
+            ${showSlots ? `
+              <rect x="-38" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+              <rect x="-11" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+              <rect x="16" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+            ` : ""}
+            <text x="0" y="-34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">60S Large Subunit</text>
           </g>
-
-          <!-- Growing Polypeptide Bead Chain emerging from P-site -->
-          <path d="M 389 124 C 389 102, 412 86, 434 86 C 454 86, 466 72, 488 70 C 508 68, 520 56, 536 46"
-                fill="none" stroke="#475569" stroke-width="2"/>
-          <circle cx="389" cy="112" r="6" fill="#86efac" stroke="#15803d" stroke-width="1.4"/>
-          <circle cx="408" cy="92" r="6.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.4"/>
-          <circle cx="432" cy="86" r="6.5" fill="#c084fc" stroke="#7e22ce" stroke-width="1.4"/>
-          <circle cx="456" cy="81" r="6.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4"/>
-          <circle cx="480" cy="71" r="6.5" fill="#f43f5e" stroke="#be123c" stroke-width="1.4"/>
-          <circle cx="504" cy="66" r="6.5" fill="#ec4899" stroke="#9d174d" stroke-width="1.4"/>
-          <circle cx="526" cy="53" r="6.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4"/>
-          <text x="542" y="56" font-size="10" font-weight="800" fill="#3730a3">Growing Viral Polypeptide</text>
-
-          <!-- Viral mRNA Ribbon -->
-          ${drawRibbonMrna(273, 172, 18)}
-
-          <!-- 40S Small Subunit -->
-          ${drawSmall40S(390, 190)}
-        `;
-      } else {
-        layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="270" fill="#fff1f2"/>
-          <text x="18" y="24" font-size="11" font-weight="800" fill="#be123c">3. TYPE I IFN RESPONSE: IFIT1 &amp; IFIT2 BINDS TO eIFs &rarr; 60S BLOCKED</text>
-
-          <!-- 60S Large Subunit stranded above -->
-          ${drawLarge60S(340, 72, true)}
-
-          <!-- Red steric barrier line between 60S and eIFs/IFIT complex -->
-          <line x1="215" y1="106" x2="465" y2="106" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>
-          <rect x="474" y="95" width="175" height="22" rx="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
-          <text x="561.5" y="109.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; 60S Docking Blocked</text>
-
-          <!-- Orange eIFs Circle elevated by IFIT1 & IFIT2 -->
-          <circle cx="340" cy="138" r="27" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
-          <text x="340" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
-
-          <!-- Left & Right Blue IFIT1 / IFIT2 Spheres wedged underneath eIFs -->
-          <circle cx="305" cy="156" r="19" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="305" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">IFIT1</text>
-
-          <circle cx="375" cy="156" r="19" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="375" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">IFIT2</text>
-
-          <text x="412" y="154" font-size="9.5" font-weight="800" fill="#1d4ed8">&larr; Bind eIF3 (C &amp; E) &amp; trap eIFs</text>
-          <text x="412" y="168" font-size="9" font-weight="700" fill="#9f1239">(Prevents ribosome assembly)</text>
-
-          <!-- Viral mRNA Ribbon -->
-          ${drawRibbonMrna(223, 186, 18)}
-
-          <!-- 40S Small Subunit below -->
-          ${drawSmall40S(340, 204)}
         `;
       }
-    }
 
-    document.getElementById("t3IfnPrev").addEventListener("click", () => { stopAllAutoTimers(); if (t3IfnStep > 0) { t3IfnStep--; renderT3Ifn(); } });
-    document.getElementById("t3IfnNext").addEventListener("click", () => { stopAllAutoTimers(); if (t3IfnStep < 2) { t3IfnStep++; renderT3Ifn(); } });
-    document.getElementById("t3IfnReset").addEventListener("click", () => { stopAllAutoTimers(); t3IfnStep = 0; renderT3Ifn(); });
-    document.querySelectorAll("#t3IfnDots .step-dot").forEach((d) => {
-      d.addEventListener("click", () => { stopAllAutoTimers(); t3IfnStep = Number(d.getAttribute("data-step")); renderT3Ifn(); });
-    });
-    document.getElementById("t3IfnPlay").addEventListener("click", () => {
-      if (autoTimers.ifn) { stopAllAutoTimers(); return; }
-      stopAllAutoTimers();
-      document.getElementById("t3IfnPlay").innerHTML = "&#9646;&#9646; Pause";
-      autoTimers.ifn = setInterval(() => {
-        t3IfnStep = (t3IfnStep + 1) % 3;
-        renderT3Ifn();
-      }, 2200);
-    });
+      function drawSmall40S(cx, cy) {
+        return `
+          <g transform="translate(${cx},${cy})">
+            <path d="M -66 -12 L 66 -12 C 74 -12, 76 0, 66 8 C 52 16, 22 14, 4 18 C -18 24, -52 20, -64 6 C -74 -2, -72 -12, -66 -12 Z"
+                  fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+            <text x="0" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">40S Small Subunit</text>
+          </g>
+        `;
+      }
+
+      let t3IfnStep = 0;
+      function renderT3Ifn() {
+        const s = ifnSteps[t3IfnStep];
+        const stepBadge = document.getElementById("t3IfnStepBadge");
+        stepBadge.className = t3IfnStep === 2 ? "pill pill-rose" : "pill pill-teal";
+        stepBadge.textContent = `Step ${t3IfnStep + 1} of 3`;
+
+        const cap = document.getElementById("t3IfnCaption");
+        cap.className = `notes-box ${s.boxClass}`;
+        cap.innerHTML = `<strong>${s.title}:</strong> ${s.desc}`;
+
+        document.getElementById("t3IfnPrev").disabled = t3IfnStep === 0;
+        document.getElementById("t3IfnNext").disabled = t3IfnStep === 2;
+        document.querySelectorAll("#t3IfnDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t3IfnStep));
+
+        const layer = document.getElementById("t3IfnSvgLayer");
+
+        if (t3IfnStep === 0) {
+          layer.innerHTML = `
+            <rect x="0" y="0" width="760" height="270" fill="#f8fafc"/>
+            <text x="18" y="24" font-size="11" font-weight="800" fill="#0f766e">1. PRE-INITIATION COMPLEX: eIFs SIT ON 40S–mRNA (60S SEPARATED ABOVE)</text>
+
+            ${drawLarge60S(380, 74, true)}
+
+            <circle cx="380" cy="144" r="28" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <text x="380" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
+
+            ${drawRibbonMrna(263, 180, 18)}
+            <text x="515" y="182" font-size="10" font-weight="800" fill="#334155">Viral mRNA</text>
+
+            ${drawSmall40S(380, 198)}
+          `;
+        } else if (t3IfnStep === 1) {
+          layer.innerHTML = `
+            <rect x="0" y="0" width="760" height="270" fill="#eef2ff"/>
+            <text x="18" y="24" font-size="11" font-weight="800" fill="#3730a3">2. eIFs RELEASED &rarr; 60S DOCKS &amp; POLYPEPTIDE CHAIN ELONGATES</text>
+
+            <circle cx="195" cy="76" r="28" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <text x="195" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
+            <text x="195" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">eIFs Released</text>
+            <path d="M 308 118 Q 268 82 229 78" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#t3ArrowSlate)" class="signal-flow"/>
+
+            <g transform="translate(390,136)">
+              <path d="M -78 24 C -84 24, -88 12, -78 2 C -74 -16, -54 -22, -40 -16 C -26 -36, 18 -38, 34 -18 C 56 -24, 82 -10, 82 12 C 82 22, 74 24, 64 24 Z"
+                    fill="#e2e8f0" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="-38" y="-12" width="20" height="32" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+              <rect x="-11" y="-12" width="20" height="32" rx="5" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/>
+              <rect x="16" y="-12" width="20" height="32" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="1.4"/>
+              <text x="-88" y="-6" text-anchor="end" font-size="10.5" font-weight="800" fill="#334155">60S Subunit</text>
+            </g>
+
+            <path d="M 389 124 C 389 102, 412 86, 434 86 C 454 86, 466 72, 488 70 C 508 68, 520 56, 536 46"
+                  fill="none" stroke="#475569" stroke-width="2"/>
+            <circle cx="389" cy="112" r="6" fill="#86efac" stroke="#15803d" stroke-width="1.4"/>
+            <circle cx="408" cy="92" r="6.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.4"/>
+            <circle cx="432" cy="86" r="6.5" fill="#c084fc" stroke="#7e22ce" stroke-width="1.4"/>
+            <circle cx="456" cy="81" r="6.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4"/>
+            <circle cx="480" cy="71" r="6.5" fill="#f43f5e" stroke="#be123c" stroke-width="1.4"/>
+            <circle cx="504" cy="66" r="6.5" fill="#ec4899" stroke="#9d174d" stroke-width="1.4"/>
+            <circle cx="526" cy="53" r="6.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4"/>
+            <text x="542" y="56" font-size="10" font-weight="800" fill="#3730a3">Growing Viral Polypeptide</text>
+
+            ${drawRibbonMrna(273, 172, 18)}
+            ${drawSmall40S(390, 190)}
+          `;
+        } else {
+          layer.innerHTML = `
+            <rect x="0" y="0" width="760" height="270" fill="#fff1f2"/>
+            <text x="18" y="24" font-size="11" font-weight="800" fill="#be123c">3. TYPE I IFN RESPONSE: IFIT1 &amp; IFIT2 BINDS TO eIFs &rarr; 60S BLOCKED</text>
+
+            ${drawLarge60S(340, 72, true)}
+
+            <line x1="215" y1="106" x2="465" y2="106" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="474" y="95" width="175" height="22" rx="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="561.5" y="109.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">&#10006; 60S Docking Blocked</text>
+
+            <circle cx="340" cy="138" r="27" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <text x="340" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">eIFs</text>
+
+            <circle cx="305" cy="156" r="19" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="305" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">IFIT1</text>
+
+            <circle cx="375" cy="156" r="19" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="375" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">IFIT2</text>
+
+            <text x="412" y="154" font-size="9.5" font-weight="800" fill="#1d4ed8">&larr; Bind eIF3 (C &amp; E) &amp; trap eIFs</text>
+            <text x="412" y="168" font-size="9" font-weight="700" fill="#9f1239">(Prevents ribosome assembly)</text>
+
+            ${drawRibbonMrna(223, 186, 18)}
+            ${drawSmall40S(340, 204)}
+          `;
+        }
+      }
+
+      document.getElementById("t3IfnPrev").addEventListener("click", () => { stopAllAutoTimers(); if (t3IfnStep > 0) { t3IfnStep--; renderT3Ifn(); } });
+      document.getElementById("t3IfnNext").addEventListener("click", () => { stopAllAutoTimers(); if (t3IfnStep < 2) { t3IfnStep++; renderT3Ifn(); } });
+      document.getElementById("t3IfnReset").addEventListener("click", () => { stopAllAutoTimers(); t3IfnStep = 0; renderT3Ifn(); });
+      document.querySelectorAll("#t3IfnDots .step-dot").forEach((d) => {
+        d.addEventListener("click", () => { stopAllAutoTimers(); t3IfnStep = Number(d.getAttribute("data-step")); renderT3Ifn(); });
+      });
+      document.getElementById("t3IfnPlay").addEventListener("click", () => {
+        if (autoTimers.ifn) { stopAllAutoTimers(); return; }
+        stopAllAutoTimers();
+        document.getElementById("t3IfnPlay").innerHTML = "&#9646;&#9646; Pause";
+        autoTimers.ifn = setInterval(() => {
+          t3IfnStep = (t3IfnStep + 1) % 3;
+          renderT3Ifn();
+        }, 2200);
+      });
 
       /* ====================================================================
          TAB 4: CYTOKINE NETWORK
          ==================================================================== */
       let t4ActiveNet = "pleiotropic";
-    let t4ActiveExampleIdx = 0;
+      let t4ActiveExampleIdx = 0;
 
-    const t4NetworkData = {
-      pleiotropic: {
-        badge: "Pleiotropic Effect",
-        pillClass: "pill-indigo",
-        boxClass: "indigo",
-        definition: "Same cytokine &rarr; multiple effects on different target cells",
-        examples: [
-          {
-            label: "IL-4",
-            bullet: "<strong>IL-4:</strong> Activation/proliferation/differentiation of B cells; proliferation/differentiation of thymocytes (T cells); proliferation of mast cells.",
-            svg: `
-              <circle cx="115" cy="118" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-              <text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
-              <rect x="235" y="101" width="84" height="34" rx="17" fill="#4f46e5"/>
-              <text x="277" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-4</text>
-              <line x1="154" y1="118" x2="230" y2="118" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-              <line x1="322" y1="108" x2="435" y2="48" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
-              <line x1="322" y1="118" x2="435" y2="114" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
-              <line x1="322" y1="128" x2="435" y2="180" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
-              <rect x="442" y="24" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="589" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B Cell &rarr; Activation, Proliferation, Differentiation</text>
-              <rect x="442" y="92" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="589" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Thymocyte &rarr; Proliferation, Differentiation</text>
-              <rect x="442" y="160" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="589" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Mast Cell &rarr; Proliferation</text>
-            `
-          },
-          {
-            label: "IL-6",
-            bullet: "<strong>IL-6:</strong> Growth and differentiation of B and T cells; liver antimicrobial peptides; increased brown adipose tissue thermogenesis.",
-            svg: `
-              <rect x="175" y="101" width="90" height="34" rx="17" fill="#4f46e5"/>
-              <text x="220" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-6</text>
-              <line x1="268" y1="108" x2="395" y2="48" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-              <line x1="268" y1="118" x2="395" y2="114" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-              <line x1="268" y1="128" x2="395" y2="180" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-              <rect x="402" y="24" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="564.5" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B &amp; T Cells &rarr; Growth &amp; Differentiation</text>
-              <rect x="402" y="92" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="564.5" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Liver &rarr; Antimicrobial Peptides</text>
-              <rect x="402" y="160" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="564.5" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Brown Adipose Tissue &rarr; &uarr; Thermogenesis</text>
-            `
-          },
-          {
-            label: "IL-10",
-            bullet: "<strong>IL-10:</strong> Potent anti-inflammatory; increases B-cell survival, suppresses macrophage activity, downregulates pro-inflammatory cytokines.",
-            svg: `
-              <rect x="175" y="101" width="90" height="34" rx="17" fill="#0d9488"/>
-              <text x="220" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-10</text>
-              <line x1="268" y1="108" x2="395" y2="48" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-              <line x1="268" y1="118" x2="395" y2="114" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-              <line x1="268" y1="128" x2="395" y2="180" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-              <rect x="402" y="24" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="564.5" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B Cells &rarr; &uarr; B-Cell Survival</text>
-              <rect x="402" y="92" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="564.5" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Macrophages &rarr; Suppresses Activity</text>
-              <rect x="402" y="160" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="564.5" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Immune Cells &rarr; &darr; Pro-Inflammatory Cytokines</text>
-            `
-          },
-          {
-            label: "TNF-α",
-            bullet: "<strong>TNF-&alpha;:</strong> Induces cell death, modulates mucus secretion, induces pro-inflammatory cytokines, stimulates adhesion proteins, increases brown adipose tissue thermogenesis.",
-            svg: `
-              <rect x="155" y="101" width="94" height="34" rx="17" fill="#e11d48"/>
-              <text x="202" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">TNF-&alpha;</text>
-              <line x1="252" y1="106" x2="380" y2="34" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
-              <line x1="252" y1="112" x2="380" y2="76" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
-              <line x1="252" y1="118" x2="380" y2="118" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
-              <line x1="252" y1="124" x2="380" y2="160" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
-              <line x1="252" y1="130" x2="380" y2="200" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
-              <rect x="388" y="16" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-              <text x="558" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Target Cells &rarr; Induces Cell Death</text>
-              <rect x="388" y="58" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-              <text x="558" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Epithelium &rarr; Modulates Mucus Secretion</text>
-              <rect x="388" y="100" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-              <text x="558" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Immune Cells &rarr; Induces Pro-Inflammatory Cytokines</text>
-              <rect x="388" y="142" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-              <text x="558" y="161" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Endothelium &rarr; Stimulates Adhesion Proteins</text>
-              <rect x="388" y="184" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-              <text x="558" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Brown Adipose Tissue &rarr; &uarr; Thermogenesis</text>
-            `
-          }
-        ]
-      },
-      redundant: {
-        badge: "Redundant Effect",
-        pillClass: "pill-teal",
-        boxClass: "teal",
-        definition: "Different cytokines act on the same cells with similar outcomes",
-        examples: [
-          {
-       label: "IL-2, IL-4, IL-5",
-       bullet: "<strong>IL-2, IL-4, IL-5:</strong> All induce proliferation of B cells.",
-       svg: `
-         <rect x="155" y="52" width="84" height="32" rx="16" fill="#0d9488"/>
-         <text x="197" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-2</text>
-         <rect x="155" y="114" width="84" height="32" rx="16" fill="#0d9488"/>
-         <text x="197" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
-         <rect x="155" y="176" width="84" height="32" rx="16" fill="#0d9488"/>
-         <text x="197" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-5</text>
-         <line x1="242" y1="68" x2="365" y2="118" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-         <line x1="242" y1="130" x2="365" y2="130" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-         <line x1="242" y1="192" x2="365" y2="142" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-         <rect x="372" y="92" width="275" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-         <text x="509.5" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: B Cell</text>
-         <text x="509.5" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: Proliferation</text>
-       `
-     },
-     {
-       label: "IL-6, TNF-α, IL-1β",
-       bullet: "<strong>IL-6, TNF-&alpha;, IL-1&beta;:</strong> All increase brown adipose tissue thermogenesis.",
-       svg: `
-         <rect x="155" y="52" width="88" height="32" rx="16" fill="#0d9488"/>
-         <text x="199" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-6</text>
-         <rect x="155" y="114" width="88" height="32" rx="16" fill="#0d9488"/>
-         <text x="199" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">TNF-&alpha;</text>
-         <rect x="155" y="176" width="88" height="32" rx="16" fill="#0d9488"/>
-         <text x="199" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-1&beta;</text>
-         <line x1="246" y1="68" x2="365" y2="118" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-         <line x1="246" y1="130" x2="365" y2="130" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-         <line x1="246" y1="192" x2="365" y2="142" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-         <rect x="372" y="92" width="295" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-         <text x="519.5" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: Brown Adipose Tissue</text>
-         <text x="519.5" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: &uarr; Thermogenesis</text>
-       `
-     },
-          {
-            label: "IFN-α, IFN-β",
-            bullet: "<strong>IFN-&alpha;, IFN-&beta;:</strong> Both increase expression of MHC I and antiviral response.",
-            svg: `
-              <rect x="155" y="64" width="92" height="34" rx="17" fill="#0d9488"/>
-              <text x="201" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IFN-&alpha;</text>
-              <rect x="155" y="132" width="92" height="34" rx="17" fill="#0d9488"/>
-              <text x="201" y="153" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IFN-&beta;</text>
-              <line x1="250" y1="81" x2="365" y2="106" stroke="#0d9488" stroke-width="2.3" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-              <line x1="250" y1="149" x2="365" y2="124" stroke="#0d9488" stroke-width="2.3" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-              <rect x="372" y="74" width="305" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-              <text x="524.5" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: Nucleated Cells</text>
-              <text x="524.5" y="127" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e293b">Outcome: &uarr; MHC I &amp; Antiviral State</text>
-            `
-          },
-          {
-            label: "IL-22, IL-6",
-            bullet: "<strong>IL-22, IL-6:</strong> Both induce production of antimicrobial peptides by the liver.",
-            svg: `
-              <rect x="155" y="64" width="92" height="34" rx="17" fill="#0d9488"/>
-              <text x="201" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-22</text>
-              <rect x="155" y="132" width="92" height="34" rx="17" fill="#0d9488"/>
-              <text x="201" y="153" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-6</text>
-              <line x1="250" y1="81" x2="365" y2="106" stroke="#0d9488" stroke-width="2.3" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-              <line x1="250" y1="149" x2="365" y2="124" stroke="#0d9488" stroke-width="2.3" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-              <rect x="372" y="74" width="305" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-              <text x="524.5" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: Liver (Hepatocytes)</text>
-              <text x="524.5" y="127" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Outcome: Antimicrobial Peptides Production</text>
-            `
-          }
-        ]
-      },
-      synergistic: {
-        badge: "Synergistic Effect",
-        pillClass: "pill-amber",
-        boxClass: "amber",
-        definition: "Cytokines acting together produce a specific outcome",
-        examples: [
-          {
-            label: "IL-4 + IL-5",
-            bullet: "<strong>IL-4 + IL-5:</strong> Lead to B-cell class switching to <strong>IgE</strong>.",
-            svg: `
-              <circle cx="115" cy="116" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-              <text x="115" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
-              <rect x="235" y="86" width="124" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <text x="297" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">IL-4 + IL-5</text>
-              <text x="297" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">(Acting Together)</text>
-              <line x1="154" y1="116" x2="230" y2="116" stroke="#d97706" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)"/>
-              <line x1="362" y1="116" x2="455" y2="116" stroke="#d97706" stroke-width="3" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-              <rect x="462" y="78" width="265" height="76" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
-              <text x="594.5" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">Target: B Cell</text>
-              <text x="594.5" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Specific Outcome: Class Switch to IgE</text>
-            `
-          },
-          {
-            label: "IL-12 + IL-18",
-            bullet: "<strong>IL-12 + IL-18:</strong> Stimulate production of <strong>IFN-&gamma;</strong> by NK cells.",
-            svg: `
-              <rect x="200" y="86" width="136" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <text x="268" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">IL-12 + IL-18</text>
-              <text x="268" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">(Acting Together)</text>
-              <line x1="340" y1="116" x2="445" y2="116" stroke="#d97706" stroke-width="3" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-              <rect x="452" y="78" width="275" height="76" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
-              <text x="589.5" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">Target: NK Cell</text>
-              <text x="589.5" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Specific Outcome: Produces IFN-&gamma;</text>
-            `
-          },
-          {
-            label: "IL-12 + TNF-α",
-            bullet: "<strong>IL-12 + TNF-&alpha;:</strong> Stimulate production of <strong>IFN-&gamma;</strong> by NK cells.",
-            svg: `
-              <rect x="200" y="86" width="136" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <text x="268" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">IL-12 + TNF-&alpha;</text>
-              <text x="268" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">(Acting Together)</text>
-              <line x1="340" y1="116" x2="445" y2="116" stroke="#d97706" stroke-width="3" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-              <rect x="452" y="78" width="275" height="76" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
-              <text x="589.5" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">Target: NK Cell</text>
-              <text x="589.5" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Specific Outcome: Produces IFN-&gamma;</text>
-            `
-          }
-        ]
+      const t4NetworkData = {
+        pleiotropic: {
+          badge: "Pleiotropic Effect",
+          pillClass: "pill-indigo",
+          boxClass: "indigo",
+          definition: "Same cytokine &rarr; multiple effects on different target cells",
+          examples: [
+            {
+              label: "IL-4",
+              bullet: "<strong>IL-4:</strong> Activation/proliferation/differentiation of B cells; proliferation/differentiation of thymocytes (T cells); proliferation of mast cells.",
+              svg: `
+                <circle cx="115" cy="118" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                <text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
+                <rect x="235" y="101" width="84" height="34" rx="17" fill="#4f46e5"/>
+                <text x="277" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-4</text>
+                <line x1="154" y1="118" x2="230" y2="118" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+                <line x1="322" y1="108" x2="435" y2="48" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
+                <line x1="322" y1="118" x2="435" y2="114" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
+                <line x1="322" y1="128" x2="435" y2="180" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
+                <rect x="442" y="24" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="589" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B Cell &rarr; Activation, Proliferation, Differentiation</text>
+                <rect x="442" y="92" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="589" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Thymocyte &rarr; Proliferation, Differentiation</text>
+                <rect x="442" y="160" width="295" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="589" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Mast Cell &rarr; Proliferation</text>
+              `
+            },
+            {
+              label: "IL-6",
+              bullet: "<strong>IL-6:</strong> Growth and differentiation of B and T cells; liver antimicrobial peptides; increased brown adipose tissue thermogenesis.",
+              svg: `
+                <rect x="175" y="101" width="90" height="34" rx="17" fill="#4f46e5"/>
+                <text x="220" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-6</text>
+                <line x1="268" y1="108" x2="395" y2="48" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+                <line x1="268" y1="118" x2="395" y2="114" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+                <line x1="268" y1="128" x2="395" y2="180" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+                <rect x="402" y="24" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="564.5" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B &amp; T Cells &rarr; Growth &amp; Differentiation</text>
+                <rect x="402" y="92" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="564.5" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Liver &rarr; Antimicrobial Peptides</text>
+                <rect x="402" y="160" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="564.5" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Brown Adipose Tissue &rarr; &uarr; Thermogenesis</text>
+              `
+            },
+            {
+              label: "IL-10",
+              bullet: "<strong>IL-10:</strong> Potent anti-inflammatory; increases B-cell survival, suppresses macrophage activity, downregulates pro-inflammatory cytokines.",
+              svg: `
+                <rect x="175" y="101" width="90" height="34" rx="17" fill="#0d9488"/>
+                <text x="220" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-10</text>
+                <line x1="268" y1="108" x2="395" y2="48" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <line x1="268" y1="118" x2="395" y2="114" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <line x1="268" y1="128" x2="395" y2="180" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <rect x="402" y="24" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="564.5" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">B Cells &rarr; &uarr; B-Cell Survival</text>
+                <rect x="402" y="92" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="564.5" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Macrophages &rarr; Suppresses Activity</text>
+                <rect x="402" y="160" width="325" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="564.5" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Immune Cells &rarr; &darr; Pro-Inflammatory Cytokines</text>
+              `
+            },
+            {
+              label: "TNF-α",
+              bullet: "<strong>TNF-&alpha;:</strong> Induces cell death, modulates mucus secretion, induces pro-inflammatory cytokines, stimulates adhesion proteins, increases brown adipose tissue thermogenesis.",
+              svg: `
+                <rect x="155" y="101" width="94" height="34" rx="17" fill="#e11d48"/>
+                <text x="202" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">TNF-&alpha;</text>
+                <line x1="252" y1="106" x2="380" y2="34" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
+                <line x1="252" y1="112" x2="380" y2="76" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
+                <line x1="252" y1="118" x2="380" y2="118" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
+                <line x1="252" y1="124" x2="380" y2="160" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
+                <line x1="252" y1="130" x2="380" y2="200" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
+                <rect x="388" y="16" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="558" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Target Cells &rarr; Induces Cell Death</text>
+                <rect x="388" y="58" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="558" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Epithelium &rarr; Modulates Mucus Secretion</text>
+                <rect x="388" y="100" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="558" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Immune Cells &rarr; Induces Pro-Inflammatory Cytokines</text>
+                <rect x="388" y="142" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="558" y="161" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Endothelium &rarr; Stimulates Adhesion Proteins</text>
+                <rect x="388" y="184" width="340" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="558" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Brown Adipose Tissue &rarr; &uarr; Thermogenesis</text>
+              `
+            }
+          ]
+        },
+        redundant: {
+          badge: "Redundant Effect",
+          pillClass: "pill-teal",
+          boxClass: "teal",
+          definition: "Different cytokines act on the same cells with similar outcomes",
+          examples: [
+            {
+              label: "IL-2, IL-4, IL-5",
+              bullet: "<strong>IL-2, IL-4, IL-5:</strong> All induce proliferation of B cells.",
+              svg: `
+                <rect x="155" y="52" width="84" height="32" rx="16" fill="#0d9488"/>
+                <text x="197" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-2</text>
+                <rect x="155" y="114" width="84" height="32" rx="16" fill="#0d9488"/>
+                <text x="197" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
+                <rect x="155" y="176" width="84" height="32" rx="16" fill="#0d9488"/>
+                <text x="197" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-5</text>
+                <line x1="242" y1="68" x2="365" y2="118" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <line x1="242" y1="130" x2="365" y2="130" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <line x1="242" y1="192" x2="365" y2="142" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <rect x="372" y="92" width="275" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                <text x="509.5" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: B Cell</text>
+                <text x="509.5" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: Proliferation</text>
+              `
+            },
+            {
+              label: "IL-6, TNF-α, IL-1β",
+              bullet: "<strong>IL-6, TNF-&alpha;, IL-1&beta;:</strong> All increase brown adipose tissue thermogenesis.",
+              svg: `
+                <rect x="155" y="52" width="88" height="32" rx="16" fill="#0d9488"/>
+                <text x="199" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-6</text>
+                <rect x="155" y="114" width="88" height="32" rx="16" fill="#0d9488"/>
+                <text x="199" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">TNF-&alpha;</text>
+                <rect x="155" y="176" width="88" height="32" rx="16" fill="#0d9488"/>
+                <text x="199" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-1&beta;</text>
+                <line x1="246" y1="68" x2="365" y2="118" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <line x1="246" y1="130" x2="365" y2="130" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <line x1="246" y1="192" x2="365" y2="142" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <rect x="372" y="92" width="295" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                <text x="519.5" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: Brown Adipose Tissue</text>
+                <text x="519.5" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: &uarr; Thermogenesis</text>
+              `
+            },
+            {
+              label: "TNF-α & IL-1β",
+              bullet: "<strong>TNF-&alpha; &amp; IL-1&beta;:</strong> Both induce cell death.",
+              svg: `
+                <rect x="155" y="74" width="90" height="34" rx="17" fill="#0d9488"/>
+                <text x="200" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">TNF-&alpha;</text>
+                <rect x="155" y="152" width="90" height="34" rx="17" fill="#0d9488"/>
+                <text x="200" y="173" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-1&beta;</text>
+                <line x1="248" y1="91" x2="365" y2="122" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <line x1="248" y1="169" x2="365" y2="138" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <rect x="372" y="92" width="285" height="76" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                <text x="514.5" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Target: Target Cells</text>
+                <text x="514.5" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: Induces Cell Death</text>
+              `
+            }
+          ]
+        },
+        synergistic: {
+          badge: "Synergistic Effect",
+          pillClass: "pill-emerald",
+          boxClass: "teal",
+          definition: "Combined effect of two cytokines is greater than or qualitatively distinct from their individual effects",
+          examples: [
+            {
+              label: "IL-4 + IL-5",
+              bullet: "<strong>IL-4 + IL-5:</strong> Combined action on B cells induces <strong>IgE class switching</strong>.",
+              svg: `
+                <circle cx="115" cy="118" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                <text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
+                <rect x="225" y="74" width="84" height="32" rx="16" fill="#4f46e5"/>
+                <text x="267" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
+                <rect x="225" y="138" width="84" height="32" rx="16" fill="#0d9488"/>
+                <text x="267" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-5</text>
+                <text x="267" y="127" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">+</text>
+                <line x1="152" y1="108" x2="220" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#t4ArrowIndigo)"/>
+                <line x1="152" y1="128" x2="220" y2="152" stroke="#0d9488" stroke-width="2" marker-end="url(#t4ArrowTeal)"/>
+                <line x1="314" y1="90" x2="430" y2="112" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+                <line x1="314" y1="152" x2="430" y2="132" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <rect x="438" y="84" width="275" height="76" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+                <text x="575" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">Target: B Cell</text>
+                <text x="575" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Outcome: IgE Class Switching</text>
+              `
+            }
+          ]
+        },
+        cascade: {
+          badge: "Cascade Induction",
+          pillClass: "pill-amber",
+          boxClass: "amber",
+          definition: "One cytokine induces a target cell to produce one or more additional cytokines in sequence",
+          examples: [
+            {
+              label: "IFN-γ → IL-12 → IFN-γ, TNF, IL-2",
+              bullet: "<strong>TH Cell &rarr; IFN-&gamma; &rarr; Macrophage &rarr; IL-12 &rarr; TH Cell &rarr; IFN-&gamma;, TNF, IL-2</strong> (amplifies cell-mediated immunity).",
+              svg: `
+                <circle cx="80" cy="122" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+                <text x="80" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
+                <line x1="118" y1="122" x2="180" y2="122" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
+                <rect x="122" y="92" width="54" height="22" rx="11" fill="#4f46e5"/>
+                <text x="149" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">IFN-&gamma;</text>
+                <circle cx="228" cy="122" r="38" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="228" y="126" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Macrophage</text>
+                <line x1="270" y1="122" x2="340" y2="122" stroke="#0d9488" stroke-width="2.5" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
+                <rect x="278" y="92" width="52" height="22" rx="11" fill="#0d9488"/>
+                <text x="304" y="107" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">IL-12</text>
+                <circle cx="386" cy="122" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+                <text x="386" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
+                <line x1="424" y1="122" x2="495" y2="122" stroke="#e11d48" stroke-width="2.5" marker-end="url(#t4ArrowRose)" class="signal-flow"/>
+                <rect x="502" y="76" width="230" height="92" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                <text x="617" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">Amplified Secretion:</text>
+                <text x="617" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">IFN-&gamma;, TNF, IL-2</text>
+                <text x="617" y="148" text-anchor="middle" font-size="9.5" fill="#881337">(and additional cytokines)</text>
+              `
+            }
+          ]
+        },
+        antagonistic: {
+          badge: "Antagonistic Effect",
+          pillClass: "pill-rose",
+          boxClass: "rose",
+          definition: "One cytokine blocks or opposes the biological effect of another cytokine on the same target cell",
+          examples: [
+            {
+              label: "IFN-γ vs IL-4 (IgE Switch)",
+              bullet: "<strong>IFN-&gamma; vs. IL-4:</strong> IFN-&gamma; blocks IL-4–induced class switch to <strong>IgE</strong> in B cells.",
+              svg: `
+                <circle cx="115" cy="118" r="36" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                <text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">TH Cell</text>
+                <rect x="225" y="62" width="84" height="32" rx="16" fill="#4f46e5"/>
+                <text x="267" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IL-4</text>
+                <rect x="225" y="146" width="84" height="32" rx="16" fill="#e11d48"/>
+                <text x="267" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">IFN-&gamma;</text>
+                <line x1="152" y1="104" x2="220" y2="82" stroke="#4f46e5" stroke-width="2" marker-end="url(#t4ArrowIndigo)"/>
+                <line x1="152" y1="132" x2="220" y2="158" stroke="#e11d48" stroke-width="2" marker-end="url(#t4ArrowRose)"/>
+                <line x1="314" y1="78" x2="435" y2="108" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#t4ArrowIndigo)"/>
+                <line x1="314" y1="162" x2="435" y2="132" stroke="#e11d48" stroke-width="2.5"/>
+                <line x1="432" y1="122" x2="442" y2="140" stroke="#e11d48" stroke-width="3"/>
+                <rect x="448" y="84" width="275" height="76" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                <text x="585" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">Target: B Cell</text>
+                <text x="585" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">IFN-&gamma; Blocks IL-4 IgE Class Switch</text>
+              `
+            },
+            {
+              label: "IL-10 vs IFN-γ / IL-4 / TNF-α",
+              bullet: "<strong>IL-10 vs. IFN-&gamma;, IL-4, TNF-&alpha;:</strong> IL-10 antagonizes production of IFN-&gamma;, IL-4, and TNF-&alpha; (upregulated by corticosteroids).",
+              svg: `
+                <rect x="135" y="101" width="96" height="34" rx="17" fill="#0d9488"/>
+                <text x="183" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IL-10</text>
+                <line x1="234" y1="108" x2="360" y2="52" stroke="#e11d48" stroke-width="2.4"/>
+                <line x1="356" y1="44" x2="364" y2="60" stroke="#e11d48" stroke-width="3"/>
+                <line x1="234" y1="118" x2="360" y2="118" stroke="#e11d48" stroke-width="2.4"/>
+                <line x1="360" y1="110" x2="360" y2="126" stroke="#e11d48" stroke-width="3"/>
+                <line x1="234" y1="128" x2="360" y2="184" stroke="#e11d48" stroke-width="2.4"/>
+                <line x1="356" y1="192" x2="364" y2="176" stroke="#e11d48" stroke-width="3"/>
+                <rect x="374" y="28" width="330" height="40" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="539" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">&darr; IFN-&gamma; Production Antagonized</text>
+                <rect x="374" y="98" width="330" height="40" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="539" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">&darr; IL-4 Production Antagonized</text>
+                <rect x="374" y="168" width="330" height="40" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="539" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">&darr; TNF-&alpha; Production Antagonized</text>
+              `
+            }
+          ]
+        }
+      };
+
+      function renderT4Network() {
+        const d = t4NetworkData[t4ActiveNet];
+        if (t4ActiveExampleIdx >= d.examples.length) t4ActiveExampleIdx = 0;
+
+        const badge = document.getElementById("t4NetBadge");
+        badge.className = "pill " + d.pillClass;
+        badge.textContent = d.badge;
+
+        document.querySelectorAll("#t4NetGrid .cyto-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-net") === t4ActiveNet);
+        });
+
+        const switcherBar = document.getElementById("t4ExampleSwitcherBar");
+        const segmented = document.getElementById("t4ExampleSegmented");
+        if (d.examples.length > 1) {
+          switcherBar.style.display = "flex";
+          segmented.innerHTML = d.examples.map((ex, idx) =>
+            `<button type="button" class="${idx === t4ActiveExampleIdx ? "active" : ""}" data-ex-idx="${idx}">${ex.label}</button>`
+          ).join("");
+        } else {
+          switcherBar.style.display = "none";
+          segmented.innerHTML = "";
+        }
+
+        const currentEx = d.examples[t4ActiveExampleIdx];
+        document.getElementById("t4NetSvgLayer").innerHTML = `
+          <rect x="0" y="0" width="760" height="245" fill="#f8fafc"/>
+          <text x="16" y="20" font-size="10" font-weight="800" fill="#64748b" letter-spacing="0.04em">DIAGRAM EXAMPLE: ${currentEx.label.toUpperCase()}</text>
+          ${currentEx.svg}
+        `;
+
+        const notes = document.getElementById("t4NetNotes");
+        notes.className = "notes-box " + d.boxClass;
+        notes.innerHTML = `
+          <strong>${d.badge}:</strong> ${d.definition}
+          <ul>${d.examples.map((ex) => `<li>${ex.bullet}</li>`).join("")}</ul>
+        `;
       }
-    };
 
-    function renderT4Net() {
-      const badge = document.getElementById("t4NetBadge");
-      const notes = document.getElementById("t4NetNotes");
-      const layer = document.getElementById("t4NetSvgLayer");
-      const switcherBar = document.getElementById("t4ExampleSwitcherBar");
-      const segContainer = document.getElementById("t4ExampleSegmented");
-
-      document.querySelectorAll("#t4NetGrid .cyto-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-net") === t4ActiveNet));
-
-      const exampleTag = (label, fill, stroke, textCol) => `
-        <rect x="14" y="12" width="${label.length * 6.5 + 18}" height="22" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>
-        <text x="${14 + (label.length * 6.5 + 18) / 2}" y="26.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="${textCol}" letter-spacing="0.04em">${label}</text>
-      `;
-
-      if (t4NetworkData[t4ActiveNet]) {
-        const cfg = t4NetworkData[t4ActiveNet];
-        if (t4ActiveExampleIdx >= cfg.examples.length) t4ActiveExampleIdx = 0;
-        const activeEx = cfg.examples[t4ActiveExampleIdx];
-
-        switcherBar.style.display = "flex";
-        segContainer.innerHTML = cfg.examples.map((ex, idx) =>
-          `<button type="button" class="${idx === t4ActiveExampleIdx ? "active" : ""}" data-ex-idx="${idx}">${ex.label}</button>`
-        ).join("");
-
-        badge.className = "pill " + cfg.pillClass;
-        badge.textContent = cfg.badge;
-
-        const tagStyles = {
-          indigo: ["#eef2ff", "#6366f1", "#3730a3"],
-          teal: ["#f0fdfa", "#0d9488", "#0f766e"],
-          amber: ["#fffbeb", "#d97706", "#92400e"]
-        }[cfg.boxClass];
-
-        layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
-          ${exampleTag(`EXAMPLE ${t4ActiveExampleIdx + 1} OF ${cfg.examples.length}: ${activeEx.label}`, tagStyles[0], tagStyles[1], tagStyles[2])}
-          ${activeEx.svg}
-        `;
-
-        notes.className = "notes-box " + cfg.boxClass;
-        notes.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.45rem;">
-            <strong style="font-size:0.93rem;">Definition: ${cfg.definition}</strong>
-            <span class="pill ${cfg.pillClass}">Study All ${cfg.examples.length} Examples Below</span>
-          </div>
-          <ul>
-            ${cfg.examples.map((ex, idx) => {
-              const isSelected = idx === t4ActiveExampleIdx;
-              return `<li style="${isSelected ? "background:rgba(255,255,255,0.75); padding:0.25rem 0.45rem; border-radius:6px; font-weight:500;" : ""}">${ex.bullet}${isSelected ? " <em>(shown in diagram above)</em>" : ""}</li>`;
-            }).join("")}
-          </ul>`;
-      } else if (t4ActiveNet === "cascade") {
-        switcherBar.style.display = "none";
-        badge.className = "pill pill-teal"; badge.textContent = "Cascade Induction";
-        layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="220" fill="#f8fafc"/>
-          ${exampleTag("REPRESENTATIVE CASCADE EXAMPLE", "#f0fdfa", "#0d9488", "#0f766e")}
-          <circle cx="95" cy="118" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-          <text x="95" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
-          <line x1="132" y1="118" x2="232" y2="118" stroke="#0d9488" stroke-width="2.5" marker-end="url(#t4ArrowTeal)" class="signal-flow"/>
-          <rect x="150" y="88" width="66" height="24" rx="12" fill="#0d9488"/>
-          <text x="183" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">IFN-&gamma;</text>
-          <circle cx="285" cy="118" r="40" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
-          <text x="285" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">Macrophage</text>
-          <line x1="328" y1="118" x2="430" y2="118" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-          <rect x="348" y="88" width="66" height="24" rx="12" fill="#4f46e5"/>
-          <text x="381" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">IL-12</text>
-          <circle cx="476" cy="118" r="34" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-          <text x="476" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">TH Cell</text>
-          <line x1="513" y1="118" x2="575" y2="118" stroke="#d97706" stroke-width="2.5" marker-end="url(#t4ArrowIndigo)" class="signal-flow"/>
-          <rect x="582" y="92" width="160" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <text x="662" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">TNF-&alpha;, IL-2,</text>
-          <text x="662" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">other cytokines</text>
-        `;
-        notes.className = "notes-box teal";
-        notes.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
-            <strong style="font-size:0.93rem;">Definition: Sequential cytokine relay across cell populations</strong>
-            <span class="pill pill-teal">Key Mechanism to Know</span>
-          </div>
-          <p style="margin:0;">A cytokine produced by one cell (e.g., <strong>TH cell &rarr; IFN-&gamma;</strong>) stimulates a second cell to produce another cytokine (<strong>Macrophage &rarr; IL-12</strong>), which in turn acts on a third cell population to trigger downstream cytokines (<strong>TH cell &rarr; TNF-&alpha;, IL-2, and other cytokines</strong>).</p>`;
-      } else {
-        switcherBar.style.display = "none";
-        badge.className = "pill pill-rose"; badge.textContent = "Antagonistic Effect";
-        layer.innerHTML = `
-          <rect x="0" y="0" width="760" height="220" fill="#fff1f2"/>
-          ${exampleTag("REPRESENTATIVE ANTAGONISM EXAMPLE", "#ffffff", "#e11d48", "#be123c")}
-          <rect x="115" y="88" width="150" height="56" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
-          <text x="190" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">IL-10</text>
-          <text x="190" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">(Induced by Corticosteroids)</text>
-          <line x1="270" y1="116" x2="435" y2="116" stroke="#e11d48" stroke-width="3.5"/>
-          <line x1="435" y1="96" x2="435" y2="136" stroke="#e11d48" stroke-width="5"/>
-          <text x="352" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">ANTAGONIZES</text>
-          <rect x="455" y="78" width="215" height="76" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
-          <text x="562" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">Inhibited Cytokines:</text>
-          <text x="562" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">IFN-&gamma;, IL-4, TNF-&alpha;</text>
-        `;
-        notes.className = "notes-box rose";
-        notes.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.4rem;">
-            <strong style="font-size:0.93rem;">Definition: Cytokines with opposing effects on one another</strong>
-            <span class="pill pill-rose">Key Mechanism to Know</span>
-          </div>
-          <p style="margin:0;">Some cytokines counteract the production or activity of others. For example, <strong>IL-10</strong>—whose production is directly induced by <strong>corticosteroids</strong>—has an <strong>antagonistic effect</strong> on the production of <strong>IFN-&gamma;, IL-4, and TNF-&alpha;</strong>.</p>`;
-      }
-    }
-
-    document.querySelectorAll("#t4NetGrid .cyto-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        t4ActiveNet = b.getAttribute("data-net");
-        t4ActiveExampleIdx = 0;
-        renderT4Net();
+      document.querySelectorAll("#t4NetGrid .cyto-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          t4ActiveNet = b.getAttribute("data-net");
+          t4ActiveExampleIdx = 0;
+          renderT4Network();
+        });
       });
-    });
 
-    document.getElementById("t4ExampleSegmented").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-ex-idx]");
-      if (!btn) return;
-      t4ActiveExampleIdx = Number(btn.getAttribute("data-ex-idx"));
-      renderT4Net();
-    });
-
-      
+      document.getElementById("t4ExampleSegmented").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-ex-idx]");
+        if (!btn) return;
+        t4ActiveExampleIdx = Number(btn.getAttribute("data-ex-idx"));
+        renderT4Network();
+      });
 
       /* ====================================================================
-         TAB 5: 16-QUESTION FILTERABLE SELF-ASSESSMENT QUIZ
+         TAB 5: SELF-ASSESSMENT (16-QUESTION FILTERABLE QUIZ)
          ==================================================================== */
       const quizBank = [
-        // Part 1: Cytokines & Inflammation (8 Questions)
         {
           lec: "1.7",
-          q: "Which mode of cytokine action occurs when cytokines circulate in the blood to reach and alter distant cells?",
-          hint: "Compare Autocrine, Paracrine, and Endocrine cytokine signaling",
-          options: ["Autocrine manner", "Paracrine manner", "Endocrine manner", "Juxtacrine manner"],
-          answer: "Endocrine manner",
-          explain: "Endocrine cytokines circulate in the blood to reach distal locations and affect distant cells."
+          lecLabel: "Cytokines & Inflammation",
+          q: "Which IL-1 family cytokine is the exception to the rule that IL-1–like cytokines are synthesized as inactive precursors requiring proteolytic cleavage?",
+          hint: "IL-1 family contains at least 11 members signaling via TIR domains and NF-κB.",
+          opts: ["IL-1α", "IL-1β", "IL-18", "IL-33"],
+          ans: "IL-1α",
+          exp: "Most IL-1 family cytokines (such as IL-1β, IL-18, and IL-33) are produced in an inactive form and require cleavage, with the exception of IL-1α."
         },
         {
           lec: "1.7",
-          q: "Which member of the IL-1 family is the EXCEPTION to the rule that IL-1-like cytokines are produced inactive and require cleavage?",
-          hint: "IL-1 family receptors have TIR domains and signal via NF-κB",
-          options: ["IL-1β", "IL-1α", "IL-18", "IL-33"],
-          answer: "IL-1α",
-          explain: "Most IL-1-like cytokines (IL-1β, IL-18, IL-33) are produced inactive and require cleavage to be biologically active, with the exception of IL-1α."
-        },
-        {
-          lec: "1.7",
-          q: "In JAK–STAT cytokine signaling, what directly phosphorylates STAT transcription factors after they dock on receptor tails?",
-          hint: "STATs bind via SH2 domains and dimerize to enter the nucleus",
-          options: ["Activated JAKs", "Heterotrimeric Gα subunits", "Cyclooxygenase (COX)", "C-reactive protein"],
-          answer: "Activated JAKs",
-          explain: "Upon cytokine-induced receptor dimerization, activated JAKs phosphorylate receptor tails and then phosphorylate bound STATs."
-        },
-        {
-          lec: "1.7",
-          q: "Which small GTPases are activated downstream of chemokine GPCR dissociation to stimulate chemotaxis or the respiratory burst?",
-          hint: "Triggered after GPCR binding to chemokine or fMet-Leu-Phe",
-          options: ["STAT1, STAT2, STAT3", "Rac, Rho, and Cdc42", "eIF2, eIF3, and eIF4", "C1q, SP-A, and SP-D"],
-          answer: "Rac, Rho, and Cdc42",
-          explain: "G protein dissociation into α and βγ subunits activates Rac, Rho, and Cdc42, stimulating chemotaxis or the respiratory burst."
-        },
-        {
-          lec: "1.7",
-          q: "Which three macrophage cytokines act as endogenous pyrogens that increase PGE2 acting on the hypothalamus to induce fever?",
-          hint: "Also act on liver, bone marrow, and fat/muscle",
-          options: ["IL-4, IL-5, IL-10", "TNF-α, IL-1β, IL-6", "IFN-α, IFN-β, IFN-λ", "CXCL8, CCL2, CCL5"],
-          answer: "TNF-α, IL-1β, IL-6",
-          explain: "TNF-α, IL-1β, and IL-6 are endogenous pyrogens that increase PGE2 acting on the hypothalamus to cause brown fat catabolism, vasoconstriction, and fever."
-        },
-        {
-          lec: "1.7",
-          q: "Which acute-phase protein binds phosphocholine on bacterial/fungal cell walls as an opsonin and activates C1q complement?",
-          hint: "Synthesized by liver hepatocytes in response to IL-6",
-          options: ["Fibrinogen", "C-reactive protein (CRP)", "Mannose-binding lectin", "Serum amyloid protein"],
-          answer: "C-reactive protein (CRP)",
-          explain: "C-reactive protein binds phosphocholine on bacterial and fungal surfaces, causing opsonization and activating C1q."
-        },
-        {
-          lec: "1.7",
-          q: "Why do glucocorticoids (prednisone, cortisone, dexamethasone) suppress a broader set of lipid mediators than NSAIDs?",
-          hint: "Compare Phospholipase vs. Cyclooxygenase blockade",
-          options: [
-            "Glucocorticoids block Phospholipase upstream, preventing both leukotrienes and prostaglandins",
-            "Glucocorticoids block Lipoxygenase only",
-            "NSAIDs block Phospholipase while glucocorticoids block COX",
-            "Glucocorticoids directly cleave arachidonic acid into PGE2"
+          lecLabel: "Cytokines & Inflammation",
+          q: "During canonical JAK–STAT signaling, how do inactive cytoplasmic STAT transcription factors dock onto an activated cytokine receptor?",
+          hint: "Consider the domain architecture of STAT proteins and the post-translational modification added by JAKs.",
+          opts: [
+            "Via their SH2 domain binding phosphorylated tyrosine tails",
+            "Via a TIR domain binding MyD88",
+            "Via GDP–GTP exchange on a Gα subunit",
+            "Via direct cleavage by caspase-1"
           ],
-          answer: "Glucocorticoids block Phospholipase upstream, preventing both leukotrienes and prostaglandins",
-          explain: "NSAIDs block Cyclooxygenase (prostaglandins only), whereas glucocorticoids act upstream on Phospholipase, blocking both leukotrienes and prostaglandins."
+          ans: "Via their SH2 domain binding phosphorylated tyrosine tails",
+          exp: "Activated JAKs phosphorylate the cytoplasmic tails of the dimerized receptor, creating docking sites recognized by the SH2 domains of STAT proteins."
         },
         {
           lec: "1.7",
-          q: "During Phase 2 (Tight binding) of leukocyte extravasation, which leukocyte integrin undergoes conformational change to bind endothelial ICAM-1?",
-          hint: "Triggered by chemokines such as CXCL8 (IL-8) binding CXCL8R",
-          options: ["E-selectin", "LFA-1 (αLβ2)", "CD31", "sialyl-Lewisx (s-Lex)"],
-          answer: "LFA-1 (αLβ2)",
-          explain: "Chemokines (e.g., CXCL8) induce a conformational change in leukocyte LFA-1 (αLβ2), enabling strong binding to endothelial ICAM-1."
+          lecLabel: "Cytokines & Inflammation",
+          q: "What structural motif distinguishes CC chemokines from CXC chemokines?",
+          hint: "Compare the arrangement of conserved N-terminal cysteine residues.",
+          opts: [
+            "Adjacent cysteines (CC) vs. two cysteines separated by one amino acid (CXC)",
+            "Presence vs. absence of a transmembrane GPCR domain",
+            "Four α-helix bundle vs. β-trefoil fold",
+            "Homotrimeric structure vs. monomeric structure"
+          ],
+          ans: "Adjacent cysteines (CC) vs. two cysteines separated by one amino acid (CXC)",
+          exp: "CC chemokines have two adjacent cysteines, whereas CXC chemokines have two cysteines separated by a single intervening amino acid."
         },
-        // Part 2: Interferons & Networks (8 Questions)
+        {
+          lec: "1.7",
+          lecLabel: "Cytokines & Inflammation",
+          q: "Chemokine binding to a GPCR dissociates Gα and Gβγ subunits, activating which downstream small GTPases to drive chemotaxis or the respiratory burst?",
+          hint: "These three Rho-family GTPases regulate actin cytoskeleton remodeling.",
+          opts: ["Rac, Rho, and Cdc42", "JAK1, JAK2, and TYK2", "STAT1, STAT3, and STAT6", "C1q, C3b, and MBL"],
+          ans: "Rac, Rho, and Cdc42",
+          exp: "Both α and βγ subunits activate downstream signaling proteins including Rac, Rho, and Cdc42, triggering cytoskeletal rearrangement for chemotaxis or the respiratory burst."
+        },
+        {
+          lec: "1.7",
+          lecLabel: "Cytokines & Inflammation",
+          q: "Which macrophage-derived cytokine acts systemically on liver hepatocytes to induce acute-phase protein production (such as CRP and MBL)?",
+          hint: "All three endogenous pyrogens contribute, but this interleukin is the primary driver of the hepatic acute-phase response.",
+          opts: ["IL-6", "CXCL8 (IL-8)", "IL-12", "IL-10"],
+          ans: "IL-6",
+          exp: "IL-6 acts on liver hepatocytes to stimulate release of acute-phase proteins including C-reactive protein (CRP) and mannose-binding lectin (MBL)."
+        },
+        {
+          lec: "1.7",
+          lecLabel: "Cytokines & Inflammation",
+          q: "During leukocyte extravasation, which receptor–ligand interaction mediates tight binding (arrest) of rolling neutrophils to inflamed endothelium?",
+          hint: "Chemokines induce a conformational change in a leukocyte β2 integrin.",
+          opts: [
+            "Leukocyte LFA-1 (αLβ2) binding endothelial ICAM-1",
+            "Leukocyte sialyl-Lewisx binding endothelial E-selectin",
+            "CRP binding bacterial phosphocholine",
+            "IFIT1 binding eIF3 subunits C and E"
+          ],
+          ans: "Leukocyte LFA-1 (αLβ2) binding endothelial ICAM-1",
+          exp: "E-selectin mediates initial rolling adhesion, whereas chemokine-induced conformational activation of LFA-1 (αLβ2) binding to ICAM-1 mediates tight arrest."
+        },
+        {
+          lec: "1.7",
+          lecLabel: "Cytokines & Inflammation",
+          q: "Why do glucocorticoids (e.g., prednisone, dexamethasone) suppress a broader set of lipid inflammatory mediators than NSAIDs (e.g., aspirin, ibuprofen)?",
+          hint: "Compare the enzymatic steps inhibited in the arachidonic acid cascade.",
+          opts: [
+            "Glucocorticoids inhibit Phospholipase upstream, blocking both leukotrienes and prostaglandins",
+            "Glucocorticoids inhibit Lipoxygenase while NSAIDs inhibit Phospholipase",
+            "Glucocorticoids selectively block Thromboxane A2 synthase only",
+            "Glucocorticoids degrade PGE2 directly in the hypothalamus"
+          ],
+          ans: "Glucocorticoids inhibit Phospholipase upstream, blocking both leukotrienes and prostaglandins",
+          exp: "Glucocorticoids inhibit Phospholipase (preventing arachidonic acid release and blocking both leukotrienes and prostaglandins), whereas NSAIDs inhibit Cyclooxygenase (COX) downstream."
+        },
+        {
+          lec: "1.7",
+          lecLabel: "Cytokines & Inflammation",
+          q: "Which pair of chemokine receptors are co-opted by HIV to enter target host cells?",
+          hint: "One is a CC chemokine receptor on macrophages/T cells and one is a CXC chemokine receptor on T cells.",
+          opts: ["CCR5 and CXCR4", "CXCR1 and CXCR2", "CCR2 and CCR7", "CX3CR1 and XCR1"],
+          ans: "CCR5 and CXCR4",
+          exp: "HIV uses the chemokine GPCRs CCR5 and CXCR4 as co-receptors to enter target cells."
+        },
         {
           lec: "1.8",
-          q: "Which cell type produces 1,000 times more Type I interferons (IFN-α and IFN-β) than any other cell?",
-          hint: "Almost all cells can produce Type I IFNs via RLRs, cGAS-STING, TLR7/9",
-          options: ["Neutrophils", "Plasmacytoid dendritic cells (pDCs)", "Hepatocytes", "Mast cells"],
-          answer: "Plasmacytoid dendritic cells (pDCs)",
-          explain: "Plasmacytoid dendritic cells (pDCs) produce 1,000 times more IFN-α and IFN-β than any other cell."
-        },
-        {
-        lec: "1.8",
-        q: "How do Type I interferon-induced IFIT1 and IFIT2 block translation of viral RNA into proteins?",
-        hint: "Traps eukaryotic initiation factors on the 40S–mRNA complex",
-        options: [
-          "They bind subunits C and E of eIF3 (trapping eIFs) and block 60S docking and ribosome assembly",
-          "They degrade the 60S ribosomal subunit directly",
-          "They cleave the 5' cap off host DNA",
-          "They phosphorylate STAT6 in the nucleus"
-        ],
-        answer: "They bind subunits C and E of eIF3 (trapping eIFs) and block 60S docking and ribosome assembly",
-        explain: "IFIT1 and IFIT2 bind subunits C and E of eIF3, trapping eIFs on the 40S–mRNA complex so the 60S subunit cannot dock and ribosome assembly is prevented."
-      },
-        {
-          lec: "1.8",
-          q: "IL-4 acts on B cells (activation/proliferation/differentiation), thymocytes (proliferation/differentiation), and mast cells (proliferation). Which property is this?",
-          hint: "One cytokine producing multiple effects on different target cells",
-          options: ["Pleiotropic effect", "Redundant effect", "Synergistic effect", "Antagonistic effect"],
-          answer: "Pleiotropic effect",
-          explain: "Pleiotropy occurs when the same cytokine has multiple effects on different target cells."
+          lecLabel: "Interferons & Networks",
+          q: "Which viral-sensing PRRs trigger Type I interferon (IFN-α/β) production, and which specialized immune cell produces ~1,000× more Type I IFN than other cells?",
+          hint: "These cells constitutively express high levels of IRF7 and endosomal TLR7/TLR9.",
+          opts: [
+            "RLRs, cGAS–STING, TLR7, TLR9; plasmacytoid dendritic cells (pDCs)",
+            "NOD1, NOD2, NLRC4; neutrophils",
+            "TLR4, Dectin-1, CR3; mast cells",
+            "AIM2, Pyrin, TLR5; red blood cells"
+          ],
+          ans: "RLRs, cGAS–STING, TLR7, TLR9; plasmacytoid dendritic cells (pDCs)",
+          exp: "Type I IFNs are induced via RLRs, cGAS–STING, TLR7, and TLR9; while nearly all cells can produce Type I IFN, plasmacytoid dendritic cells (pDCs) produce ~1,000× more."
         },
         {
           lec: "1.8",
-          q: "IL-2, IL-4, and IL-5 all induce B-cell proliferation on the same target cell. Which cytokine network property does this illustrate?",
-          hint: "Multiple cytokines producing a similar outcome on the same target cell",
-          options: ["Pleiotropic effect", "Redundant effect", "Synergistic effect", "Cascade induction"],
-          answer: "Redundant effect",
-          explain: "Redundancy occurs when different cytokines act on the same target cells with similar outcomes (e.g., IL-2, IL-4, IL-5 all inducing B-cell proliferation)."
+          lecLabel: "Interferons & Networks",
+          q: "How do the interferon-stimulated proteins IFIT1 and IFIT2 block viral protein synthesis?",
+          hint: "They target specific subunits of a eukaryotic translation initiation factor.",
+          opts: [
+            "They bind subunits C and E of eIF3, preventing 60S ribosomal subunit association",
+            "They cleave viral double-stranded DNA in the nucleus",
+            "They ubiquitinate JAK1 for proteasomal degradation",
+            "They block nuclear pore export of STAT1 dimers"
+          ],
+          ans: "They bind subunits C and E of eIF3, preventing 60S ribosomal subunit association",
+          exp: "IFIT1 and IFIT2 bind subunits C and E of eIF3, preventing the 60S ribosomal subunit from joining the 40S–mRNA complex and halting translation."
         },
         {
           lec: "1.8",
-          q: "IL-4 + IL-5 acting together on a B cell to drive class switching to IgE is an example of which network property?",
-          hint: "Also seen with IL-12 + IL-18 or IL-12 + TNF-α inducing NK IFN-γ",
-          options: ["Cascade induction", "Synergistic effect", "Endocrine signaling", "Antagonism"],
-          answer: "Synergistic effect",
-          explain: "Synergistic effects occur when cytokines act together with other cytokines/stimuli to yield a specific outcome (such as IL-4 + IL-5 inducing IgE class switching)."
+          lecLabel: "Interferons & Networks",
+          q: "Besides inhibiting viral translation, which of the following is one of the 5 additional antiviral functions of Type I interferons?",
+          hint: "Think about antigen presentation to cytotoxic CD8+ T cells.",
+          opts: [
+            "Increasing MHC I expression to enhance pathogen detection by T cells",
+            "Decreasing TLR7, TLR9, and RIG-I expression to prevent hyperinflammation",
+            "Inhibiting NK cell cytotoxicity and macrophage activation",
+            "Blocking chemokine production in infected tissues"
+          ],
+          ans: "Increasing MHC I expression to enhance pathogen detection by T cells",
+          exp: "Type I IFNs induce viral-sensing PRRs (TLR7, TLR9, RIG-I), increase MHC I expression, activate NK cells, activate DCs and macrophages, and induce chemokine production."
         },
         {
           lec: "1.8",
-          q: "A TH cell releases IFN-γ → activates a Macrophage to release IL-12 → acts on a TH cell to produce TNF-α and IL-2. This is an example of:",
-          hint: "Sequential relay across multiple cell populations",
-          options: ["Cascade induction", "Redundant effect", "Antagonistic effect", "Autocrine signaling"],
-          answer: "Cascade induction",
-          explain: "Cascade induction occurs when a cytokine from one cell induces a second cytokine from a second cell, which then acts on a third cell population."
+          lecLabel: "Interferons & Networks",
+          q: "IL-4 acts on B cells (activation/proliferation/differentiation), thymocytes (proliferation/differentiation), and mast cells (proliferation). Which cytokine network property does this illustrate?",
+          hint: "One single cytokine producing distinct effects across multiple cell types.",
+          opts: ["Pleiotropic effect", "Redundant effect", "Synergistic effect", "Antagonistic effect"],
+          ans: "Pleiotropic effect",
+          exp: "Pleiotropy occurs when a single cytokine (such as IL-4, IL-6, IL-10, or TNF-α) exerts multiple distinct biological effects on different target cell types."
         },
         {
           lec: "1.8",
-          q: "Corticosteroids directly induce production of which cytokine that antagonizes IFN-γ, IL-4, and TNF-α?",
-          hint: "Potent anti-inflammatory cytokine that also suppresses macrophage activity",
-          options: ["IL-10", "IL-12", "IL-1β", "CXCL8"],
-          answer: "IL-10",
-          explain: "IL-10, whose production is directly induced by corticosteroids, has an antagonistic effect on the production of IFN-γ, IL-4, and TNF-α."
+          lecLabel: "Interferons & Networks",
+          q: "IL-2, IL-4, and IL-5 all induce proliferation of B cells. Which cytokine network property does this illustrate?",
+          hint: "Multiple different cytokines converging on the exact same cellular outcome.",
+          opts: ["Redundant effect", "Cascade induction", "Synergistic effect", "Autocrine signaling"],
+          ans: "Redundant effect",
+          exp: "Redundancy occurs when different cytokines (such as IL-2, IL-4, and IL-5 on B-cell proliferation, or IL-6, TNF-α, and IL-1β on thermogenesis) produce the same effect."
         },
         {
-        lec: "1.8",
-        q: "How do corticosteroids impair cytotoxic T-cell (Tc) activation and NK-cell cytotoxicity while reducing inflammation?",
-        hint: "Review the Corticosteroids Mechanism Panel in Tab 4",
-        options: [
-          "They induce T/B-cell apoptosis, reduce TH1/TH2 IL-2 and Tc IFN-γ, and increase anti-inflammatory IL-10",
-          "They stimulate dendritic cell IL-12 and IFN-γ secretion to hyper-activate NK cells",
-          "They block COX-1 and COX-2 selectively without affecting macrophage or lymphocyte survival",
-          "They enhance IgG production by B cells while blocking IL-10 synthesis"
-        ],
-        answer: "They induce T/B-cell apoptosis, reduce TH1/TH2 IL-2 and Tc IFN-γ, and increase anti-inflammatory IL-10",
-        explain: "Corticosteroids promote apoptosis in macrophages, B cells, TH1/TH2, and Tc cells, decrease IL-2 (blocking Tc activation) and IFN-γ (impairing NK cytotoxicity), and induce anti-inflammatory IL-10."
-      }
+          lec: "1.8",
+          lecLabel: "Interferons & Networks",
+          q: "Which combination of cytokines acts synergistically on B cells to induce immunoglobulin class switching to IgE?",
+          hint: "Both are classic TH2 cytokines.",
+          opts: ["IL-4 + IL-5", "IFN-γ + IL-12", "IL-10 + TGF-β", "TNF-α + CXCL8"],
+          ans: "IL-4 + IL-5",
+          exp: "IL-4 and IL-5 act synergistically on B cells to induce IgE class switching."
+        },
+        {
+          lec: "1.8",
+          lecLabel: "Interferons & Networks",
+          q: "How does IFN-γ antagonize IL-4 activity on B cells?",
+          hint: "Consider TH1 vs. TH2 cross-regulation of antibody isotypes.",
+          opts: [
+            "IFN-γ blocks IL-4–induced class switching to IgE",
+            "IFN-γ degrades IL-4 mRNA in mast cells",
+            "IFN-γ converts IgE into IgA",
+            "IFN-γ stimulates B-cell apoptosis via corticosteroids"
+          ],
+          ans: "IFN-γ blocks IL-4–induced class switching to IgE",
+          exp: "In an antagonistic cytokine interaction, IFN-γ blocks the ability of IL-4 to induce IgE class switching in B cells."
+        },
+        {
+          lec: "1.8",
+          lecLabel: "Interferons & Networks",
+          q: "How do corticosteroids suppress inflammation across multiple immune cell lineages?",
+          hint: "Consider both anti-inflammatory cytokine induction and leukocyte survival.",
+          opts: [
+            "They increase IL-10 (antagonizing IFN-γ, IL-4, TNF-α) and induce apoptosis in macrophages, B, TH1/TH2, and Tc cells",
+            "They upregulate IL-12 and IFN-γ while preventing lymphocyte apoptosis",
+            "They selectively activate JAK1 and JAK3 in dendritic cells",
+            "They stimulate IgG production and NK-cell cytotoxicity"
+          ],
+          ans: "They increase IL-10 (antagonizing IFN-γ, IL-4, TNF-α) and induce apoptosis in macrophages, B, TH1/TH2, and Tc cells",
+          exp: "Corticosteroids upregulate anti-inflammatory IL-10 (which antagonizes IFN-γ, IL-4, and TNF-α), suppress pro-inflammatory cytokines, block NK cytotoxicity, and induce apoptosis in macrophages, B cells, TH1/TH2 cells, and Tc cells."
+        }
       ];
 
       let t5Filter = "ALL";
-      let t5Deck = [];
+      let t5FilteredList = [...quizBank];
       let t5Idx = 0;
-      let t5Correct = 0;
-      let t5Answered = 0;
-      let t5Locked = false;
+      let t5Score = 0;
+      let t5Answered = false;
 
-      function resetT5Quiz() {
-        t5Deck = t5Filter === "ALL" ? quizBank.slice() : quizBank.filter((q) => q.lec === t5Filter);
+      function applyT5Filter(filterVal) {
+        t5Filter = filterVal;
+        t5FilteredList = filterVal === "ALL" ? [...quizBank] : quizBank.filter((q) => q.lec === filterVal);
         t5Idx = 0;
-        t5Correct = 0;
-        t5Answered = 0;
+        t5Score = 0;
+        t5Answered = false;
         renderT5Question();
       }
 
       function renderT5Question() {
-        const item = t5Deck[t5Idx];
-        document.getElementById("t5ProgressPill").textContent = `Question ${t5Idx + 1} of ${t5Deck.length}`;
+        const qObj = t5FilteredList[t5Idx];
+        document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5FilteredList.length}`;
+        document.getElementById("t5ProgressPill").textContent = `Question ${t5Idx + 1} of ${t5FilteredList.length}`;
         const lecPill = document.getElementById("t5LecturePill");
-     lecPill.textContent = item.lec === "1.7" ? "Cytokines & Inflammation" : "Interferons & Networks";
-     lecPill.className = item.lec === "1.7" ? "pill pill-teal" : "pill pill-indigo";
+        lecPill.textContent = qObj.lecLabel;
+        lecPill.className = qObj.lec === "1.7" ? "pill pill-teal" : "pill pill-indigo";
 
-        document.getElementById("t5QuestionText").textContent = item.q;
-        document.getElementById("t5QuestionHint").textContent = item.hint;
-        document.getElementById("t5ScorePill").textContent = `Score: ${t5Correct} / ${t5Answered}`;
-        document.getElementById("t5Feedback").className = "feedback-banner";
+        document.getElementById("t5QuestionText").textContent = qObj.q;
+        document.getElementById("t5QuestionHint").textContent = "Hint: " + qObj.hint;
+
+        const fb = document.getElementById("t5Feedback");
+        fb.className = "feedback-banner";
+        fb.textContent = "";
         document.getElementById("t5BtnNext").style.display = "none";
-        t5Locked = false;
+        t5Answered = false;
 
         const grid = document.getElementById("t5OptionsGrid");
         grid.innerHTML = "";
-        item.options.forEach((opt, i) => {
+        qObj.opts.forEach((optText) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "quiz-opt-btn";
-          btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
-          btn.addEventListener("click", () => handleT5Pick(btn, opt));
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            if (t5Answered) return;
+            t5Answered = true;
+            const isRight = optText === qObj.ans;
+            if (isRight) {
+              t5Score++;
+              btn.classList.add("correct-pick");
+              fb.className = "feedback-banner show success";
+              fb.innerHTML = `<strong>Correct!</strong> ${qObj.exp}`;
+            } else {
+              btn.classList.add("wrong-pick");
+              Array.from(grid.children).forEach((c) => {
+                if (c.textContent === qObj.ans) c.classList.add("correct-pick");
+              });
+              fb.className = "feedback-banner show error";
+              fb.innerHTML = `<strong>Incorrect.</strong> ${qObj.exp}`;
+            }
+            Array.from(grid.children).forEach((c) => { c.disabled = true; });
+            document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5FilteredList.length}`;
+            const nextBtn = document.getElementById("t5BtnNext");
+            nextBtn.style.display = "inline-flex";
+            nextBtn.textContent = t5Idx < t5FilteredList.length - 1 ? "Next Question →" : "Restart Set ↻";
+          });
           grid.appendChild(btn);
         });
       }
 
-      function handleT5Pick(clickedBtn, chosen) {
-        if (t5Locked) return;
-        t5Locked = true;
-        const item = t5Deck[t5Idx];
-        t5Answered++;
-        const isRight = chosen === item.answer;
-        if (isRight) t5Correct++;
-
-        document.querySelectorAll("#t5OptionsGrid .quiz-opt-btn").forEach((b, i) => {
-          b.disabled = true;
-          if (item.options[i] === item.answer) b.classList.add("correct-pick");
-          else if (b === clickedBtn && !isRight) b.classList.add("wrong-pick");
-        });
-
-        document.getElementById("t5ScorePill").textContent = `Score: ${t5Correct} / ${t5Answered}`;
-        const fb = document.getElementById("t5Feedback");
-        fb.className = "feedback-banner show " + (isRight ? "success" : "error");
-        fb.innerHTML = `<strong>${isRight ? "Correct!" : "Correct Answer: " + item.answer + "."}</strong> ${item.explain}`;
-
-        if (t5Idx < t5Deck.length - 1) {
-          document.getElementById("t5BtnNext").style.display = "inline-flex";
-        } else {
-          fb.innerHTML += `<br><em>Quiz complete! Final score: ${t5Correct} / ${t5Deck.length}.</em>`;
-        }
-      }
-
-      document.getElementById("t5BtnNext").addEventListener("click", () => {
-        if (t5Idx < t5Deck.length - 1) { t5Idx++; renderT5Question(); }
-      });
-
-      document.getElementById("t5BtnRestart").addEventListener("click", resetT5Quiz);
-
       document.querySelectorAll("#t5TopicFilter button").forEach((b) => {
         b.addEventListener("click", () => {
-          document.querySelectorAll("#t5TopicFilter button").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          t5Filter = b.getAttribute("data-filter");
-          resetT5Quiz();
+          document.querySelectorAll("#t5TopicFilter button").forEach((x) => x.classList.toggle("active", x === b));
+          applyT5Filter(b.getAttribute("data-filter"));
         });
       });
 
+      document.getElementById("t5BtnNext").addEventListener("click", () => {
+        if (t5Idx < t5FilteredList.length - 1) {
+          t5Idx++;
+          renderT5Question();
+        } else {
+          applyT5Filter(t5Filter);
+        }
+      });
+
+      document.getElementById("t5BtnRestart").addEventListener("click", () => applyT5Filter(t5Filter));
+
       /* ====================================================================
-         INITIALIZE ALL 5 TABS
+         INITIALIZE ALL MODULES
          ==================================================================== */
-      renderT1ModesSvg();
-      renderT1FamilyExplorer();
-      renderT1Signaling();
-      renderT2Macro();
-      renderT2LipidLab();
-      renderT2PyrogenMap();
-      renderT3Jak();
-      renderT3Gpcr();
-      renderT3Ext();
-      renderT3Lipid();
-      renderT3Ifn();
-      renderT4Net();
-      resetT5Quiz();
+      function initApp() {
+        initMainTabs();
+        renderT1ModesSvg();
+        renderT1FamilyExplorer();
+        renderT1Signaling();
+        renderT2Macro();
+        renderT2LipidLab();
+        renderT2PyrogenMap();
+        renderT3Jak();
+        renderT3Gpcr();
+        renderT3Ext();
+        renderT3Lipid();
+        renderT3Ifn();
+        renderT4Network();
+        applyT5Filter("ALL");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
