@@ -1235,39 +1235,39 @@
           <button type="button" class="sim-tab-btn" data-sim="ifn">5. Type I IFN &amp; IFIT1/IFIT2</button>
         </div>
 
-        <!-- SIMULATOR 1: JAK-STAT CASCADE -->
-        <div id="t3Sim-jak" class="t3-sim-pane">
-       <div class="status-badge-row">
-         <span id="t3JakStepBadge" class="pill pill-indigo">Step 1 of 4</span>
-         <span class="pill pill-slate">2 Receptor Chains &bull; JAKs &bull; STATs (1–4, 5a, 5b, 6)</span>
-         <button type="button" class="btn btn-sm" id="t3JakInhToggle" style="margin-left:auto;">JAK Inhibitor (e.g., Tofacitinib): OFF</button>
-       </div>
-       <div class="svg-stage">
-         <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JAK-STAT Signaling Simulator">
-           <defs>
-             <marker id="t3ArrowIndigo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-               <path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5"/>
-             </marker>
-           </defs>
-           <g id="t3JakSvgLayer"></g>
-         </svg>
-       </div>
-       <div class="step-controls">
-         <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-           <button class="btn btn-sm" id="t3JakPrev" type="button">&larr; Prev</button>
-           <button class="btn btn-sm btn-primary" id="t3JakNext" type="button">Next Step &rarr;</button>
-           <button class="btn btn-sm btn-teal" id="t3JakPlay" type="button">&#9654; Auto-Step</button>
-           <button class="btn btn-sm" id="t3JakReset" type="button">Reset</button>
-         </div>
-         <div class="step-dots" id="t3JakDots">
-           <span class="step-dot active" data-step="0"></span>
-           <span class="step-dot" data-step="1"></span>
-           <span class="step-dot" data-step="2"></span>
-           <span class="step-dot" data-step="3"></span>
-         </div>
-       </div>
-       <div id="t3JakCaption" class="notes-box indigo"></div>
-     </div>
+        <!-- SIMULATOR 1: JAK-STAT -->
+      <div id="t3Sim-jak" class="t3-sim-pane">
+        <div class="status-badge-row">
+          <span id="t3JakStepBadge" class="pill pill-indigo">Step 1 of 4</span>
+          <span class="pill pill-slate">2 Receptor Chains &bull; JAKs &bull; STATs (1–4, 5a, 5b, 6)</span>
+          <button type="button" class="btn btn-sm" id="t3JakInhToggle" style="margin-left:auto;">JAK Inhibitor (e.g., Tofacitinib): OFF</button>
+        </div>
+        <div class="svg-stage">
+          <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JAK-STAT Signaling Simulator">
+            <defs>
+              <marker id="t3ArrowIndigo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5"/>
+              </marker>
+            </defs>
+            <g id="t3JakSvgLayer"></g>
+          </svg>
+        </div>
+        <div class="step-controls">
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="t3JakPrev" type="button">&larr; Prev</button>
+            <button class="btn btn-sm btn-primary" id="t3JakNext" type="button">Next Step &rarr;</button>
+            <button class="btn btn-sm btn-teal" id="t3JakPlay" type="button">&#9654; Auto-Step</button>
+            <button class="btn btn-sm" id="t3JakReset" type="button">Reset</button>
+          </div>
+          <div class="step-dots" id="t3JakDots">
+            <span class="step-dot active" data-step="0"></span>
+            <span class="step-dot" data-step="1"></span>
+            <span class="step-dot" data-step="2"></span>
+            <span class="step-dot" data-step="3"></span>
+          </div>
+        </div>
+        <div id="t3JakCaption" class="notes-box indigo"></div>
+      </div>
 
         <!-- SIMULATOR 2: CHEMOKINE GPCR -->
         <div id="t3Sim-gpcr" class="t3-sim-pane" style="display:none;">
