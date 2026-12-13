@@ -2660,17 +2660,17 @@ if (wrongs.length === 0) {
       document.getElementById("t3IfnPlay").innerHTML = "&#9654; Auto-Step";
     }
 
-      document.querySelectorAll("#t3SimSwitcher .sim-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          stopAllAutoTimers();
-          const sim = btn.getAttribute("data-sim");
-          document.querySelectorAll("#t3SimSwitcher .sim-tab-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          document.querySelectorAll(".t3-sim-pane").forEach((p) => (p.style.display = "none"));
-          document.getElementById(`t3Sim-${sim}`).style.display = "block";
-          document.getElementById("t3SimActiveBadge").textContent = simNames[sim];
+      document.querySelectorAll("#t3SimSelect button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAllAutoTimers();
+        const simKey = btn.getAttribute("data-sim");
+        document.querySelectorAll("#t3SimSelect button").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".t3-sim-pane").forEach((pane) => {
+          pane.style.display = pane.id === `t3Sim-${simKey}` ? "block" : "none";
         });
+        if (simKey === "jak") renderT3Jak();
       });
+    });
 
       // Sim 1: JAK-STAT (with Illustrative JAK Inhibitor Toggle)
     let t3JakInhibited = false;
