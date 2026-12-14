@@ -1000,7 +1000,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Activated Macrophage Cytokines: Local &amp; Systemic Effects</h2>
+            <h2 class="card-title">Pro-inflammatory Cytokines: Local &amp; Systemic Effects</h2>
             <p class="card-desc">Activation of different PRRs leads to release of distinct cytokines and chemokines.</p>
           </div>
           <span id="t2MacroCytoBadge" class="pill pill-rose">IL-1&beta;</span>
@@ -1308,12 +1308,66 @@
       <!-- 1. Cytokine Network Properties Explorer -->
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">Cytokine Network Properties Explorer</h2>
-            <p class="card-desc">Switch between the 5 fundamental properties of cytokine networks. Each diagram illustrates <strong>one representative example</strong>—be sure to look at the <strong>full list of examples below</strong> each sketch.</p>
-          </div>
-          <span id="t4NetBadge" class="pill pill-indigo">Pleiotropic Effect</span>
-        </div>
+       <div>
+         <h2 class="card-title">Cytokine Network Properties Explorer</h2>
+         <p class="card-desc">Switch between exploring the 5 network properties or classifying real lecture examples in the game.</p>
+       </div>
+       <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+         <span id="t4NetBadge" class="pill pill-indigo">Pleiotropic Effect</span>
+         <span id="t4NetScoreBadge" class="pill pill-indigo" style="display:none;">Score: 0 / 0</span>
+         <div class="segmented" role="group" aria-label="Tab 4 Network Mode">
+           <button id="t4BtnNetExplore" class="active" type="button">Explore Properties</button>
+           <button id="t4BtnNetGame" type="button">Classifier Game</button>
+         </div>
+       </div>
+     </div>
+
+     <!-- CLASSIFIER GAME PANEL -->
+     <div id="t4NetGamePanel" style="display:none;">
+       <div style="padding:1rem 1.15rem; background:var(--indigo-50); border:1.5px solid var(--indigo-100); border-radius:var(--radius-md); margin-bottom:1rem;">
+         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+           <span id="t4GameProgressPill" class="pill pill-indigo">Scenario 1 of 10</span>
+           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+             <button id="t4BtnRetryMissed" class="btn btn-sm btn-amber" type="button" style="display:none;">Retry Missed (0)</button>
+             <button id="t4BtnResetGame" class="btn btn-sm" type="button">Restart Deck</button>
+           </div>
+         </div>
+         <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--indigo-700); margin-bottom:0.25rem;">Classify this cytokine interaction:</p>
+         <div id="t4GameScenarioText" style="font-size:1.02rem; font-weight:800; color:var(--navy-900); line-height:1.45;"></div>
+       </div>
+
+       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.6rem; margin-bottom:0.85rem;" id="t4GameOptionsGrid">
+         <button type="button" class="quiz-opt-btn" data-prop="pleiotropic">
+           <strong>Pleiotropic</strong>
+           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">1 cytokine &rarr; many targets</div>
+         </button>
+         <button type="button" class="quiz-opt-btn" data-prop="redundant">
+           <strong>Redundant</strong>
+           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Many cytokines &rarr; same effect</div>
+         </button>
+         <button type="button" class="quiz-opt-btn" data-prop="synergistic">
+           <strong>Synergistic</strong>
+           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Combined &rarr; specific outcome</div>
+         </button>
+         <button type="button" class="quiz-opt-btn" data-prop="cascade">
+           <strong>Cascade Induction</strong>
+           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Sequential cytokine relay</div>
+         </button>
+         <button type="button" class="quiz-opt-btn" data-prop="antagonistic">
+           <strong>Antagonistic</strong>
+           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Opposing cytokine actions</div>
+         </button>
+       </div>
+
+       <div id="t4GameFeedback" class="feedback-banner"></div>
+
+       <div style="margin-top:0.85rem; display:flex; justify-content:flex-end;">
+         <button id="t4BtnNextScenario" class="btn btn-navy" type="button" disabled>Next Scenario &rarr;</button>
+       </div>
+     </div>
+
+     <!-- EXPLORE PROPERTIES WRAPPER -->
+     <div id="t4NetExplorePanel">
 
         <div class="cytokine-pill-grid" id="t4NetGrid">
           <button type="button" class="cyto-btn active" data-net="pleiotropic"><strong>Pleiotropic</strong><div style="font-size:0.73rem; opacity:0.8;">1 cytokine &rarr; many targets</div></button>
@@ -1346,6 +1400,7 @@
         </div>
 
         <div id="t4NetNotes" class="notes-box"></div>
+      </div>
       </div>
 
       <!-- 2. Corticosteroids Mechanism Panel -->
@@ -1385,6 +1440,214 @@
       </div>
     </section>
 
+    /* ====================================================================
+      TAB 4B: CYTOKINE NETWORK CLASSIFIER GAME
+      ==================================================================== */
+   const t4ClassifierDeck = [
+     {
+       scenario: "Activated TH cell secretes IL-4, which simultaneously induces B-cell activation/proliferation/differentiation, thymocyte proliferation, and mast cell proliferation.",
+       answer: "pleiotropic",
+       explanation: "Pleiotropic: One cytokine (IL-4) acts on multiple distinct cell types (B cells, thymocytes, mast cells) to produce different biological effects."
+     },
+     {
+       scenario: "IL-2, IL-4, and IL-5 secreted by an activated TH cell all independently induce proliferation of B cells.",
+       answer: "redundant",
+       explanation: "Redundant: Multiple different cytokines (IL-2, IL-4, IL-5) exert the exact same functional effect (proliferation) on the same target cell (B cell)."
+     },
+     {
+       scenario: "IL-4 and IL-5 from an activated TH cell act together on B cells to induce class switching to IgE far more strongly than either cytokine alone.",
+       answer: "synergistic",
+       explanation: "Synergistic: The combined action of IL-4 + IL-5 on a B cell produces a greater effect (IgE class switch) than the sum of their individual effects."
+     },
+     {
+       scenario: "Activated TH cell releases IFN-γ, which stimulates a macrophage to secrete IL-12, which in turn acts back on the activated TH cell to promote IFN-γ, TNF, and IL-2 release.",
+       answer: "cascade",
+       explanation: "Cascade Induction: Action of one cytokine (IFN-γ) on a target cell (macrophage) induces that cell to produce another cytokine (IL-12), amplifying the loop."
+     },
+     {
+       scenario: "IFN-γ secreted by an activated TH cell blocks the IL-4–induced class switch to IgE in B cells.",
+       answer: "antagonistic",
+       explanation: "Antagonistic: IFN-γ directly inhibits/opposes the action of another cytokine (IL-4) on the target B cell."
+     },
+     {
+       scenario: "IL-10 induced by corticosteroids antagonizes the production of IFN-γ, IL-4, and TNF-α.",
+       answer: "antagonistic",
+       explanation: "Antagonistic: IL-10 directly opposes and inhibits the production of pro-inflammatory cytokines."
+     },
+     {
+       scenario: "TNF-α, IL-1β, and IL-6 all independently act on hepatocytes to induce acute-phase protein synthesis and on the hypothalamus to induce fever.",
+       answer: "redundant",
+       explanation: "Redundant: All three endogenous pyrogens (TNF-α, IL-1β, IL-6) trigger the same fever and acute-phase protein response on those target tissues."
+     },
+     {
+       scenario: "TNF-α acts locally on vascular endothelium to increase permeability, on the liver to trigger acute-phase proteins, and on muscle/fat to mobilize energy.",
+       answer: "pleiotropic",
+       explanation: "Pleiotropic: A single cytokine (TNF-α) acts on different cell/tissue types to drive distinct local and systemic effects."
+     },
+     {
+       scenario: "IL-12 and IL-18 act together on NK cells and TH1 cells to strongly amplify IFN-γ production beyond what either cytokine induces alone.",
+       answer: "synergistic",
+       explanation: "Synergistic: IL-12 + IL-18 cooperate on the same responder cell to boost IFN-γ secretion far above additive levels."
+     },
+     {
+       scenario: "Macrophage-derived IL-1β and TNF-α stimulate stromal/endothelial cells to secrete CXCL8 (IL-8) and CCL2 (MCP-1) to recruit neutrophils and monocytes.",
+       answer: "cascade",
+       explanation: "Cascade Induction: Early inflammatory cytokines (IL-1β, TNF-α) stimulate local cells to produce secondary chemokines (CXCL8, CCL2)."
+     }
+   ];
+
+   let t4GameQueue = [...t4ClassifierDeck];
+   let t4GameIndex = 0;
+   let t4GameScore = 0;
+   let t4GameAnswered = 0;
+   let t4MissedItems = [];
+   let t4CurrentLocked = false;
+
+   function shuffleT4Array(arr) {
+     const copy = [...arr];
+     for (let i = copy.length - 1; i > 0; i--) {
+       const j = Math.floor(Math.random() * (i + 1));
+       [copy[i], copy[j]] = [copy[j], copy[i]];
+     }
+     return copy;
+   }
+
+   function renderT4ClassifierCard() {
+     const item = t4GameQueue[t4GameIndex];
+     t4CurrentLocked = false;
+
+     document.getElementById("t4GameProgressPill").textContent =
+       `Scenario ${t4GameIndex + 1} of ${t4GameQueue.length}`;
+     document.getElementById("t4GameScenarioText").textContent = item.scenario;
+     document.getElementById("t4NetScoreBadge").textContent =
+       `Score: ${t4GameScore} / ${t4GameAnswered}`;
+
+     const retryBtn = document.getElementById("t4BtnRetryMissed");
+     if (t4MissedItems.length > 0) {
+       retryBtn.style.display = "inline-flex";
+       retryBtn.textContent = `Retry Missed (${t4MissedItems.length})`;
+     } else {
+       retryBtn.style.display = "none";
+     }
+
+     const fb = document.getElementById("t4GameFeedback");
+     fb.className = "feedback-banner";
+     fb.innerHTML = "";
+
+     const nextBtn = document.getElementById("t4BtnNextScenario");
+     nextBtn.disabled = true;
+     nextBtn.textContent =
+       t4GameIndex === t4GameQueue.length - 1 ? "Finish Round" : "Next Scenario →";
+
+     document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((btn) => {
+       btn.disabled = false;
+       btn.classList.remove("correct-pick", "wrong-pick");
+     });
+   }
+
+   document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((btn) => {
+     btn.addEventListener("click", () => {
+       if (t4CurrentLocked) return;
+       t4CurrentLocked = true;
+
+       const picked = btn.getAttribute("data-prop");
+       const item = t4GameQueue[t4GameIndex];
+       const isCorrect = picked === item.answer;
+
+       t4GameAnswered += 1;
+       if (isCorrect) {
+         t4GameScore += 1;
+         btn.classList.add("correct-pick");
+       } else {
+         btn.classList.add("wrong-pick");
+         if (!t4MissedItems.includes(item)) {
+           t4MissedItems.push(item);
+         }
+         document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((b) => {
+           if (b.getAttribute("data-prop") === item.answer) {
+             b.classList.add("correct-pick");
+           }
+         });
+       }
+
+       document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((b) => {
+         b.disabled = true;
+       });
+
+       document.getElementById("t4NetScoreBadge").textContent =
+         `Score: ${t4GameScore} / ${t4GameAnswered}`;
+
+       const retryBtn = document.getElementById("t4BtnRetryMissed");
+       if (t4MissedItems.length > 0) {
+         retryBtn.style.display = "inline-flex";
+         retryBtn.textContent = `Retry Missed (${t4MissedItems.length})`;
+       }
+
+       const fb = document.getElementById("t4GameFeedback");
+       fb.className = `feedback-banner show ${isCorrect ? "success" : "error"}`;
+       fb.innerHTML = `<strong>${isCorrect ? "Correct!" : "Not quite."}</strong> ${item.explanation}`;
+
+       document.getElementById("t4BtnNextScenario").disabled = false;
+     });
+   });
+
+   document.getElementById("t4BtnNextScenario").addEventListener("click", () => {
+     if (t4GameIndex < t4GameQueue.length - 1) {
+       t4GameIndex += 1;
+       renderT4ClassifierCard();
+     } else {
+       const fb = document.getElementById("t4GameFeedback");
+       fb.className = "feedback-banner show success";
+       fb.innerHTML = `<strong>Round Complete!</strong> Final score: ${t4GameScore} / ${t4GameAnswered}. ${
+         t4MissedItems.length > 0
+           ? `Click <strong>Retry Missed (${t4MissedItems.length})</strong> above to practice the ones you missed, or <strong>Restart Deck</strong> for a fresh shuffled run.`
+           : "You classified every interaction accurately!"
+       }`;
+       document.getElementById("t4BtnNextScenario").disabled = true;
+     }
+   });
+
+   document.getElementById("t4BtnRetryMissed").addEventListener("click", () => {
+     if (t4MissedItems.length === 0) return;
+     t4GameQueue = shuffleT4Array(t4MissedItems);
+     t4MissedItems = [];
+     t4GameIndex = 0;
+     t4GameScore = 0;
+     t4GameAnswered = 0;
+     renderT4ClassifierCard();
+   });
+
+   document.getElementById("t4BtnResetGame").addEventListener("click", () => {
+     t4GameQueue = shuffleT4Array(t4ClassifierDeck);
+     t4MissedItems = [];
+     t4GameIndex = 0;
+     t4GameScore = 0;
+     t4GameAnswered = 0;
+     renderT4ClassifierCard();
+   });
+
+   document.getElementById("t4BtnNetExplore").addEventListener("click", () => {
+     document.getElementById("t4BtnNetExplore").classList.add("active");
+     document.getElementById("t4BtnNetGame").classList.remove("active");
+     document.getElementById("t4NetExplorePanel").style.display = "block";
+     document.getElementById("t4NetGamePanel").style.display = "none";
+     document.getElementById("t4NetBadge").style.display = "inline-flex";
+     document.getElementById("t4NetScoreBadge").style.display = "none";
+   });
+
+   document.getElementById("t4BtnNetGame").addEventListener("click", () => {
+     document.getElementById("t4BtnNetGame").classList.add("active");
+     document.getElementById("t4BtnNetExplore").classList.remove("active");
+     document.getElementById("t4NetExplorePanel").style.display = "none";
+     document.getElementById("t4NetGamePanel").style.display = "block";
+     document.getElementById("t4NetBadge").style.display = "none";
+     document.getElementById("t4NetScoreBadge").style.display = "inline-flex";
+     if (t4GameAnswered === 0 && t4GameIndex === 0) {
+       t4GameQueue = shuffleT4Array(t4ClassifierDeck);
+       renderT4ClassifierCard();
+     }
+   });
+      
     <!-- ====================================================================
          TAB 5: SELF-ASSESSMENT (16-Question Filterable Quiz)
          ==================================================================== -->
