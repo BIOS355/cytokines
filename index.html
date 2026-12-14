@@ -1001,14 +1001,14 @@
         <div class="card-header">
        <div>
          <h2 class="card-title">Pro-inflammatory Cytokines: Local &amp; Systemic Effects</h2>
-         <p class="card-desc">Explore macrophage cytokines &amp; systemic organ responses, or switch to Clinical Triage to diagnose cases.</p>
+         <p class="card-desc">Explore macrophage cytokines &amp; systemic organ responses, or switch to Challenge Mode to diagnose cases.</p>
        </div>
        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
          <span id="t2MacroCytoBadge" class="pill pill-rose">IL-1&beta;</span>
          <span id="t2TriageScoreBadge" class="pill pill-indigo" style="display:none;">Score: 0 / 0</span>
          <div class="segmented" role="group" aria-label="Tab 2 Triage Mode">
            <button id="t2BtnTriageExplore" class="active" type="button">Explore Effects</button>
-           <button id="t2BtnTriageGame" type="button">Clinical Triage</button>
+           <button id="t2BtnTriageGame" type="button">Challenge Mode</button>
          </div>
        </div>
      </div>
@@ -4063,6 +4063,43 @@
        t2TriageQueue = shuffleT2(t2TriageCases);
        renderT2TriageCase();
      }
+   });
+
+/* ====================================================================
+      RANDOMIZE TAB 1 CHALLENGE DROPDOWN OPTIONS
+      ==================================================================== */
+   function randomizeT1FamDropdowns() {
+     ["t1SelFamMembers", "t1SelFamEffect"].forEach((selectId) => {
+       const sel = document.getElementById(selectId);
+       if (!sel) return;
+       const currentVal = sel.value;
+       const placeholder = sel.options[0];
+       const choices = Array.from(sel.options).slice(1);
+
+       for (let i = choices.length - 1; i > 0; i--) {
+         const j = Math.floor(Math.random() * (i + 1));
+         [choices[i], choices[j]] = [choices[j], choices[i]];
+       }
+
+       sel.innerHTML = "";
+       sel.appendChild(placeholder);
+       choices.forEach((opt) => sel.appendChild(opt));
+       sel.value = currentVal;
+     });
+   }
+
+   randomizeT1FamDropdowns();
+
+   document.getElementById("t1FamilyList").addEventListener("click", () => {
+     randomizeT1FamDropdowns();
+   });
+
+   document.getElementById("t1BtnRandomFam").addEventListener("click", () => {
+     randomizeT1FamDropdowns();
+   });
+
+   document.getElementById("t1BtnFamChallenge").addEventListener("click", () => {
+     randomizeT1FamDropdowns();
    });
     
   </script>
