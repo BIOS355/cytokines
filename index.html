@@ -1091,50 +1091,12 @@
         <div class="card-header">
        <div>
          <h2 class="card-title">Lipid Mediators of Inflammation &amp; Pharmacological Blockade</h2>
-         <p class="card-desc">Toggle drugs freely in Sandbox Mode, or test your predictions on downstream leukotrienes and prostaglandins.</p>
+         <p class="card-desc">Toggle <strong>Glucocorticoids</strong> or <strong>NSAIDs</strong> to see how blocking Phospholipase vs. Cyclooxygenase alters downstream leukotrienes and prostaglandins.</p>
        </div>
-       <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-         <span id="t2DrugPredScoreBadge" class="pill pill-indigo" style="display:none;">Score: 0 / 0</span>
-         <div class="segmented" role="group" aria-label="Lipid Lab Mode" style="margin-right:0.25rem;">
-           <button id="t2BtnLipidSandbox" class="active" type="button">Sandbox Mode</button>
-           <button id="t2BtnLipidPredict" type="button">Predict Drug Outcomes</button>
-         </div>
+       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
          <button id="t2BtnToggleGluco" class="btn btn-sm" type="button">Glucocorticoids: OFF</button>
          <button id="t2BtnToggleNsaid" class="btn btn-sm" type="button">NSAIDs: OFF</button>
        </div>
-     </div>
-
-     <!-- DRUG OUTCOME PREDICTION PANEL -->
-     <div id="t2DrugPredictPanel" style="display:none; padding:1rem 1.15rem; background:var(--amber-50); border:1.5px solid var(--amber-100); border-radius:var(--radius-md); margin-bottom:1rem;">
-       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
-         <span id="t2DrugScenarioPill" class="pill pill-amber">Drug Scenario 1 of 4</span>
-         <button id="t2BtnDrugNext" class="btn btn-sm btn-navy" type="button">Next Drug Scenario &rarr;</button>
-       </div>
-       <div id="t2DrugScenarioPrompt" style="font-size:0.98rem; font-weight:800; color:var(--navy-900); margin-bottom:0.75rem;"></div>
-
-       <div class="challenge-grid" style="margin-top:0;">
-         <div class="field-group">
-           <label for="t2SelPredLt">1. Leukotrienes (LTA4 &rarr; LTB4)</label>
-           <select id="t2SelPredLt">
-             <option value="">-- Predict Leukotriene Status --</option>
-             <option value="active">Remain Active (chemoattractant &amp; extravasation continue)</option>
-             <option value="blocked">Blocked (synthesis halted)</option>
-           </select>
-         </div>
-         <div class="field-group">
-           <label for="t2SelPredPg">2. Prostaglandins &amp; Thromboxane A2</label>
-           <select id="t2SelPredPg">
-             <option value="">-- Predict Prostaglandin Status --</option>
-             <option value="active">Remain Active (PGE2 fever &amp; TXA2 active)</option>
-             <option value="blocked">Blocked (COX products halted)</option>
-           </select>
-         </div>
-       </div>
-
-       <div style="margin-top:0.85rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
-         <button id="t2BtnCheckDrugPred" class="btn btn-primary" type="button">Verify &amp; Apply Drug to Diagram</button>
-       </div>
-       <div id="t2DrugPredFeedback" class="feedback-banner"></div>
      </div>
 
         <div class="svg-stage">
@@ -4101,116 +4063,6 @@
        t2TriageQueue = shuffleT2(t2TriageCases);
        renderT2TriageCase();
      }
-   });
-
-   /* --- DRUG OUTCOME PREDICTION LAB --- */
-   const t2DrugScenarios = [
-     {
-       title: "Scenario 1: Patient takes Ibuprofen / Aspirin (NSAIDs)",
-       gluco: false,
-       nsaid: true,
-       expLt: "active",
-       expPg: "blocked",
-       explanation: "NSAIDs inhibit Cyclooxygenase (COX) downstream, blocking Prostaglandins & Thromboxane A2 while leaving Phospholipase and Lipoxygenase (Leukotrienes) active."
-     },
-     {
-       title: "Scenario 2: Patient receives Prednisone / Dexamethasone (Glucocorticoids)",
-       gluco: true,
-       nsaid: false,
-       expLt: "blocked",
-       expPg: "blocked",
-       explanation: "Glucocorticoids inhibit Phospholipase upstream, preventing arachidonic acid release and blocking BOTH Leukotrienes and Prostaglandins."
-     },
-     {
-       title: "Scenario 3: Untreated Acute Tissue Injury (No NSAIDs, No Glucocorticoids)",
-       gluco: false,
-       nsaid: false,
-       expLt: "active",
-       expPg: "active",
-       explanation: "Without inhibitors, Phospholipase releases arachidonic acid into both Lipoxygenase (Leukotrienes) and Cyclooxygenase (Prostaglandins/TXA2)."
-     },
-     {
-       title: "Scenario 4: Combined Glucocorticoid + NSAID Therapy",
-       gluco: true,
-       nsaid: true,
-       expLt: "blocked",
-       expPg: "blocked",
-       explanation: "Upstream Phospholipase blockade by glucocorticoids plus downstream COX blockade by NSAIDs shuts down both Leukotrienes and Prostaglandins."
-     }
-   ];
-
-   let t2DrugIdx = 0;
-   let t2DrugScore = 0;
-   let t2DrugAttempts = 0;
-
-   function renderT2DrugScenario() {
-     const sc = t2DrugScenarios[t2DrugIdx];
-     document.getElementById("t2DrugScenarioPill").textContent =
-       `Drug Scenario ${t2DrugIdx + 1} of ${t2DrugScenarios.length}`;
-     document.getElementById("t2DrugScenarioPrompt").textContent = sc.title;
-     document.getElementById("t2SelPredLt").value = "";
-     document.getElementById("t2SelPredPg").value = "";
-     const fb = document.getElementById("t2DrugPredFeedback");
-     fb.className = "feedback-banner";
-     fb.innerHTML = "";
-     document.getElementById("t2DrugPredScoreBadge").textContent =
-       `Score: ${t2DrugScore} / ${t2DrugAttempts}`;
-   }
-
-   document.getElementById("t2BtnLipidSandbox").addEventListener("click", () => {
-     document.getElementById("t2BtnLipidSandbox").classList.add("active");
-     document.getElementById("t2BtnLipidPredict").classList.remove("active");
-     document.getElementById("t2DrugPredictPanel").style.display = "none";
-     document.getElementById("t2DrugPredScoreBadge").style.display = "none";
-     document.getElementById("t2BtnToggleGluco").style.display = "inline-flex";
-     document.getElementById("t2BtnToggleNsaid").style.display = "inline-flex";
-   });
-
-   document.getElementById("t2BtnLipidPredict").addEventListener("click", () => {
-     document.getElementById("t2BtnLipidPredict").classList.add("active");
-     document.getElementById("t2BtnLipidSandbox").classList.remove("active");
-     document.getElementById("t2DrugPredictPanel").style.display = "block";
-     document.getElementById("t2DrugPredScoreBadge").style.display = "inline-flex";
-     document.getElementById("t2BtnToggleGluco").style.display = "none";
-     document.getElementById("t2BtnToggleNsaid").style.display = "none";
-     t2GlucoOn = false;
-     t2NsaidOn = false;
-     renderT2LipidLab();
-     renderT2DrugScenario();
-   });
-
-   document.getElementById("t2BtnCheckDrugPred").addEventListener("click", () => {
-     const sc = t2DrugScenarios[t2DrugIdx];
-     const predLt = document.getElementById("t2SelPredLt").value;
-     const predPg = document.getElementById("t2SelPredPg").value;
-     const fb = document.getElementById("t2DrugPredFeedback");
-
-     if (!predLt || !predPg) {
-       fb.className = "feedback-banner show error";
-       fb.textContent = "Please select predictions for both Leukotrienes and Prostaglandins first.";
-       return;
-     }
-
-     t2DrugAttempts += 1;
-     const correct = predLt === sc.expLt && predPg === sc.expPg;
-     if (correct) t2DrugScore += 1;
-
-     t2GlucoOn = sc.gluco;
-     t2NsaidOn = sc.nsaid;
-     renderT2LipidLab();
-
-     document.getElementById("t2DrugPredScoreBadge").textContent =
-       `Score: ${t2DrugScore} / ${t2DrugAttempts}`;
-     fb.className = `feedback-banner show ${correct ? "success" : "error"}`;
-     fb.innerHTML = `<strong>${correct ? "Spot on!" : "Not quite — inspect the updated diagram below:"}</strong> ${sc.explanation}`;
-   });
-
-   document.getElementById("t2BtnDrugNext").addEventListener("click", () => {
-     t2DrugIdx = (t2DrugIdx + 1) % t2DrugScenarios.length;
-     t2GlucoOn = false;
-     t2NsaidOn = false;
-     renderT2LipidLab();
-     renderT2DrugScenario();
    });
     
   </script>
