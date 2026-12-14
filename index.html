@@ -999,12 +999,45 @@
       <!-- 1. Macrophage Cytokines & Systemic Organ Response -->
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">Pro-inflammatory Cytokines: Local &amp; Systemic Effects</h2>
-            <p class="card-desc">Activation of different PRRs leads to release of distinct cytokines and chemokines.</p>
-          </div>
-          <span id="t2MacroCytoBadge" class="pill pill-rose">IL-1&beta;</span>
-        </div>
+       <div>
+         <h2 class="card-title">Pro-inflammatory Cytokines: Local &amp; Systemic Effects</h2>
+         <p class="card-desc">Explore macrophage cytokines &amp; systemic organ responses, or switch to Clinical Triage to diagnose cases.</p>
+       </div>
+       <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+         <span id="t2MacroCytoBadge" class="pill pill-rose">IL-1&beta;</span>
+         <span id="t2TriageScoreBadge" class="pill pill-indigo" style="display:none;">Score: 0 / 0</span>
+         <div class="segmented" role="group" aria-label="Tab 2 Triage Mode">
+           <button id="t2BtnTriageExplore" class="active" type="button">Explore Effects</button>
+           <button id="t2BtnTriageGame" type="button">Clinical Triage</button>
+         </div>
+       </div>
+     </div>
+
+     <!-- CLINICAL TRIAGE CHALLENGE PANEL -->
+     <div id="t2TriageGamePanel" style="display:none;">
+       <div style="padding:1rem 1.15rem; background:var(--teal-50); border:1.5px solid var(--teal-100); border-radius:var(--radius-md); margin-bottom:1rem;">
+         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+           <span id="t2TriageProgressPill" class="pill pill-teal">Case 1 of 8</span>
+           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+             <button id="t2BtnTriageRetry" class="btn btn-sm btn-amber" type="button" style="display:none;">Retry Missed (0)</button>
+             <button id="t2BtnTriageReset" class="btn btn-sm" type="button">Restart Cases</button>
+           </div>
+         </div>
+         <p id="t2TriagePromptLabel" style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--teal-700); margin-bottom:0.25rem;">Identify the primary mediator or target organ:</p>
+         <div id="t2TriageCaseText" style="font-size:1.02rem; font-weight:800; color:var(--navy-900); line-height:1.45;"></div>
+       </div>
+
+       <div id="t2TriageOptionsGrid" class="choice-options-grid" style="margin-bottom:0.85rem;"></div>
+
+       <div id="t2TriageFeedback" class="feedback-banner"></div>
+
+       <div style="margin-top:0.85rem; display:flex; justify-content:flex-end;">
+         <button id="t2BtnTriageNext" class="btn btn-navy" type="button" disabled>Next Case &rarr;</button>
+       </div>
+     </div>
+
+     <!-- EXPLORE WRAPPER FOR CARD 1 -->
+     <div id="t2TriageExplorePanel">
 
         <div class="cytokine-pill-grid" id="t2MacroCytoGrid">
           <button type="button" class="cyto-btn active" data-cyto="il1b"><strong>IL-1&beta;</strong><div style="font-size:0.74rem; opacity:0.8;">Endogenous Pyrogen</div></button>
@@ -1050,20 +1083,59 @@
             <div id="t2PyrogenInspector"></div>
           </div>
         </div>
+        </div>
       </div>
 
       <!-- 2. Interactive Eicosanoid Lipid Mediators & Drug Blockade Lab -->
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">Lipid Mediators of Inflammation &amp; Pharmacological Blockade</h2>
-            <p class="card-desc">Toggle <strong>Glucocorticoids</strong> or <strong>NSAIDs</strong> to see how blocking Phospholipase vs. Cyclooxygenase alters downstream leukotrienes and prostaglandins.</p>
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button id="t2BtnToggleGluco" class="btn btn-sm" type="button">Glucocorticoids: OFF</button>
-            <button id="t2BtnToggleNsaid" class="btn btn-sm" type="button">NSAIDs: OFF</button>
-          </div>
-        </div>
+       <div>
+         <h2 class="card-title">Lipid Mediators of Inflammation &amp; Pharmacological Blockade</h2>
+         <p class="card-desc">Toggle drugs freely in Sandbox Mode, or test your predictions on downstream leukotrienes and prostaglandins.</p>
+       </div>
+       <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+         <span id="t2DrugPredScoreBadge" class="pill pill-indigo" style="display:none;">Score: 0 / 0</span>
+         <div class="segmented" role="group" aria-label="Lipid Lab Mode" style="margin-right:0.25rem;">
+           <button id="t2BtnLipidSandbox" class="active" type="button">Sandbox Mode</button>
+           <button id="t2BtnLipidPredict" type="button">Predict Drug Outcomes</button>
+         </div>
+         <button id="t2BtnToggleGluco" class="btn btn-sm" type="button">Glucocorticoids: OFF</button>
+         <button id="t2BtnToggleNsaid" class="btn btn-sm" type="button">NSAIDs: OFF</button>
+       </div>
+     </div>
+
+     <!-- DRUG OUTCOME PREDICTION PANEL -->
+     <div id="t2DrugPredictPanel" style="display:none; padding:1rem 1.15rem; background:var(--amber-50); border:1.5px solid var(--amber-100); border-radius:var(--radius-md); margin-bottom:1rem;">
+       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+         <span id="t2DrugScenarioPill" class="pill pill-amber">Drug Scenario 1 of 4</span>
+         <button id="t2BtnDrugNext" class="btn btn-sm btn-navy" type="button">Next Drug Scenario &rarr;</button>
+       </div>
+       <div id="t2DrugScenarioPrompt" style="font-size:0.98rem; font-weight:800; color:var(--navy-900); margin-bottom:0.75rem;"></div>
+
+       <div class="challenge-grid" style="margin-top:0;">
+         <div class="field-group">
+           <label for="t2SelPredLt">1. Leukotrienes (LTA4 &rarr; LTB4)</label>
+           <select id="t2SelPredLt">
+             <option value="">-- Predict Leukotriene Status --</option>
+             <option value="active">Remain Active (chemoattractant &amp; extravasation continue)</option>
+             <option value="blocked">Blocked (synthesis halted)</option>
+           </select>
+         </div>
+         <div class="field-group">
+           <label for="t2SelPredPg">2. Prostaglandins &amp; Thromboxane A2</label>
+           <select id="t2SelPredPg">
+             <option value="">-- Predict Prostaglandin Status --</option>
+             <option value="active">Remain Active (PGE2 fever &amp; TXA2 active)</option>
+             <option value="blocked">Blocked (COX products halted)</option>
+           </select>
+         </div>
+       </div>
+
+       <div style="margin-top:0.85rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+         <button id="t2BtnCheckDrugPred" class="btn btn-primary" type="button">Verify &amp; Apply Drug to Diagram</button>
+       </div>
+       <div id="t2DrugPredFeedback" class="feedback-banner"></div>
+     </div>
 
         <div class="svg-stage">
           <svg id="t2LipidSvg" class="diagram-svg" viewBox="0 0 760 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arachidonic Acid Cascade and NSAID/Glucocorticoid Inhibition">
@@ -3825,6 +3897,320 @@
        t4GameQueue = shuffleT4Array(t4ClassifierDeck);
        renderT4ClassifierCard();
      }
+   });
+
+/* ====================================================================
+      TAB 2D: INFLAMMATORY TRIAGE & DRUG-PREDICTION LAB LOGIC
+      ==================================================================== */
+   const t2TriageCases = [
+     {
+       promptType: "Identify the primary pro-inflammatory cytokine:",
+       scenario: "Acts systemically on liver hepatocytes to stimulate release of acute-phase proteins (C-reactive protein and mannose-binding lectin) and increases antibody production locally.",
+       options: ["IL-6", "CXCL8 (IL-8)", "IL-12", "IL-10"],
+       answer: "IL-6",
+       explanation: "IL-6 acts locally on lymphocytes (increasing antibody production) and systemically on liver hepatocytes to induce acute-phase proteins (CRP and MBL) and fever."
+     },
+     {
+       promptType: "Identify the primary chemokine:",
+       scenario: "Secreted by PRR-activated macrophages to establish a chemotactic gradient that recruits neutrophils, basophils, and T cells to the site of infection.",
+       options: ["CXCL8 (IL-8)", "IL-12", "TNF-α", "IL-6"],
+       answer: "CXCL8 (IL-8)",
+       explanation: "CXCL8 (IL-8) is the primary macrophage-derived chemotactic factor recruiting neutrophils, basophils, and T cells to infected tissue."
+     },
+     {
+       promptType: "Identify the primary macrophage cytokine:",
+       scenario: "Activates NK cells and induces the differentiation of naive CD4+ T cells into effector TH1 cells.",
+       options: ["IL-12", "IL-1β", "CXCL8 (IL-8)", "IL-6"],
+       answer: "IL-12",
+       explanation: "IL-12 bridges innate and adaptive cell-mediated immunity by activating NK cells and driving CD4+ T-cell differentiation into TH1 cells."
+     },
+     {
+       promptType: "Identify the primary pro-inflammatory cytokine:",
+       scenario: "Activates vascular endothelium and increases vascular permeability, boosting local entry of IgG, complement, and effector cells while increasing fluid drainage to lymph nodes.",
+       options: ["TNF-α", "IL-12", "CXCL8 (IL-8)", "IL-10"],
+       answer: "TNF-α",
+       explanation: "TNF-α increases vascular permeability (leading to entry of IgG, complement, and cells into tissues plus lymph node drainage) and acts as an endogenous pyrogen."
+     },
+     {
+       promptType: "Identify the target organ in the systemic pyrogen response:",
+       scenario: "Endogenous pyrogens (TNF-α, IL-1β, IL-6) increase prostaglandin E2 (PGE2) acting on this organ, triggering brown fat catabolism and vasoconstriction to raise body temperature.",
+       options: ["Hypothalamus", "Liver (Hepatocytes)", "Bone Marrow", "Fat & Muscle"],
+       answer: "Hypothalamus",
+       explanation: "PGE2 acts on the hypothalamus to raise the thermoregulatory set-point via brown fat catabolism and vasoconstriction, creating fever that slows pathogen replication."
+     },
+     {
+       promptType: "Identify the target organ in the systemic pyrogen response:",
+       scenario: "Releases C-reactive protein (which binds bacterial/fungal phosphocholine to activate C1q) and mannose-binding lectin (MBL) into the bloodstream.",
+       options: ["Liver (Hepatocytes)", "Hypothalamus", "Bone Marrow", "Fat & Muscle"],
+       answer: "Liver (Hepatocytes)",
+       explanation: "Hepatocytes in the liver synthesize acute-phase proteins (CRP and MBL) in response to IL-6, TNF-α, and IL-1β to promote opsonization and complement activation."
+     },
+     {
+       promptType: "Identify the target tissue in the systemic pyrogen response:",
+       scenario: "Mobilizes neutrophils into the circulation in response to TNF-α, IL-1β, and IL-6 so that phagocytosis increases at the site of infection.",
+       options: ["Bone Marrow", "Liver (Hepatocytes)", "Hypothalamus", "Fat & Muscle"],
+       answer: "Bone Marrow",
+       explanation: "Endogenous pyrogens stimulate neutrophil mobilization from the bone marrow into blood, expanding phagocytic capacity."
+     },
+     {
+       promptType: "Identify the target tissues in the systemic pyrogen response:",
+       scenario: "Undergoes protein and energy mobilization to supply the metabolic fuel needed to sustain an elevated body temperature (fever).",
+       options: ["Fat & Muscle", "Hypothalamus", "Liver (Hepatocytes)", "Bone Marrow"],
+       answer: "Fat & Muscle",
+       explanation: "Fat and muscle mobilize energy and protein substrates so the body can generate and maintain fever."
+     }
+   ];
+
+   let t2TriageQueue = [...t2TriageCases];
+   let t2TriageIdx = 0;
+   let t2TriageScore = 0;
+   let t2TriageAnswered = 0;
+   let t2TriageMissed = [];
+   let t2TriageLocked = false;
+
+   function shuffleT2(arr) {
+     const copy = [...arr];
+     for (let i = copy.length - 1; i > 0; i--) {
+       const j = Math.floor(Math.random() * (i + 1));
+       [copy[i], copy[j]] = [copy[j], copy[i]];
+     }
+     return copy;
+   }
+
+   function renderT2TriageCase() {
+     const item = t2TriageQueue[t2TriageIdx];
+     t2TriageLocked = false;
+
+     document.getElementById("t2TriageProgressPill").textContent =
+       `Case ${t2TriageIdx + 1} of ${t2TriageQueue.length}`;
+     document.getElementById("t2TriagePromptLabel").textContent = item.promptType;
+     document.getElementById("t2TriageCaseText").textContent = item.scenario;
+     document.getElementById("t2TriageScoreBadge").textContent =
+       `Score: ${t2TriageScore} / ${t2TriageAnswered}`;
+
+     const retryBtn = document.getElementById("t2BtnTriageRetry");
+     if (t2TriageMissed.length > 0) {
+       retryBtn.style.display = "inline-flex";
+       retryBtn.textContent = `Retry Missed (${t2TriageMissed.length})`;
+     } else {
+       retryBtn.style.display = "none";
+     }
+
+     const fb = document.getElementById("t2TriageFeedback");
+     fb.className = "feedback-banner";
+     fb.innerHTML = "";
+
+     const nextBtn = document.getElementById("t2BtnTriageNext");
+     nextBtn.disabled = true;
+     nextBtn.textContent =
+       t2TriageIdx === t2TriageQueue.length - 1 ? "Finish Triage" : "Next Case →";
+
+     const grid = document.getElementById("t2TriageOptionsGrid");
+     grid.innerHTML = "";
+     shuffleT2(item.options).forEach((opt) => {
+       const btn = document.createElement("button");
+       btn.type = "button";
+       btn.className = "quiz-opt-btn";
+       btn.textContent = opt;
+       btn.addEventListener("click", () => {
+         if (t2TriageLocked) return;
+         t2TriageLocked = true;
+         const isCorrect = opt === item.answer;
+         t2TriageAnswered += 1;
+
+         if (isCorrect) {
+           t2TriageScore += 1;
+           btn.classList.add("correct-pick");
+         } else {
+           btn.classList.add("wrong-pick");
+           if (!t2TriageMissed.includes(item)) t2TriageMissed.push(item);
+           Array.from(grid.children).forEach((b) => {
+             if (b.textContent === item.answer) b.classList.add("correct-pick");
+           });
+         }
+
+         Array.from(grid.children).forEach((b) => { b.disabled = true; });
+         document.getElementById("t2TriageScoreBadge").textContent =
+           `Score: ${t2TriageScore} / ${t2TriageAnswered}`;
+
+         if (t2TriageMissed.length > 0) {
+           retryBtn.style.display = "inline-flex";
+           retryBtn.textContent = `Retry Missed (${t2TriageMissed.length})`;
+         }
+
+         fb.className = `feedback-banner show ${isCorrect ? "success" : "error"}`;
+         fb.innerHTML = `<strong>${isCorrect ? "Correct!" : "Review:"}</strong> ${item.explanation}`;
+         nextBtn.disabled = false;
+       });
+       grid.appendChild(btn);
+     });
+   }
+
+   document.getElementById("t2BtnTriageNext").addEventListener("click", () => {
+     if (t2TriageIdx < t2TriageQueue.length - 1) {
+       t2TriageIdx += 1;
+       renderT2TriageCase();
+     } else {
+       const fb = document.getElementById("t2TriageFeedback");
+       fb.className = "feedback-banner show success";
+       fb.innerHTML = `<strong>Triage Complete!</strong> Score: ${t2TriageScore} / ${t2TriageAnswered}. ${
+         t2TriageMissed.length > 0
+           ? `Click <strong>Retry Missed (${t2TriageMissed.length})</strong> to review missed cases.`
+           : "You diagnosed every inflammatory case accurately!"
+       }`;
+       document.getElementById("t2BtnTriageNext").disabled = true;
+     }
+   });
+
+   document.getElementById("t2BtnTriageRetry").addEventListener("click", () => {
+     if (t2TriageMissed.length === 0) return;
+     t2TriageQueue = shuffleT2(t2TriageMissed);
+     t2TriageMissed = [];
+     t2TriageIdx = 0;
+     t2TriageScore = 0;
+     t2TriageAnswered = 0;
+     renderT2TriageCase();
+   });
+
+   document.getElementById("t2BtnTriageReset").addEventListener("click", () => {
+     t2TriageQueue = shuffleT2(t2TriageCases);
+     t2TriageMissed = [];
+     t2TriageIdx = 0;
+     t2TriageScore = 0;
+     t2TriageAnswered = 0;
+     renderT2TriageCase();
+   });
+
+   document.getElementById("t2BtnTriageExplore").addEventListener("click", () => {
+     document.getElementById("t2BtnTriageExplore").classList.add("active");
+     document.getElementById("t2BtnTriageGame").classList.remove("active");
+     document.getElementById("t2TriageExplorePanel").style.display = "block";
+     document.getElementById("t2TriageGamePanel").style.display = "none";
+     document.getElementById("t2MacroCytoBadge").style.display = "inline-flex";
+     document.getElementById("t2TriageScoreBadge").style.display = "none";
+   });
+
+   document.getElementById("t2BtnTriageGame").addEventListener("click", () => {
+     document.getElementById("t2BtnTriageGame").classList.add("active");
+     document.getElementById("t2BtnTriageExplore").classList.remove("active");
+     document.getElementById("t2TriageExplorePanel").style.display = "none";
+     document.getElementById("t2TriageGamePanel").style.display = "block";
+     document.getElementById("t2MacroCytoBadge").style.display = "none";
+     document.getElementById("t2TriageScoreBadge").style.display = "inline-flex";
+     if (t2TriageAnswered === 0 && t2TriageIdx === 0) {
+       t2TriageQueue = shuffleT2(t2TriageCases);
+       renderT2TriageCase();
+     }
+   });
+
+   /* --- DRUG OUTCOME PREDICTION LAB --- */
+   const t2DrugScenarios = [
+     {
+       title: "Scenario 1: Patient takes Ibuprofen / Aspirin (NSAIDs)",
+       gluco: false,
+       nsaid: true,
+       expLt: "active",
+       expPg: "blocked",
+       explanation: "NSAIDs inhibit Cyclooxygenase (COX) downstream, blocking Prostaglandins & Thromboxane A2 while leaving Phospholipase and Lipoxygenase (Leukotrienes) active."
+     },
+     {
+       title: "Scenario 2: Patient receives Prednisone / Dexamethasone (Glucocorticoids)",
+       gluco: true,
+       nsaid: false,
+       expLt: "blocked",
+       expPg: "blocked",
+       explanation: "Glucocorticoids inhibit Phospholipase upstream, preventing arachidonic acid release and blocking BOTH Leukotrienes and Prostaglandins."
+     },
+     {
+       title: "Scenario 3: Untreated Acute Tissue Injury (No NSAIDs, No Glucocorticoids)",
+       gluco: false,
+       nsaid: false,
+       expLt: "active",
+       expPg: "active",
+       explanation: "Without inhibitors, Phospholipase releases arachidonic acid into both Lipoxygenase (Leukotrienes) and Cyclooxygenase (Prostaglandins/TXA2)."
+     },
+     {
+       title: "Scenario 4: Combined Glucocorticoid + NSAID Therapy",
+       gluco: true,
+       nsaid: true,
+       expLt: "blocked",
+       expPg: "blocked",
+       explanation: "Upstream Phospholipase blockade by glucocorticoids plus downstream COX blockade by NSAIDs shuts down both Leukotrienes and Prostaglandins."
+     }
+   ];
+
+   let t2DrugIdx = 0;
+   let t2DrugScore = 0;
+   let t2DrugAttempts = 0;
+
+   function renderT2DrugScenario() {
+     const sc = t2DrugScenarios[t2DrugIdx];
+     document.getElementById("t2DrugScenarioPill").textContent =
+       `Drug Scenario ${t2DrugIdx + 1} of ${t2DrugScenarios.length}`;
+     document.getElementById("t2DrugScenarioPrompt").textContent = sc.title;
+     document.getElementById("t2SelPredLt").value = "";
+     document.getElementById("t2SelPredPg").value = "";
+     const fb = document.getElementById("t2DrugPredFeedback");
+     fb.className = "feedback-banner";
+     fb.innerHTML = "";
+     document.getElementById("t2DrugPredScoreBadge").textContent =
+       `Score: ${t2DrugScore} / ${t2DrugAttempts}`;
+   }
+
+   document.getElementById("t2BtnLipidSandbox").addEventListener("click", () => {
+     document.getElementById("t2BtnLipidSandbox").classList.add("active");
+     document.getElementById("t2BtnLipidPredict").classList.remove("active");
+     document.getElementById("t2DrugPredictPanel").style.display = "none";
+     document.getElementById("t2DrugPredScoreBadge").style.display = "none";
+     document.getElementById("t2BtnToggleGluco").style.display = "inline-flex";
+     document.getElementById("t2BtnToggleNsaid").style.display = "inline-flex";
+   });
+
+   document.getElementById("t2BtnLipidPredict").addEventListener("click", () => {
+     document.getElementById("t2BtnLipidPredict").classList.add("active");
+     document.getElementById("t2BtnLipidSandbox").classList.remove("active");
+     document.getElementById("t2DrugPredictPanel").style.display = "block";
+     document.getElementById("t2DrugPredScoreBadge").style.display = "inline-flex";
+     document.getElementById("t2BtnToggleGluco").style.display = "none";
+     document.getElementById("t2BtnToggleNsaid").style.display = "none";
+     t2GlucoOn = false;
+     t2NsaidOn = false;
+     renderT2LipidLab();
+     renderT2DrugScenario();
+   });
+
+   document.getElementById("t2BtnCheckDrugPred").addEventListener("click", () => {
+     const sc = t2DrugScenarios[t2DrugIdx];
+     const predLt = document.getElementById("t2SelPredLt").value;
+     const predPg = document.getElementById("t2SelPredPg").value;
+     const fb = document.getElementById("t2DrugPredFeedback");
+
+     if (!predLt || !predPg) {
+       fb.className = "feedback-banner show error";
+       fb.textContent = "Please select predictions for both Leukotrienes and Prostaglandins first.";
+       return;
+     }
+
+     t2DrugAttempts += 1;
+     const correct = predLt === sc.expLt && predPg === sc.expPg;
+     if (correct) t2DrugScore += 1;
+
+     t2GlucoOn = sc.gluco;
+     t2NsaidOn = sc.nsaid;
+     renderT2LipidLab();
+
+     document.getElementById("t2DrugPredScoreBadge").textContent =
+       `Score: ${t2DrugScore} / ${t2DrugAttempts}`;
+     fb.className = `feedback-banner show ${correct ? "success" : "error"}`;
+     fb.innerHTML = `<strong>${correct ? "Spot on!" : "Not quite — inspect the updated diagram below:"}</strong> ${sc.explanation}`;
+   });
+
+   document.getElementById("t2BtnDrugNext").addEventListener("click", () => {
+     t2DrugIdx = (t2DrugIdx + 1) % t2DrugScenarios.length;
+     t2GlucoOn = false;
+     t2NsaidOn = false;
+     renderT2LipidLab();
+     renderT2DrugScenario();
    });
     
   </script>
