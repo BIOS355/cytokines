@@ -695,7 +695,8 @@
     .status-badge-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      align-items: center;
+      gap: 0.55rem;
       margin-bottom: 0.85rem;
     }
 
@@ -765,6 +766,15 @@
     .flashcard-hint {
       font-size: 0.85rem;
       color: var(--slate-600);
+      margin-top: 0.55rem;
+      padding: 0.45rem 0.75rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .flashcard-hint.visible {
+      display: inline-block;
     }
 
     .choice-options-grid {
@@ -1088,16 +1098,16 @@
 
       <!-- 2. Interactive Eicosanoid Lipid Mediators & Drug Blockade Lab -->
       <div class="card">
-        <div class="card-header">
-       <div>
-         <h2 class="card-title">Lipid Mediators of Inflammation &amp; Pharmacological Blockade</h2>
-         <p class="card-desc">Toggle <strong>Glucocorticoids</strong> or <strong>NSAIDs</strong> to see how blocking Phospholipase vs. Cyclooxygenase alters downstream leukotrienes and prostaglandins.</p>
-       </div>
-       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-         <button id="t2BtnToggleGluco" class="btn btn-sm" type="button">Glucocorticoids: OFF</button>
-         <button id="t2BtnToggleNsaid" class="btn btn-sm" type="button">NSAIDs: OFF</button>
-       </div>
-     </div>
+        <div class="card-header" style="flex-direction:column; align-items:flex-start;">
+          <div>
+            <h2 class="card-title">Lipid Mediators of Inflammation &amp; Pharmacological Blockade</h2>
+            <p class="card-desc">Toggle <strong>Glucocorticoids</strong> or <strong>NSAIDs</strong> to see how blocking Phospholipase vs. Cyclooxygenase alters downstream leukotrienes and prostaglandins.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.25rem;">
+            <button id="t2BtnToggleGluco" class="btn btn-sm" type="button">Glucocorticoids: OFF</button>
+            <button id="t2BtnToggleNsaid" class="btn btn-sm" type="button">NSAIDs: OFF</button>
+          </div>
+        </div>
 
         <div class="svg-stage">
           <svg id="t2LipidSvg" class="diagram-svg" viewBox="0 0 760 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arachidonic Acid Cascade and NSAID/Glucocorticoid Inhibition">
@@ -1116,7 +1126,7 @@
     </section>
 
     <!-- ====================================================================
-         TAB 3: PATHWAY SIMULATOR (Unified 5-Pathway Interactive Lab)
+         TAB 3: PATHWAY SIMULATOR (Unified 4-Pathway Interactive Lab)
          ==================================================================== -->
     <section id="tab3" class="tab-panel">
       <div class="card" style="margin-bottom:0;">
@@ -1129,18 +1139,17 @@
         </div>
 
         <div class="sim-switcher" id="t3SimSwitcher">
-       <button type="button" class="sim-tab-btn active" data-sim="jak">1. JAK–STAT Cascade</button>
-       <button type="button" class="sim-tab-btn" data-sim="extravasation">2. Leukocyte Extravasation</button>
-       <button type="button" class="sim-tab-btn" data-sim="lipid">3. Lipid Mediators &amp; Drugs</button>
-       <button type="button" class="sim-tab-btn" data-sim="ifn">4. Type I IFN &amp; IFIT1/IFIT2</button>
-     </div>
+          <button type="button" class="sim-tab-btn active" data-sim="jak">1. JAK–STAT Cascade</button>
+          <button type="button" class="sim-tab-btn" data-sim="extravasation">2. Leukocyte Extravasation</button>
+          <button type="button" class="sim-tab-btn" data-sim="lipid">3. Lipid Mediators &amp; Drugs</button>
+          <button type="button" class="sim-tab-btn" data-sim="ifn">4. Type I IFN &amp; IFIT1/IFIT2</button>
+        </div>
 
         <!-- SIMULATOR 1: JAK-STAT -->
         <div id="t3Sim-jak" class="t3-sim-pane">
           <div class="status-badge-row">
             <span id="t3JakStepBadge" class="pill pill-indigo">Step 1 of 4</span>
-            <span class="pill pill-slate">2 Receptor Chains &bull; JAKs &bull; STATs (1–4, 5a, 5b, 6)</span>
-            <button type="button" class="btn btn-sm" id="t3JakInhToggle" style="margin-left:auto;">JAK Inhibitor (e.g., Tofacitinib): OFF</button>
+            <button type="button" class="btn btn-sm" id="t3JakInhToggle">JAK Inhibitor (e.g., Tofacitinib): OFF</button>
           </div>
           <div class="svg-stage">
             <svg class="diagram-svg" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JAK-STAT Signaling Simulator">
@@ -1169,11 +1178,10 @@
           <div id="t3JakCaption" class="notes-box indigo"></div>
         </div>
 
-        <!-- SIMULATOR 3: LEUKOCYTE EXTRAVASATION -->
+        <!-- SIMULATOR 2: LEUKOCYTE EXTRAVASATION -->
         <div id="t3Sim-extravasation" class="t3-sim-pane" style="display:none;">
           <div class="status-badge-row">
             <span id="t3ExtStepBadge" class="pill pill-rose">Phase 1 of 4: Vasodilation &amp; Rolling Adhesion</span>
-            <span class="pill pill-slate">E-selectin &rarr; LFA-1/ICAM-1 &rarr; Diapedesis &rarr; Vascular Permeability</span>
           </div>
           <div class="svg-stage">
             <svg class="diagram-svg" viewBox="0 0 680 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leukocyte Extravasation Simulator">
@@ -1211,7 +1219,7 @@
           <div id="t3ExtCaption" class="notes-box teal"></div>
         </div>
 
-        <!-- SIMULATOR 4: LIPID MEDIATORS & DRUG BLOCKADE LAB -->
+        <!-- SIMULATOR 3: LIPID MEDIATORS & DRUG BLOCKADE LAB -->
         <div id="t3Sim-lipid" class="t3-sim-pane" style="display:none;">
           <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;" id="t3LipidPresets">
             <button type="button" class="btn btn-sm btn-navy" data-preset="untreated">Untreated Inflammation</button>
@@ -1233,11 +1241,10 @@
           <div id="t3LipidCaption" class="notes-box"></div>
         </div>
 
-        <!-- SIMULATOR 5: TYPE I IFN & IFIT1/IFIT2 RIBOSOMAL BLOCKADE -->
+        <!-- SIMULATOR 4: TYPE I IFN & IFIT1/IFIT2 RIBOSOMAL BLOCKADE -->
         <div id="t3Sim-ifn" class="t3-sim-pane" style="display:none;">
           <div class="status-badge-row">
             <span id="t3IfnStepBadge" class="pill pill-teal">Step 1 of 3</span>
-            <span class="pill pill-slate">eIFs (eIF3 C &amp; E) &bull; 60S Ribosomal Docking &bull; IFIT1 / IFIT2 Blockade</span>
           </div>
 
           <div class="svg-stage">
@@ -1436,33 +1443,36 @@
     </section>
           
     <!-- ====================================================================
-         TAB 5: SELF-ASSESSMENT (16-Question Filterable Quiz)
+         TAB 5: SELF-ASSESSMENT (Filterable Quiz with Toggleable Hints)
          ==================================================================== -->
     <section id="tab5" class="tab-panel">
       <div class="card" style="max-width: 880px; margin: 0 auto;">
         <div class="card-header">
           <div>
             <h2 class="card-title">Self-Assessment Quiz</h2>
-            <p class="card-desc">16 college-level multiple-choice questions covering cytokine signaling, inflammation, interferons, and cytokine networks. Filter by topic or test yourself on all 16.</p>
+            <p class="card-desc">Multiple-choice questions covering cytokine signaling, inflammation, interferons, and cytokine networks</p>
           </div>
           <span id="t5ScorePill" class="pill pill-indigo">Score: 0 / 0</span>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem;">
           <div class="segmented" id="t5TopicFilter" role="group" aria-label="Quiz Topic Filter">
-            <button type="button" class="active" data-filter="ALL">All Questions (16)</button>
-            <button type="button" data-filter="1.7">Cytokines &amp; Inflammation (8)</button>
-            <button type="button" data-filter="1.8">Interferons &amp; Networks (8)</button>
+            <button type="button" class="active" data-filter="ALL">All Questions (20)</button>
+            <button type="button" data-filter="1.7">Cytokines &amp; Inflammation (10)</button>
+            <button type="button" data-filter="1.8">Interferons &amp; Networks (10)</button>
           </div>
           <button id="t5BtnRestart" class="btn btn-sm" type="button">Restart Quiz</button>
         </div>
 
         <div class="flashcard">
           <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
-            <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 16</span>
+            <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 20</span>
             <span id="t5LecturePill" class="pill pill-teal">Cytokines &amp; Inflammation</span>
           </div>
           <div id="t5QuestionText" class="flashcard-term"></div>
+          <div id="t5HintControls" style="margin-top:0.55rem;">
+            <button id="t5BtnToggleHint" class="btn btn-sm" type="button">Show Hint</button>
+          </div>
           <div id="t5QuestionHint" class="flashcard-hint"></div>
         </div>
 
@@ -1775,46 +1785,8 @@
       });
 
       /* ====================================================================
-         SHARED SVG RENDERERS FOR JAK-STAT, GPCR, AND EXTRAVASATION
+         SHARED SVG RENDERERS FOR EXTRAVASATION
          ==================================================================== */
-      const jakStatSteps = [
-        {
-          title: "Step 1: Unbound Two-Chain Cytokine Receptor & Inactive JAKs/STATs",
-          desc: "Most cytokine receptors consist of <strong>at least two chains</strong> whose cytoplasmic domains bind protein kinases of the <strong>Janus kinase (JAK)</strong> family. In the cytosol, inactive <strong>STAT</strong> transcription factors contain an <strong>N domain</strong>, an <strong>SH2 domain</strong>, and a target <strong>tyrosine</strong> residue."
-        },
-        {
-          title: "Step 2: Cytokine Binding Dimerizes Receptor & Activates JAKs",
-          desc: "Cytokine binding <strong>dimerizes the receptor</strong>, bringing together the cytoplasmic JAKs, which <strong>activate each other and phosphorylate</strong> the cytoplasmic tails of the receptor."
-        },
-        {
-          title: "Step 3: STAT Recruitment & Phosphorylation by JAKs",
-          desc: "Transcription factors (<strong>STATs</strong> — signal transducers and activators of transcription) bind via their SH2 domains to the phosphorylated receptor tails, and are in turn <strong>phosphorylated by the activated JAKs</strong>."
-        },
-        {
-          title: "Step 4: STAT Dimerization, Nuclear Translocation & Gene Transcription",
-          desc: "Phosphorylated STATs form <strong>dimers</strong> that <strong>translocate into the nucleus</strong> to initiate gene transcription. Different cytokines activate different STATs (<strong>STAT1, STAT2, STAT3, STAT4, STAT5a, STAT5b, STAT6</strong>)."
-        }
-      ];
-
-      const gpcrSteps = [
-        {
-          title: "Step 1: Unbound Chemokine GPCR & Inactive GDP-Bound G Protein",
-          desc: "All chemokine receptors are <strong>G protein-coupled receptors (GPCRs)</strong>. Before ligand binding, a GPCR is not associated with the membrane-tethered <strong>heterotrimeric G protein (&alpha;, &beta;, &gamma; subunits)</strong>, and the inactive G protein has <strong>GDP</strong> bound."
-        },
-        {
-          title: "Step 2: Chemokine or fMet-Leu-Phe Binding & GDP–GTP Exchange",
-          desc: "Ligand binding (<strong>chemokine</strong> or bacterial peptide <strong>fMet-Leu-Phe</strong>) causes a conformational change in the GPCR that enables it to associate with the G protein; the G protein <strong>releases GDP and binds GTP</strong>."
-        },
-        {
-          title: "Step 3: Subunit Dissociation & Rac / Rho / Cdc42 Activation",
-          desc: "The G protein dissociates into <strong>&alpha;</strong> and <strong>&beta;&gamma;</strong> subunits, both of which activate downstream proteins—including the GTPases <strong>Rac, Rho, and Cdc42</strong>—stimulating <strong>chemotaxis</strong> or the <strong>respiratory burst</strong>. (Note: Chemokine binding to endothelial cells can also induce proliferation and <strong>angiogenesis</strong>; <strong>CCR5</strong> and <strong>CXCR4</strong> are used by <strong>HIV</strong> to enter target cells.)"
-        },
-        {
-          title: "Step 4: GTP Hydrolysis & Reassociation Terminates Signaling",
-          desc: "The <strong>&alpha; subunit cleaves GTP to GDP</strong>, allowing the <strong>&alpha; and &beta;&gamma; subunits to reassociate</strong> and terminating the GPCR signal."
-        }
-      ];
-
       const extravPhases = [
         {
           title: "Phase 1: Vasodilation & Rolling Adhesion",
@@ -1833,143 +1805,6 @@
           desc: "Endothelial junctions widen, increasing vascular permeability and allowing <strong>plasma fluid and soluble immune mediators</strong> (such as IgG and complement) to enter the infected tissue alongside recruited <strong>neutrophils</strong>."
         }
       ];
-
-      function buildJakStatSvg(stepIdx, arrowId) {
-        const dimerized = stepIdx >= 1;
-        const leftX = dimerized ? 344 : 285;
-        const rightX = dimerized ? 386 : 445;
-
-        let svg = `
-          <rect x="0" y="0" width="760" height="72" fill="#f1f5f9"/>
-          <text x="16" y="20" font-size="10.5" font-weight="800" fill="#64748b">EXTRACELLULAR SPACE</text>
-          <rect x="0" y="72" width="760" height="10" fill="#94a3b8"/>
-          <rect x="0" y="82" width="760" height="203" fill="#f8fafc"/>
-          <text x="16" y="102" font-size="10.5" font-weight="800" fill="#475569">CYTOSOL</text>
-          <path d="M 565 285 A 150 130 0 0 1 760 155 L 760 285 Z" fill="#eef2ff" stroke="#818cf8" stroke-width="2.5"/>
-          <text x="678" y="235" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3730a3">NUCLEUS</text>
-
-          <rect x="${leftX}" y="38" width="24" height="34" rx="4" fill="#0284c7"/>
-          <line x1="${leftX + 12}" y1="72" x2="${leftX + 12}" y2="168" stroke="#0284c7" stroke-width="5"/>
-          <rect x="${leftX + 1}" y="96" width="22" height="44" rx="8" fill="#84cc16" stroke="#4d7c0f" stroke-width="1.5"/>
-          <text x="${leftX - 8}" y="122" text-anchor="end" font-size="10.5" font-weight="800" fill="#3f6212">JAK</text>
-
-          <rect x="${rightX}" y="38" width="24" height="34" rx="4" fill="#7c3aed"/>
-          <line x1="${rightX + 12}" y1="72" x2="${rightX + 12}" y2="168" stroke="#7c3aed" stroke-width="5"/>
-          <rect x="${rightX + 1}" y="96" width="22" height="44" rx="8" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
-          <text x="${rightX + 32}" y="122" text-anchor="start" font-size="10.5" font-weight="800" fill="#0f766e">JAK</text>
-        `;
-
-        const inactiveStat = `
-          <rect x="120" y="205" width="95" height="26" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-          <text x="167.5" y="222" text-anchor="middle" font-size="10" font-weight="800" fill="#713f12">Inactive STAT</text>
-        `;
-
-        if (stepIdx === 0) {
-          svg += `
-            <polygon points="365,16 350,38 380,38" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
-            <text x="365" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Cytokine</text>
-            ${inactiveStat}
-          `;
-        } else if (stepIdx === 1) {
-          svg += `
-            <polygon points="377,54 358,30 396,30" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
-            <text x="377" y="23" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Receptor Dimerized</text>
-            <circle cx="${leftX + 12}" cy="160" r="6" fill="#e11d48"/>
-            <text x="${leftX + 12}" y="163" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">P</text>
-            <circle cx="${rightX + 12}" cy="160" r="6" fill="#e11d48"/>
-            <text x="${rightX + 12}" y="163" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">P</text>
-            <text x="377" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">JAKs Cross-Activate &amp; Phosphorylate Receptor Tails</text>
-            ${inactiveStat}
-          `;
-        } else if (stepIdx === 2) {
-          svg += `
-            <polygon points="377,54 358,30 396,30" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
-            <circle cx="${leftX + 12}" cy="160" r="6" fill="#e11d48"/>
-            <circle cx="${rightX + 12}" cy="160" r="6" fill="#e11d48"/>
-            <rect x="${leftX - 58}" y="156" width="64" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-            <text x="${leftX - 26}" y="172" text-anchor="middle" font-size="9.5" font-weight="800" fill="#713f12">STAT-P</text>
-            <circle cx="${leftX - 58}" cy="168" r="6" fill="#e11d48"/>
-            <rect x="${rightX + 20}" y="156" width="64" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-            <text x="${rightX + 52}" y="172" text-anchor="middle" font-size="9.5" font-weight="800" fill="#713f12">STAT-P</text>
-            <circle cx="${rightX + 84}" cy="168" r="6" fill="#e11d48"/>
-            <text x="377" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">STATs Bind via SH2 &amp; Are Phosphorylated by JAKs</text>
-          `;
-        } else {
-          svg += `
-            <polygon points="377,54 358,30 396,30" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
-            <rect x="432" y="184" width="64" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-            <text x="464" y="200" text-anchor="middle" font-size="9.5" font-weight="800" fill="#713f12">STAT-P</text>
-            <circle cx="432" cy="196" r="6" fill="#e11d48"/>
-            <rect x="496" y="184" width="64" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
-            <text x="528" y="200" text-anchor="middle" font-size="9.5" font-weight="800" fill="#713f12">STAT-P</text>
-            <circle cx="560" cy="196" r="6" fill="#e11d48"/>
-            <path d="M 570 198 L 625 212" stroke="#4f46e5" stroke-width="2.8" marker-end="url(#${arrowId})" class="signal-flow"/>
-            <text x="678" y="254" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">Gene Transcription (STAT1–6)</text>
-          `;
-        }
-        return svg;
-      }
-
-      function buildGpcrSvg(stepIdx, arrowId) {
-        let svg = `
-          <rect x="0" y="0" width="760" height="72" fill="#f1f5f9"/>
-          <text x="16" y="20" font-size="10.5" font-weight="800" fill="#64748b">EXTRACELLULAR SPACE</text>
-          <rect x="0" y="72" width="760" height="10" fill="#94a3b8"/>
-          <rect x="0" y="82" width="760" height="203" fill="#f8fafc"/>
-          <text x="16" y="102" font-size="10.5" font-weight="800" fill="#475569">CYTOSOL</text>
-          <rect x="175" y="48" width="82" height="58" rx="14" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
-          <text x="216" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">GPCR</text>
-        `;
-
-        if (stepIdx === 0) {
-          svg += `
-            <circle cx="216" cy="22" r="11" fill="#0d9488"/>
-            <text x="275" y="26" font-size="10.5" font-weight="700" fill="#0f766e">Chemokine or fMet-Leu-Phe</text>
-            <rect x="335" y="102" width="66" height="32" rx="10" fill="#fb7185" stroke="#be123c" stroke-width="1.8"/>
-            <text x="368" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">&alpha; (GDP)</text>
-            <rect x="403" y="96" width="44" height="20" rx="6" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
-            <text x="425" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">&beta;</text>
-            <rect x="403" y="118" width="44" height="20" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
-            <text x="425" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">&gamma;</text>
-            <text x="392" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Inactive Heterotrimeric G Protein (Unassociated)</text>
-          `;
-        } else if (stepIdx === 1) {
-          svg += `
-            <circle cx="216" cy="46" r="11" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="255" y="98" width="72" height="32" rx="10" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
-            <text x="291" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">&alpha; (GTP)</text>
-            <rect x="329" y="92" width="44" height="20" rx="6" fill="#38bdf8"/>
-            <text x="351" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">&beta;</text>
-            <rect x="329" y="114" width="44" height="20" rx="6" fill="#22c55e"/>
-            <text x="351" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">&gamma;</text>
-            <text x="315" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">GPCR Associates with G Protein &rarr; Releases GDP, Binds GTP</text>
-          `;
-        } else if (stepIdx === 2) {
-          svg += `
-            <circle cx="216" cy="46" r="11" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="275" y="104" width="72" height="32" rx="10" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
-            <text x="311" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">&alpha; (GTP)</text>
-            <rect x="395" y="100" width="52" height="34" rx="8" fill="#0284c7" stroke="#0369a1" stroke-width="1.8"/>
-            <text x="421" y="121" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">&beta;&gamma;</text>
-            <path d="M 347 138 L 445 182" stroke="#0d9488" stroke-width="2.5" marker-end="url(#${arrowId})" class="signal-flow"/>
-            <path d="M 421 136 L 475 182" stroke="#0d9488" stroke-width="2.5" marker-end="url(#${arrowId})" class="signal-flow"/>
-            <rect x="415" y="186" width="295" height="58" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
-            <text x="562" y="210" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Activates Rac, Rho, Cdc42</text>
-            <text x="562" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">&rarr; Chemotaxis or Respiratory Burst</text>
-          `;
-        } else {
-          svg += `
-            <rect x="335" y="102" width="76" height="32" rx="10" fill="#fb7185" stroke="#be123c" stroke-width="1.8"/>
-            <text x="373" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">&alpha; (GDP + Pi)</text>
-            <rect x="413" y="96" width="44" height="20" rx="6" fill="#38bdf8"/>
-            <text x="435" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">&beta;</text>
-            <rect x="413" y="118" width="44" height="20" rx="6" fill="#22c55e"/>
-            <text x="435" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">&gamma;</text>
-            <text x="395" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">&alpha; Subunit Cleaves GTP &rarr; GDP; &alpha; and &beta;&gamma; Reassociate (Signal Terminates)</text>
-          `;
-        }
-        return svg;
-      }
 
       function drawExtravPillLabel(cx, cy, text, strokeColor = "#cbd5e1", textColor = "#1e293b", fillColor = "#ffffff") {
         const w = Math.max(66, text.length * 6.3 + 16);
@@ -2196,7 +2031,6 @@
         return svg;
       }
 
-      
       /* ====================================================================
          TAB 2A: MACROPHAGE CYTOKINES
          ==================================================================== */
@@ -2209,7 +2043,7 @@
         tnfa: {
           badge: "TNF-α", pillClass: "pill-amber",
           local: ["Activates vascular endothelium and increases vascular permeability, which leads to increased entry of IgG, complement, and cells to tissues and increased fluid drainage to lymph nodes"],
-          systemic: ["Fever (endogenous pyrogen)"]
+          systemic: ["Fever (endogenous pyrogen)", "Mobilization of metabolites", "Shock"]
         },
         il6: {
           badge: "IL-6", pillClass: "pill-indigo",
@@ -2522,27 +2356,27 @@
       });
 
       /* ====================================================================
-         TAB 3: UNIFIED 5-PATHWAY SIMULATOR
+         TAB 3: UNIFIED 4-PATHWAY SIMULATOR
          ==================================================================== */
       const simNames = {
-     jak: "1. JAK–STAT Cascade",
-     extravasation: "2. Leukocyte Extravasation",
-     lipid: "3. Lipid Mediators & Drugs",
-     ifn: "4. Type I IFN & IFIT1/IFIT2"
-   };
+        jak: "1. JAK–STAT Cascade",
+        extravasation: "2. Leukocyte Extravasation",
+        lipid: "3. Lipid Mediators & Drugs",
+        ifn: "4. Type I IFN & IFIT1/IFIT2"
+      };
 
-   let autoTimers = { jak: null, ext: null, ifn: null };
-   function stopAllAutoTimers() {
-     ["jak", "ext", "ifn"].forEach((k) => {
-       if (autoTimers[k]) {
-         clearInterval(autoTimers[k]);
-         autoTimers[k] = null;
-       }
-     });
-     document.getElementById("t3JakPlay").innerHTML = "&#9654; Auto-Step";
-     document.getElementById("t3ExtPlay").innerHTML = "&#9654; Auto-Step";
-     document.getElementById("t3IfnPlay").innerHTML = "&#9654; Auto-Step";
-   }
+      let autoTimers = { jak: null, ext: null, ifn: null };
+      function stopAllAutoTimers() {
+        ["jak", "ext", "ifn"].forEach((k) => {
+          if (autoTimers[k]) {
+            clearInterval(autoTimers[k]);
+            autoTimers[k] = null;
+          }
+        });
+        document.getElementById("t3JakPlay").innerHTML = "&#9654; Auto-Step";
+        document.getElementById("t3ExtPlay").innerHTML = "&#9654; Auto-Step";
+        document.getElementById("t3IfnPlay").innerHTML = "&#9654; Auto-Step";
+      }
 
       document.querySelectorAll("#t3SimSwitcher button").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2775,7 +2609,7 @@
         }, 2200);
       });
 
-      // Sim 3: Extravasation
+      // Sim 2: Extravasation
       let t3ExtStep = 0;
       function renderT3Ext() {
         const ph = extravPhases[t3ExtStep];
@@ -2802,7 +2636,7 @@
         }, 2000);
       });
 
-      // Sim 4: Lipid Mediators & Drug Blockade Presets
+      // Sim 3: Lipid Mediators & Drug Blockade Presets
       let t3LipidPreset = "untreated";
       function renderT3Lipid() {
         document.querySelectorAll("#t3LipidPresets button").forEach((b) => {
@@ -2834,7 +2668,7 @@
           <text x="334" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">Arachidonic Acid</text>
 
           <line x1="407" y1="96" x2="520" y2="54" stroke="${!ltActive ? "#cbd5e1" : "#0d9488"}" stroke-width="2.5" marker-end="url(#t3LipArrow)"/>
-          <text x="456" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="${!ltActive ? "#94a3b8" : "#0f766e"}">Lipoxygenase</text>
+          <text x="456" y="64" text-anchor="middle" font-size="10.5" font-weight="800" fill="${!ltActive ? "#94a3b8" : "#0f766e"}">Lipoxygenase</text>
           <rect x="526" y="26" width="212" height="58" rx="10" fill="${ltActive ? "#ffe4e6" : "#f1f5f9"}" stroke="${ltActive ? "#e11d48" : "#cbd5e1"}" stroke-width="2"/>
           <text x="632" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="${ltActive ? "#9f1239" : "#94a3b8"}">Leukotrienes (LTA4 &rarr; LTB4)</text>
           <text x="632" y="68" text-anchor="middle" font-size="9.5" fill="${ltActive ? "#881337" : "#94a3b8"}">Chemoattractant &bull; Granulocytes &bull; Extravasation</text>
@@ -2860,7 +2694,7 @@
         b.addEventListener("click", () => { t3LipidPreset = b.getAttribute("data-preset"); renderT3Lipid(); });
       });
 
-      // Sim 5: Type I IFN & IFIT1/IFIT2 (Ribosomal 60S Docking & IFIT Blockade)
+      // Sim 4: Type I IFN & IFIT1/IFIT2 (Ribosomal 60S Docking & IFIT Blockade)
       const ifnSteps = [
         {
           title: "Step 1: Pre-Initiation Complex on Viral mRNA (eIFs Bound)",
@@ -3350,9 +3184,18 @@
       });
 
       /* ====================================================================
-         TAB 5: SELF-ASSESSMENT (16-QUESTION FILTERABLE QUIZ)
+         TAB 5: SELF-ASSESSMENT (20-QUESTION FILTERABLE QUIZ WITH TOGGLEABLE HINTS)
          ==================================================================== */
       const quizBank = [
+        {
+          lec: "1.7",
+          lecLabel: "Cytokines & Inflammation",
+          q: "Which mode of cytokine signaling describes cytokines circulating in the bloodstream to act on distant target cells?",
+          hint: "Compare local tissue signaling (autocrine/paracrine) with systemic circulation via blood.",
+          opts: ["Endocrine manner", "Autocrine manner", "Paracrine manner", "Juxtacrine manner"],
+          ans: "Endocrine manner",
+          exp: "In endocrine signaling, cytokines circulate in the blood to reach distal locations and affect the behavior of distant cells."
+        },
         {
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
@@ -3361,6 +3204,20 @@
           opts: ["IL-1α", "IL-1β", "IL-18", "IL-33"],
           ans: "IL-1α",
           exp: "Most IL-1 family cytokines (such as IL-1β, IL-18, and IL-33) are produced in an inactive form and require cleavage, with the exception of IL-1α."
+        },
+        {
+          lec: "1.7",
+          lecLabel: "Cytokines & Inflammation",
+          q: "Which statement accurately describes TNF-α and the TNF cytokine family?",
+          hint: "Consider the number of family members, receptor distribution, and role in inflammation.",
+          opts: [
+            "Contains >17 members; TNF-α receptors are expressed on most immune and non-immune cells, and it is a major acute inflammatory cytokine",
+            "Contains ≥11 members; receptors possess cytoplasmic TIR domains and require caspase cleavage",
+            "Contains >50 members; signals exclusively through G protein-coupled receptors (GPCRs)",
+            "Contains >20 members; exerts antiviral effects primarily by blocking ribosomal protein synthesis"
+          ],
+          ans: "Contains >17 members; TNF-α receptors are expressed on most immune and non-immune cells, and it is a major acute inflammatory cytokine",
+          exp: "The TNF family contains more than 17 members (exemplified by TNF-α), whose receptors are expressed on most immune and non-immune cell types and which serves as one of the major acute inflammatory cytokines."
         },
         {
           lec: "1.7",
@@ -3403,7 +3260,7 @@
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
           q: "Which macrophage-derived cytokine acts systemically on liver hepatocytes to induce acute-phase protein production (such as CRP and MBL)?",
-          hint: "All three endogenous pyrogens contribute, but this interleukin is the primary driver of the hepatic acute-phase response.",
+          hint: "it is also categorized as a pyrogen",
           opts: ["IL-6", "CXCL8 (IL-8)", "IL-12", "IL-10"],
           ans: "IL-6",
           exp: "IL-6 acts on liver hepatocytes to stimulate release of acute-phase proteins including C-reactive protein (CRP) and mannose-binding lectin (MBL)."
@@ -3439,17 +3296,22 @@
         {
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
-          q: "Which pair of chemokine receptors are co-opted by HIV to enter target host cells?",
-          hint: "One is a CC chemokine receptor on macrophages/T cells and one is a CXC chemokine receptor on T cells.",
-          opts: ["CCR5 and CXCR4", "CXCR1 and CXCR2", "CCR2 and CCR7", "CX3CR1 and XCR1"],
-          ans: "CCR5 and CXCR4",
-          exp: "HIV uses the chemokine GPCRs CCR5 and CXCR4 as co-receptors to enter target cells."
+          q: "In the arachidonic acid cascade, what is the primary biological role of Leukotriene B4 (derived from Leukotriene A4 via Lipoxygenase)?",
+          hint: "Contrast Lipoxygenase products with Cyclooxygenase products (prostaglandins and thromboxane).",
+          opts: [
+            "Acts as a chemoattractant and activates granulocytes and endothelial cells to increase extravasation",
+            "Inhibits platelet aggregation and induces vasodilation in blood vessels",
+            "Acts directly on the hypothalamus to raise body temperature and catabolize brown fat",
+            "Binds bacterial phosphocholine to activate the C1q complement cascade"
+          ],
+          ans: "Acts as a chemoattractant and activates granulocytes and endothelial cells to increase extravasation",
+          exp: "Leukotriene B4 functions as a chemoattractant that activates granulocytes and endothelial cells, thereby increasing leukocyte extravasation."
         },
         {
           lec: "1.8",
           lecLabel: "Interferons & Networks",
           q: "Which viral-sensing PRRs trigger Type I interferon (IFN-α/β) production, and which specialized immune cell produces ~1,000× more Type I IFN than other cells?",
-          hint: "These cells constitutively express high levels of IRF7 and endosomal TLR7/TLR9.",
+          hint: "",
           opts: [
             "RLRs, cGAS–STING, TLR7, TLR9; plasmacytoid dendritic cells (pDCs)",
             "NOD1, NOD2, NLRC4; neutrophils",
@@ -3458,6 +3320,20 @@
           ],
           ans: "RLRs, cGAS–STING, TLR7, TLR9; plasmacytoid dendritic cells (pDCs)",
           exp: "Type I IFNs are induced via RLRs, cGAS–STING, TLR7, and TLR9; while nearly all cells can produce Type I IFN, plasmacytoid dendritic cells (pDCs) produce ~1,000× more."
+        },
+        {
+          lec: "1.8",
+          lecLabel: "Interferons & Networks",
+          q: "What are the three core antiviral actions of interferons upon viral infection?",
+          hint: "Think about neighboring cells, infected cells, and white blood cell recruitment.",
+          opts: [
+            "Signal neighboring cells to put up barriers, signal infected cells to die, and recruit white blood cells for long-lasting immunity",
+            "Promote IgE class switching, degranulate mast cells, and induce vasodilation",
+            "Synthesize C-reactive protein, mobilize brown fat, and trigger platelet aggregation",
+            "Inhibit Phospholipase, block COX-2, and reduce PGE2 synthesis"
+          ],
+          ans: "Signal neighboring cells to put up barriers, signal infected cells to die, and recruit white blood cells for long-lasting immunity",
+          exp: "Interferons (a) signal neighboring cells to put up antiviral barriers, (b) signal infected cells to die, and (c) recruit white blood cells to stimulate long-lasting immunity."
         },
         {
           lec: "1.8",
@@ -3477,7 +3353,7 @@
           lec: "1.8",
           lecLabel: "Interferons & Networks",
           q: "Besides inhibiting viral translation, which of the following is one of the 5 additional antiviral functions of Type I interferons?",
-          hint: "Think about antigen presentation to cytotoxic CD8+ T cells.",
+          hint: "Think about what you would need to fight a viral infection",
           opts: [
             "Increasing MHC I expression to enhance pathogen detection by T cells",
             "Decreasing TLR7, TLR9, and RIG-I expression to prevent hyperinflammation",
@@ -3517,16 +3393,11 @@
         {
           lec: "1.8",
           lecLabel: "Interferons & Networks",
-          q: "How does IFN-γ antagonize IL-4 activity on B cells?",
-          hint: "Consider TH1 vs. TH2 cross-regulation of antibody isotypes.",
-          opts: [
-            "IFN-γ blocks IL-4–induced class switching to IgE",
-            "IFN-γ degrades IL-4 mRNA in mast cells",
-            "IFN-γ converts IgE into IgA",
-            "IFN-γ stimulates B-cell apoptosis via corticosteroids"
-          ],
-          ans: "IFN-γ blocks IL-4–induced class switching to IgE",
-          exp: "In an antagonistic cytokine interaction, IFN-γ blocks the ability of IL-4 to induce IgE class switching in B cells."
+          q: "An activated TH cell secretes IFN-γ, stimulating a macrophage to produce IL-12, which in turn acts back on TH cells to stimulate release of IFN-γ, TNF, and IL-2. Which network property is this?",
+          hint: "One cytokine induces a target cell to produce a second cytokine acting on a third cell population.",
+          opts: ["Cascade induction", "Redundant effect", "Antagonistic effect", "Autocrine inhibition"],
+          ans: "Cascade induction",
+          exp: "Cascade induction occurs when a cytokine produced by one cell leads to the production of a second cytokine (such as IFN-γ → macrophage IL-12) that has a final effect on a downstream cell population."
         },
         {
           lec: "1.8",
@@ -3534,574 +3405,533 @@
           q: "How do corticosteroids suppress inflammation across multiple immune cell lineages?",
           hint: "Consider both anti-inflammatory cytokine induction and leukocyte survival.",
           opts: [
-            "They increase IL-10 (antagonizing IFN-γ, IL-4, TNF-α) and induce apoptosis in macrophages, B, TH1/TH2, and Tc cells",
-            "They upregulate IL-12 and IFN-γ while preventing lymphocyte apoptosis",
-            "They selectively activate JAK1 and JAK3 in dendritic cells",
-            "They stimulate IgG production and NK-cell cytotoxicity"
+            "Increase IL-10 (antagonizing IFN-γ, IL-4, TNF-α) and induce apoptosis in macrophages, B cells, and TH1/TH2 cells",
+            "Increase IL-12 and IFN-γ while blocking apoptosis in TH1 cells",
+            "Stimulate B-cell IgG production and enhance NK cell cytotoxicity",
+            "Activate Phospholipase A2 to boost prostaglandin synthesis"
           ],
-          ans: "They increase IL-10 (antagonizing IFN-γ, IL-4, TNF-α) and induce apoptosis in macrophages, B, TH1/TH2, and Tc cells",
-          exp: "Corticosteroids upregulate anti-inflammatory IL-10 (which antagonizes IFN-γ, IL-4, and TNF-α), suppress pro-inflammatory cytokines, block NK cytotoxicity, and induce apoptosis in macrophages, B cells, TH1/TH2 cells, and Tc cells."
+          ans: "Increase IL-10 (antagonizing IFN-γ, IL-4, TNF-α) and induce apoptosis in macrophages, B cells, and TH1/TH2 cells",
+          exp: "Corticosteroids increase anti-inflammatory IL-10 (which antagonizes IFN-γ, IL-4, and TNF-α), reduce IL-2/IL-12/IL-1β, block NK cytotoxicity, and induce apoptosis in macrophages, B cells, and TH1/TH2 cells."
+        },
+        {
+          lec: "1.8",
+          lecLabel: "Interferons & Networks",
+          q: "In clinical therapy, why does a JAK inhibitor such as Tofacitinib (which targets Jak1/Jak3) modulate signaling across multiple cytokines rather than a single cytokine alone?",
+          hint: "Think about how cytokine receptor chains pair with intracellular Janus kinases.",
+          opts: [
+            "Multiple cytokines share common receptor chains and Jak1/Jak3 pairs (e.g., IL-2, IL-4, IL-7, IL-9, IL-15, IL-21)",
+            "Tofacitinib directly cleaves all circulating interleukins in the bloodstream",
+            "JAK kinases are only expressed on B lymphocytes and nowhere else",
+            "Tofacitinib permanently destroys nuclear STAT DNA-binding sites"
+          ],
+          ans: "Multiple cytokines share common receptor chains and Jak1/Jak3 pairs (e.g., IL-2, IL-4, IL-7, IL-9, IL-15, IL-21)",
+          exp: "Because distinct cytokines share receptor chains and specific JAK pairs (such as Jak1/Jak3 for IL-2, IL-4, IL-7, IL-9, IL-15, and IL-21), inhibiting a JAK pair blocks downstream STAT activation for multiple cytokines simultaneously."
         }
       ];
 
       let t5Filter = "ALL";
-      let t5FilteredList = [...quizBank];
+      let t5Deck = [];
       let t5Idx = 0;
       let t5Score = 0;
-      let t5Answered = false;
+      let t5AnsweredCount = 0;
+      let t5Locked = false;
+      let t5HintVisible = false;
 
-      function applyT5Filter(filterVal) {
-        t5Filter = filterVal;
-        t5FilteredList = filterVal === "ALL" ? [...quizBank] : quizBank.filter((q) => q.lec === filterVal);
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildT5Deck() {
+        const filtered = t5Filter === "ALL" ? quizBank : quizBank.filter((q) => q.lec === t5Filter);
+        t5Deck = shuffleArray(filtered);
         t5Idx = 0;
         t5Score = 0;
-        t5Answered = false;
+        t5AnsweredCount = 0;
+        t5Locked = false;
+        t5HintVisible = false;
         renderT5Question();
       }
 
       function renderT5Question() {
-        const qObj = t5FilteredList[t5Idx];
-        document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5FilteredList.length}`;
-        document.getElementById("t5ProgressPill").textContent = `Question ${t5Idx + 1} of ${t5FilteredList.length}`;
+        const qObj = t5Deck[t5Idx];
+        t5Locked = false;
+        t5HintVisible = false;
+
+        document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5AnsweredCount}`;
+        document.getElementById("t5ProgressPill").textContent = `Question ${t5Idx + 1} of ${t5Deck.length}`;
         const lecPill = document.getElementById("t5LecturePill");
         lecPill.textContent = qObj.lecLabel;
         lecPill.className = qObj.lec === "1.7" ? "pill pill-teal" : "pill pill-indigo";
 
         document.getElementById("t5QuestionText").textContent = qObj.q;
-        document.getElementById("t5QuestionHint").textContent = "Hint: " + qObj.hint;
+
+        const hintControls = document.getElementById("t5HintControls");
+        const hintToggleBtn = document.getElementById("t5BtnToggleHint");
+        const hintEl = document.getElementById("t5QuestionHint");
+
+        if (qObj.hint && qObj.hint.trim().length > 0) {
+          hintControls.style.display = "block";
+          hintToggleBtn.textContent = "Show Hint";
+          hintEl.textContent = qObj.hint;
+          hintEl.classList.remove("visible");
+        } else {
+          hintControls.style.display = "none";
+          hintEl.textContent = "";
+          hintEl.classList.remove("visible");
+        }
 
         const fb = document.getElementById("t5Feedback");
         fb.className = "feedback-banner";
         fb.textContent = "";
-        document.getElementById("t5BtnNext").style.display = "none";
-        t5Answered = false;
+        const nextBtn = document.getElementById("t5BtnNext");
+        nextBtn.style.display = "none";
+        nextBtn.textContent = t5Idx < t5Deck.length - 1 ? "Next Question →" : "Finish & Restart Deck";
 
-        const grid = document.getElementById("t5OptionsGrid");
-        grid.innerHTML = "";
-        qObj.opts.forEach((optText) => {
+        const optsGrid = document.getElementById("t5OptionsGrid");
+        optsGrid.innerHTML = "";
+        shuffleArray(qObj.opts).forEach((optText) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "quiz-opt-btn";
           btn.textContent = optText;
-          btn.addEventListener("click", () => {
-            if (t5Answered) return;
-            t5Answered = true;
-            const isRight = optText === qObj.ans;
-            if (isRight) {
-              t5Score++;
-              btn.classList.add("correct-pick");
-              fb.className = "feedback-banner show success";
-              fb.innerHTML = `<strong>Correct!</strong> ${qObj.exp}`;
-            } else {
-              btn.classList.add("wrong-pick");
-              Array.from(grid.children).forEach((c) => {
-                if (c.textContent === qObj.ans) c.classList.add("correct-pick");
-              });
-              fb.className = "feedback-banner show error";
-              fb.innerHTML = `<strong>Incorrect.</strong> ${qObj.exp}`;
-            }
-            Array.from(grid.children).forEach((c) => { c.disabled = true; });
-            document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5FilteredList.length}`;
-            const nextBtn = document.getElementById("t5BtnNext");
-            nextBtn.style.display = "inline-flex";
-            nextBtn.textContent = t5Idx < t5FilteredList.length - 1 ? "Next Question →" : "Restart Set ↻";
-          });
+          btn.addEventListener("click", () => handleT5Answer(btn, optText, qObj));
+          optsGrid.appendChild(btn);
+        });
+      }
+
+      document.getElementById("t5BtnToggleHint").addEventListener("click", () => {
+        t5HintVisible = !t5HintVisible;
+        const hintEl = document.getElementById("t5QuestionHint");
+        const hintToggleBtn = document.getElementById("t5BtnToggleHint");
+        hintEl.classList.toggle("visible", t5HintVisible);
+        hintToggleBtn.textContent = t5HintVisible ? "Hide Hint" : "Show Hint";
+      });
+
+      function handleT5Answer(clickedBtn, picked, qObj) {
+        if (t5Locked) return;
+        t5Locked = true;
+        t5AnsweredCount++;
+
+        const isCorrect = picked === qObj.ans;
+        if (isCorrect) t5Score++;
+
+        document.querySelectorAll("#t5OptionsGrid .quiz-opt-btn").forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === qObj.ans) b.classList.add("correct-pick");
+          else if (b === clickedBtn && !isCorrect) b.classList.add("wrong-pick");
+        });
+
+        document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5AnsweredCount}`;
+        const fb = document.getElementById("t5Feedback");
+        fb.className = isCorrect ? "feedback-banner show success" : "feedback-banner show error";
+        fb.innerHTML = isCorrect
+          ? `<strong>Correct!</strong> ${qObj.exp}`
+          : `<strong>Incorrect.</strong> Correct answer: <strong>${qObj.ans}</strong>. ${qObj.exp}`;
+
+        document.getElementById("t5BtnNext").style.display = "inline-flex";
+      }
+
+      document.getElementById("t5BtnNext").addEventListener("click", () => {
+        if (t5Idx < t5Deck.length - 1) {
+          t5Idx++;
+          renderT5Question();
+        } else {
+          buildT5Deck();
+        }
+      });
+
+      document.getElementById("t5BtnRestart").addEventListener("click", buildT5Deck);
+
+      document.querySelectorAll("#t5TopicFilter button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          t5Filter = btn.getAttribute("data-filter");
+          document.querySelectorAll("#t5TopicFilter button").forEach((b) => b.classList.toggle("active", b === btn));
+          buildT5Deck();
+        });
+      });
+
+      /* ====================================================================
+         TAB 2 INTERACTIVE CLINICAL TRIAGE CHALLENGE
+         ==================================================================== */
+      const triageCases = [
+        {
+          promptLabel: "Identify the primary macrophage cytokine:",
+          scenario: "A tissue macrophage releases a cytokine that acts locally on vascular endothelium to increase vascular permeability (allowing IgG, complement, and effector cells into tissues and increasing fluid drainage to lymph nodes), while systemically causing fever, mobilization of metabolites, and shock.",
+          options: ["TNF-α", "IL-12", "CXCL8 (IL-8)", "IL-6"],
+          answer: "TNF-α",
+          explanation: "TNF-α activates vascular endothelium and increases vascular permeability locally, and systemically causes fever, mobilization of metabolites, and shock."
+        },
+        {
+          promptLabel: "Identify the primary macrophage cytokine:",
+          scenario: "During bacterial infection, activated macrophages secrete a cytokine that acts locally to promote lymphocyte activation and increased antibody production, and travels via blood to hepatocytes to induce acute-phase proteins.",
+          options: ["IL-6", "CXCL8 (IL-8)", "TNF-α", "IL-12"],
+          answer: "IL-6",
+          explanation: "IL-6 promotes lymphocyte activation and antibody production locally, and systemically induces acute-phase protein synthesis in the liver alongside fever."
+        },
+        {
+          promptLabel: "Identify the primary macrophage cytokine:",
+          scenario: "An intracellular pathogen infects mucosal tissue. Macrophages release a cytokine that activates NK cells and induces the differentiation of naive CD4 T cells into TH1 effector cells.",
+          options: ["IL-12", "IL-6", "CXCL8 (IL-8)", "IL-1β"],
+          answer: "IL-12",
+          explanation: "IL-12 activates NK cells and induces the differentiation of CD4 T cells into TH1 cells."
+        },
+        {
+          promptLabel: "Identify the primary macrophage chemokine:",
+          scenario: "Following tissue injury, local macrophages secrete a chemotactic factor that establishes a gradient to recruit neutrophils, basophils, and T cells from the bloodstream to the site of infection.",
+          options: ["CXCL8 (IL-8)", "IL-12", "IL-6", "TNF-α"],
+          answer: "CXCL8 (IL-8)",
+          explanation: "CXCL8 (IL-8) is a chemokine secreted by activated macrophages that recruits neutrophils, basophils, and T cells to the site of infection."
+        },
+        {
+          promptLabel: "Identify the systemic target organ:",
+          scenario: "Circulating endogenous pyrogens (IL-6, TNF-α, IL-1β) stimulate hepatocytes to synthesize and release C-reactive protein (CRP, which binds bacterial phosphocholine and activates C1q) and mannose-binding lectin (MBL).",
+          options: ["Liver (Hepatocytes)", "Hypothalamus", "Bone Marrow", "Fat & Muscle"],
+          answer: "Liver (Hepatocytes)",
+          explanation: "The Liver (hepatocytes) responds to IL-6, TNF-α, and IL-1β by releasing acute-phase proteins (CRP and MBL) that act as broad-specificity opsonins and complement activators."
+        },
+        {
+          promptLabel: "Identify the systemic target organ:",
+          scenario: "Endogenous pyrogens increase prostaglandin E2 (PGE2) levels acting on this CNS thermoregulatory center, triggering brown fat catabolism and vasoconstriction to raise core body temperature and slow pathogen replication.",
+          options: ["Hypothalamus", "Liver (Hepatocytes)", "Bone Marrow", "Fat & Muscle"],
+          answer: "Hypothalamus",
+          explanation: "PGE2 acts on the Hypothalamus to raise the thermoregulatory set-point via brown fat catabolism and vasoconstriction, producing fever."
+        },
+        {
+          promptLabel: "Identify the systemic target organ:",
+          scenario: "Endocrine signaling by TNF-α, IL-1β, and IL-6 stimulates endothelial cells in this tissue to accelerate neutrophil mobilization into the circulation, increasing phagocytic capacity.",
+          options: ["Bone Marrow", "Liver (Hepatocytes)", "Hypothalamus", "Fat & Muscle"],
+          answer: "Bone Marrow",
+          explanation: "Endogenous pyrogens act on Bone Marrow endothelium to mobilize neutrophils into the bloodstream and enhance phagocytosis."
+        },
+        {
+          promptLabel: "Identify the systemic target tissues:",
+          scenario: "During a febrile acute-phase response, TNF-α, IL-1β, and IL-6 trigger protein and energy mobilization in these peripheral tissues to supply metabolic fuel for elevated body temperature.",
+          options: ["Fat & Muscle", "Bone Marrow", "Liver (Hepatocytes)", "Hypothalamus"],
+          answer: "Fat & Muscle",
+          explanation: "Fat & Muscle undergo protein and energy mobilization in response to TNF-α, IL-1β, and IL-6 to sustain elevated core temperature during fever."
+        }
+      ];
+
+      let t2TriageDeck = [];
+      let t2TriageIdx = 0;
+      let t2TriageScore = 0;
+      let t2TriageAttempts = 0;
+      let t2TriageMissed = [];
+      let t2TriageLocked = false;
+
+      function initT2TriageDeck(sourceList) {
+        t2TriageDeck = shuffleArray(sourceList || triageCases);
+        t2TriageIdx = 0;
+        t2TriageScore = 0;
+        t2TriageAttempts = 0;
+        t2TriageMissed = [];
+        t2TriageLocked = false;
+        renderT2TriageCard();
+      }
+
+      function renderT2TriageCard() {
+        const item = t2TriageDeck[t2TriageIdx];
+        t2TriageLocked = false;
+
+        const scoreBadge = document.getElementById("t2TriageScoreBadge");
+        scoreBadge.textContent = `Score: ${t2TriageScore} / ${t2TriageAttempts}`;
+
+        document.getElementById("t2TriageProgressPill").textContent = `Case ${t2TriageIdx + 1} of ${t2TriageDeck.length}`;
+        document.getElementById("t2TriagePromptLabel").textContent = item.promptLabel;
+        document.getElementById("t2TriageCaseText").textContent = item.scenario;
+
+        const retryBtn = document.getElementById("t2BtnTriageRetry");
+        if (t2TriageMissed.length > 0) {
+          retryBtn.style.display = "inline-flex";
+          retryBtn.textContent = `Retry Missed (${t2TriageMissed.length})`;
+        } else {
+          retryBtn.style.display = "none";
+        }
+
+        const fb = document.getElementById("t2TriageFeedback");
+        fb.className = "feedback-banner";
+        fb.textContent = "";
+
+        const nextBtn = document.getElementById("t2BtnTriageNext");
+        nextBtn.disabled = true;
+        nextBtn.textContent = t2TriageIdx < t2TriageDeck.length - 1 ? "Next Case →" : "Restart Cases";
+
+        const grid = document.getElementById("t2TriageOptionsGrid");
+        grid.innerHTML = "";
+        shuffleArray(item.options).forEach((optText) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt-btn";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => handleT2TriagePick(btn, optText, item));
           grid.appendChild(btn);
         });
       }
 
-      document.querySelectorAll("#t5TopicFilter button").forEach((b) => {
-        b.addEventListener("click", () => {
-          document.querySelectorAll("#t5TopicFilter button").forEach((x) => x.classList.toggle("active", x === b));
-          applyT5Filter(b.getAttribute("data-filter"));
+      function handleT2TriagePick(clickedBtn, picked, item) {
+        if (t2TriageLocked) return;
+        t2TriageLocked = true;
+        t2TriageAttempts++;
+
+        const isCorrect = picked === item.answer;
+        if (isCorrect) {
+          t2TriageScore++;
+        } else if (!t2TriageMissed.includes(item)) {
+          t2TriageMissed.push(item);
+        }
+
+        document.querySelectorAll("#t2TriageOptionsGrid .quiz-opt-btn").forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === item.answer) b.classList.add("correct-pick");
+          else if (b === clickedBtn && !isCorrect) b.classList.add("wrong-pick");
         });
+
+        document.getElementById("t2TriageScoreBadge").textContent = `Score: ${t2TriageScore} / ${t2TriageAttempts}`;
+        if (t2TriageMissed.length > 0) {
+          const retryBtn = document.getElementById("t2BtnTriageRetry");
+          retryBtn.style.display = "inline-flex";
+          retryBtn.textContent = `Retry Missed (${t2TriageMissed.length})`;
+        }
+
+        const fb = document.getElementById("t2TriageFeedback");
+        fb.className = isCorrect ? "feedback-banner show success" : "feedback-banner show error";
+        fb.innerHTML = isCorrect
+          ? `<strong>Correct!</strong> ${item.explanation}`
+          : `<strong>Not quite — Correct answer: ${item.answer}.</strong> ${item.explanation}`;
+
+        document.getElementById("t2BtnTriageNext").disabled = false;
+      }
+
+      document.getElementById("t2BtnTriageExplore").addEventListener("click", () => {
+        document.getElementById("t2BtnTriageExplore").classList.add("active");
+        document.getElementById("t2BtnTriageGame").classList.remove("active");
+        document.getElementById("t2TriageExplorePanel").style.display = "block";
+        document.getElementById("t2TriageGamePanel").style.display = "none";
+        document.getElementById("t2MacroCytoBadge").style.display = "inline-flex";
+        document.getElementById("t2TriageScoreBadge").style.display = "none";
       });
 
-      document.getElementById("t5BtnNext").addEventListener("click", () => {
-        if (t5Idx < t5FilteredList.length - 1) {
-          t5Idx++;
-          renderT5Question();
+      document.getElementById("t2BtnTriageGame").addEventListener("click", () => {
+        document.getElementById("t2BtnTriageGame").classList.add("active");
+        document.getElementById("t2BtnTriageExplore").classList.remove("active");
+        document.getElementById("t2TriageExplorePanel").style.display = "none";
+        document.getElementById("t2TriageGamePanel").style.display = "block";
+        document.getElementById("t2MacroCytoBadge").style.display = "none";
+        document.getElementById("t2TriageScoreBadge").style.display = "inline-flex";
+        initT2TriageDeck(triageCases);
+      });
+
+      document.getElementById("t2BtnTriageNext").addEventListener("click", () => {
+        if (t2TriageIdx < t2TriageDeck.length - 1) {
+          t2TriageIdx++;
+          renderT2TriageCard();
         } else {
-          applyT5Filter(t5Filter);
+          initT2TriageDeck(triageCases);
         }
       });
 
-      document.getElementById("t5BtnRestart").addEventListener("click", () => applyT5Filter(t5Filter));
+      document.getElementById("t2BtnTriageReset").addEventListener("click", () => initT2TriageDeck(triageCases));
+      document.getElementById("t2BtnTriageRetry").addEventListener("click", () => {
+        if (t2TriageMissed.length > 0) initT2TriageDeck(t2TriageMissed);
+      });
 
       /* ====================================================================
-         INITIALIZE ALL MODULES
+         TAB 4 INTERACTIVE NETWORK CLASSIFIER GAME
          ==================================================================== */
-      function initApp() {
-        initMainTabs();
-        renderT1ModesSvg();
-        renderT1FamilyExplorer();
-        renderT2Macro();
-        renderT2LipidLab();
-        renderT2PyrogenMap();
-        renderT3Jak();
-        renderT3Ext();
-        renderT3Lipid();
-        renderT3Ifn();
-        renderT4Network();
-        applyT5Filter("ALL");
+      const netClassifierScenarios = [
+        {
+          text: "IL-4 acts on B cells (activation, proliferation, differentiation), thymocytes (proliferation, differentiation), and mast cells (proliferation).",
+          answer: "pleiotropic",
+          explanation: "Pleiotropic effect: a single cytokine (IL-4) exerts multiple distinct biological effects on different target cell types."
+        },
+        {
+          text: "IL-2, IL-4, and IL-5 all independently induce the proliferation of B cells.",
+          answer: "redundant",
+          explanation: "Redundant effect: three different cytokines (IL-2, IL-4, IL-5) act on the same target cell (B cell) to produce the same outcome (proliferation)."
+        },
+        {
+          text: "IL-4 and IL-5 act together on B cells to induce immunoglobulin class switching to IgE.",
+          answer: "synergistic",
+          explanation: "Synergistic effect: the combined action of IL-4 + IL-5 produces a specific outcome (IgE class switching) that neither achieves alone."
+        },
+        {
+          text: "An activated TH cell secretes IFN-γ, stimulating a macrophage to produce IL-12, which then acts on TH cells to secrete IFN-γ, TNF, and IL-2.",
+          answer: "cascade",
+          explanation: "Cascade induction: one cytokine (IFN-γ) induces a target cell (macrophage) to produce a second cytokine (IL-12) acting on a third cell population."
+        },
+        {
+          text: "IFN-γ acts on B cells to block the IL-4–induced immunoglobulin class switch to IgE.",
+          answer: "antagonistic",
+          explanation: "Antagonistic effect: IFN-γ directly opposes and blocks the biological action of IL-4 on B cells."
+        },
+        {
+          text: "IL-6 stimulates growth/differentiation of B and T cells, induces liver antimicrobial peptides, and increases brown adipose tissue thermogenesis.",
+          answer: "pleiotropic",
+          explanation: "Pleiotropic effect: IL-6 acts on multiple distinct cell/organ targets (lymphocytes, liver, brown adipose tissue) with diverse outcomes."
+        },
+        {
+          text: "IL-6, TNF-α, and IL-1β all act on brown adipose tissue to increase thermogenesis.",
+          answer: "redundant",
+          explanation: "Redundant effect: multiple distinct pro-inflammatory cytokines (IL-6, TNF-α, IL-1β) converge on the same target tissue with the same outcome."
+        },
+        {
+          text: "Corticosteroid-induced IL-10 suppresses the production of IFN-γ, IL-4, and TNF-α across immune cells.",
+          answer: "antagonistic",
+          explanation: "Antagonistic effect: anti-inflammatory IL-10 opposes and downregulates pro-inflammatory cytokines (IFN-γ, IL-4, TNF-α)."
+        },
+        {
+          text: "Both TNF-α and IL-1β act on target cells to induce cell death.",
+          answer: "redundant",
+          explanation: "Redundant effect: two different cytokines (TNF-α and IL-1β) produce the same cellular outcome (cell death)."
+        },
+        {
+          text: "TNF-α induces cell death, modulates epithelial mucus secretion, induces pro-inflammatory cytokines, stimulates endothelial adhesion proteins, and increases brown fat thermogenesis.",
+          answer: "pleiotropic",
+          explanation: "Pleiotropic effect: a single cytokine (TNF-α) produces five distinct effects across different target tissues."
+        }
+      ];
+
+      let t4GameDeck = [];
+      let t4GameIdx = 0;
+      let t4GameScore = 0;
+      let t4GameAttempts = 0;
+      let t4GameMissed = [];
+      let t4GameLocked = false;
+
+      function initT4GameDeck(sourceList) {
+        t4GameDeck = shuffleArray(sourceList || netClassifierScenarios);
+        t4GameIdx = 0;
+        t4GameScore = 0;
+        t4GameAttempts = 0;
+        t4GameMissed = [];
+        t4GameLocked = false;
+        renderT4GameCard();
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initApp);
-      } else {
-        initApp();
+      function renderT4GameCard() {
+        const item = t4GameDeck[t4GameIdx];
+        t4GameLocked = false;
+
+        document.getElementById("t4NetScoreBadge").textContent = `Score: ${t4GameScore} / ${t4GameAttempts}`;
+        document.getElementById("t4GameProgressPill").textContent = `Scenario ${t4GameIdx + 1} of ${t4GameDeck.length}`;
+        document.getElementById("t4GameScenarioText").textContent = item.text;
+
+        const retryBtn = document.getElementById("t4BtnRetryMissed");
+        if (t4GameMissed.length > 0) {
+          retryBtn.style.display = "inline-flex";
+          retryBtn.textContent = `Retry Missed (${t4GameMissed.length})`;
+        } else {
+          retryBtn.style.display = "none";
+        }
+
+        const fb = document.getElementById("t4GameFeedback");
+        fb.className = "feedback-banner";
+        fb.textContent = "";
+
+        const nextBtn = document.getElementById("t4BtnNextScenario");
+        nextBtn.disabled = true;
+        nextBtn.textContent = t4GameIdx < t4GameDeck.length - 1 ? "Next Scenario →" : "Restart Deck";
+
+        document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((b) => {
+          b.disabled = false;
+          b.classList.remove("correct-pick", "wrong-pick");
+        });
       }
+
+      document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (t4GameLocked) return;
+          t4GameLocked = true;
+          t4GameAttempts++;
+
+          const item = t4GameDeck[t4GameIdx];
+          const picked = btn.getAttribute("data-prop");
+          const isCorrect = picked === item.answer;
+
+          if (isCorrect) {
+            t4GameScore++;
+          } else if (!t4GameMissed.includes(item)) {
+            t4GameMissed.push(item);
+          }
+
+          document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((b) => {
+            b.disabled = true;
+            const prop = b.getAttribute("data-prop");
+            if (prop === item.answer) b.classList.add("correct-pick");
+            else if (b === btn && !isCorrect) b.classList.add("wrong-pick");
+          });
+
+          document.getElementById("t4NetScoreBadge").textContent = `Score: ${t4GameScore} / ${t4GameAttempts}`;
+          if (t4GameMissed.length > 0) {
+            const retryBtn = document.getElementById("t4BtnRetryMissed");
+            retryBtn.style.display = "inline-flex";
+            retryBtn.textContent = `Retry Missed (${t4GameMissed.length})`;
+          }
+
+          const fb = document.getElementById("t4GameFeedback");
+          fb.className = isCorrect ? "feedback-banner show success" : "feedback-banner show error";
+          fb.innerHTML = isCorrect
+            ? `<strong>Correct!</strong> ${item.explanation}`
+            : `<strong>Incorrect.</strong> ${item.explanation}`;
+
+          document.getElementById("t4BtnNextScenario").disabled = false;
+        });
+      });
+
+      document.getElementById("t4BtnNetExplore").addEventListener("click", () => {
+        document.getElementById("t4BtnNetExplore").classList.add("active");
+        document.getElementById("t4BtnNetGame").classList.remove("active");
+        document.getElementById("t4NetExplorePanel").style.display = "block";
+        document.getElementById("t4NetGamePanel").style.display = "none";
+        document.getElementById("t4NetBadge").style.display = "inline-flex";
+        document.getElementById("t4NetScoreBadge").style.display = "none";
+      });
+
+      document.getElementById("t4BtnNetGame").addEventListener("click", () => {
+        document.getElementById("t4BtnNetGame").classList.add("active");
+        document.getElementById("t4BtnNetExplore").classList.remove("active");
+        document.getElementById("t4NetExplorePanel").style.display = "none";
+        document.getElementById("t4NetGamePanel").style.display = "block";
+        document.getElementById("t4NetBadge").style.display = "none";
+        document.getElementById("t4NetScoreBadge").style.display = "inline-flex";
+        initT4GameDeck(netClassifierScenarios);
+      });
+
+      document.getElementById("t4BtnNextScenario").addEventListener("click", () => {
+        if (t4GameIdx < t4GameDeck.length - 1) {
+          t4GameIdx++;
+          renderT4GameCard();
+        } else {
+          initT4GameDeck(netClassifierScenarios);
+        }
+      });
+
+      document.getElementById("t4BtnResetGame").addEventListener("click", () => initT4GameDeck(netClassifierScenarios));
+      document.getElementById("t4BtnRetryMissed").addEventListener("click", () => {
+        if (t4GameMissed.length > 0) initT4GameDeck(t4GameMissed);
+      });
+
+      /* ====================================================================
+         INITIAL RENDER ON PAGE LOAD
+         ==================================================================== */
+      initMainTabs();
+      renderT1ModesSvg();
+      renderT1FamilyExplorer();
+      renderT2Macro();
+      renderT2PyrogenMap();
+      renderT2LipidLab();
+      renderT3Jak();
+      renderT3Ext();
+      renderT3Lipid();
+      renderT3Ifn();
+      renderT4Network();
+      buildT5Deck();
     })();
-
-/* ====================================================================
-      TAB 4B: CYTOKINE NETWORK CLASSIFIER GAME
-      ==================================================================== */
-   const t4ClassifierDeck = [
-     {
-       scenario: "Activated TH cell secretes IL-4, which simultaneously induces B-cell activation/proliferation/differentiation, thymocyte proliferation, and mast cell proliferation.",
-       answer: "pleiotropic",
-       explanation: "Pleiotropic: One cytokine (IL-4) acts on multiple distinct cell types (B cells, thymocytes, mast cells) to produce different biological effects."
-     },
-     {
-       scenario: "IL-2, IL-4, and IL-5 secreted by an activated TH cell all independently induce proliferation of B cells.",
-       answer: "redundant",
-       explanation: "Redundant: Multiple different cytokines (IL-2, IL-4, IL-5) exert the exact same functional effect (proliferation) on the same target cell (B cell)."
-     },
-     {
-       scenario: "IL-4 and IL-5 from an activated TH cell act together on B cells to induce class switching to IgE.",
-       answer: "synergistic",
-       explanation: "Synergistic: The combined action of IL-4 + IL-5 on a B cell produces a greater effect (IgE class switch) than the sum of their individual effects."
-     },
-     {
-       scenario: "Activated TH cell releases IFN-γ, which stimulates a macrophage to secrete IL-12, which in turn acts back on the activated TH cell to promote IFN-γ, TNF, and IL-2 release.",
-       answer: "cascade",
-       explanation: "Cascade Induction: Action of one cytokine (IFN-γ) on a target cell (macrophage) induces that cell to produce another cytokine (IL-12), amplifying the loop."
-     },
-     {
-       scenario: "IFN-γ secreted by an activated TH cell blocks the IL-4–induced class switch to IgE in B cells.",
-       answer: "antagonistic",
-       explanation: "Antagonistic: IFN-γ directly inhibits/opposes the action of another cytokine (IL-4) on the target B cell."
-     },
-     {
-       scenario: "IL-10 blocks the production of IFN-γ, IL-4, and TNF-α.",
-       answer: "antagonistic",
-       explanation: "Antagonistic: IL-10 directly opposes and inhibits the production of pro-inflammatory cytokines."
-     },
-     {
-       scenario: "TNF-α, IL-1β, and IL-6 all independently act on hepatocytes to induce acute-phase protein synthesis and on the hypothalamus to induce fever.",
-       answer: "redundant",
-       explanation: "Redundant: All three endogenous pyrogens (TNF-α, IL-1β, IL-6) trigger the same fever and acute-phase protein response on those target tissues."
-     },
-     {
-       scenario: "TNF-α acts locally on vascular endothelium to increase permeability, on the liver to trigger acute-phase proteins, and on muscle/fat to increase cellular metabolism.",
-       answer: "pleiotropic",
-       explanation: "Pleiotropic: A single cytokine (TNF-α) acts on different cell/tissue types to drive distinct local and systemic effects."
-     },
-     {
-       scenario: "IL-12 and IL-18 act together on NK cells and TH1 cells to amplify their IFN-γ production.",
-       answer: "synergistic",
-       explanation: "Synergistic: IL-12 + IL-18 cooperate on the same responder cell to boost IFN-γ secretion far above additive levels."
-     },
-     {
-       scenario: "Macrophage-derived IL-1β and TNF-α stimulate stromal/endothelial cells to secrete CXCL8 (IL-8) and CCL2 (MCP-1) to recruit neutrophils and monocytes.",
-       answer: "cascade",
-       explanation: "Cascade Induction: Early inflammatory cytokines (IL-1β, TNF-α) stimulate local cells to produce secondary chemokines (CXCL8, CCL2)."
-     }
-   ];
-
-   let t4GameQueue = [...t4ClassifierDeck];
-   let t4GameIndex = 0;
-   let t4GameScore = 0;
-   let t4GameAnswered = 0;
-   let t4MissedItems = [];
-   let t4CurrentLocked = false;
-
-   function shuffleT4Array(arr) {
-     const copy = [...arr];
-     for (let i = copy.length - 1; i > 0; i--) {
-       const j = Math.floor(Math.random() * (i + 1));
-       [copy[i], copy[j]] = [copy[j], copy[i]];
-     }
-     return copy;
-   }
-
-   function renderT4ClassifierCard() {
-     const item = t4GameQueue[t4GameIndex];
-     t4CurrentLocked = false;
-
-     document.getElementById("t4GameProgressPill").textContent =
-       `Scenario ${t4GameIndex + 1} of ${t4GameQueue.length}`;
-     document.getElementById("t4GameScenarioText").textContent = item.scenario;
-     document.getElementById("t4NetScoreBadge").textContent =
-       `Score: ${t4GameScore} / ${t4GameAnswered}`;
-
-     const retryBtn = document.getElementById("t4BtnRetryMissed");
-     if (t4MissedItems.length > 0) {
-       retryBtn.style.display = "inline-flex";
-       retryBtn.textContent = `Retry Missed (${t4MissedItems.length})`;
-     } else {
-       retryBtn.style.display = "none";
-     }
-
-     const fb = document.getElementById("t4GameFeedback");
-     fb.className = "feedback-banner";
-     fb.innerHTML = "";
-
-     const nextBtn = document.getElementById("t4BtnNextScenario");
-     nextBtn.disabled = true;
-     nextBtn.textContent =
-       t4GameIndex === t4GameQueue.length - 1 ? "Finish Round" : "Next Scenario →";
-
-     document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((btn) => {
-       btn.disabled = false;
-       btn.classList.remove("correct-pick", "wrong-pick");
-     });
-   }
-
-   document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((btn) => {
-     btn.addEventListener("click", () => {
-       if (t4CurrentLocked) return;
-       t4CurrentLocked = true;
-
-       const picked = btn.getAttribute("data-prop");
-       const item = t4GameQueue[t4GameIndex];
-       const isCorrect = picked === item.answer;
-
-       t4GameAnswered += 1;
-       if (isCorrect) {
-         t4GameScore += 1;
-         btn.classList.add("correct-pick");
-       } else {
-         btn.classList.add("wrong-pick");
-         if (!t4MissedItems.includes(item)) {
-           t4MissedItems.push(item);
-         }
-         document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((b) => {
-           if (b.getAttribute("data-prop") === item.answer) {
-             b.classList.add("correct-pick");
-           }
-         });
-       }
-
-       document.querySelectorAll("#t4GameOptionsGrid .quiz-opt-btn").forEach((b) => {
-         b.disabled = true;
-       });
-
-       document.getElementById("t4NetScoreBadge").textContent =
-         `Score: ${t4GameScore} / ${t4GameAnswered}`;
-
-       const retryBtn = document.getElementById("t4BtnRetryMissed");
-       if (t4MissedItems.length > 0) {
-         retryBtn.style.display = "inline-flex";
-         retryBtn.textContent = `Retry Missed (${t4MissedItems.length})`;
-       }
-
-       const fb = document.getElementById("t4GameFeedback");
-       fb.className = `feedback-banner show ${isCorrect ? "success" : "error"}`;
-       fb.innerHTML = `<strong>${isCorrect ? "Correct!" : "Not quite."}</strong> ${item.explanation}`;
-
-       document.getElementById("t4BtnNextScenario").disabled = false;
-     });
-   });
-
-   document.getElementById("t4BtnNextScenario").addEventListener("click", () => {
-     if (t4GameIndex < t4GameQueue.length - 1) {
-       t4GameIndex += 1;
-       renderT4ClassifierCard();
-     } else {
-       const fb = document.getElementById("t4GameFeedback");
-       fb.className = "feedback-banner show success";
-       fb.innerHTML = `<strong>Round Complete!</strong> Final score: ${t4GameScore} / ${t4GameAnswered}. ${
-         t4MissedItems.length > 0
-           ? `Click <strong>Retry Missed (${t4MissedItems.length})</strong> above to practice the ones you missed, or <strong>Restart Deck</strong> for a fresh shuffled run.`
-           : "You classified every interaction accurately!"
-       }`;
-       document.getElementById("t4BtnNextScenario").disabled = true;
-     }
-   });
-
-   document.getElementById("t4BtnRetryMissed").addEventListener("click", () => {
-     if (t4MissedItems.length === 0) return;
-     t4GameQueue = shuffleT4Array(t4MissedItems);
-     t4MissedItems = [];
-     t4GameIndex = 0;
-     t4GameScore = 0;
-     t4GameAnswered = 0;
-     renderT4ClassifierCard();
-   });
-
-   document.getElementById("t4BtnResetGame").addEventListener("click", () => {
-     t4GameQueue = shuffleT4Array(t4ClassifierDeck);
-     t4MissedItems = [];
-     t4GameIndex = 0;
-     t4GameScore = 0;
-     t4GameAnswered = 0;
-     renderT4ClassifierCard();
-   });
-
-   document.getElementById("t4BtnNetExplore").addEventListener("click", () => {
-     document.getElementById("t4BtnNetExplore").classList.add("active");
-     document.getElementById("t4BtnNetGame").classList.remove("active");
-     document.getElementById("t4NetExplorePanel").style.display = "block";
-     document.getElementById("t4NetGamePanel").style.display = "none";
-     document.getElementById("t4NetBadge").style.display = "inline-flex";
-     document.getElementById("t4NetScoreBadge").style.display = "none";
-   });
-
-   document.getElementById("t4BtnNetGame").addEventListener("click", () => {
-     document.getElementById("t4BtnNetGame").classList.add("active");
-     document.getElementById("t4BtnNetExplore").classList.remove("active");
-     document.getElementById("t4NetExplorePanel").style.display = "none";
-     document.getElementById("t4NetGamePanel").style.display = "block";
-     document.getElementById("t4NetBadge").style.display = "none";
-     document.getElementById("t4NetScoreBadge").style.display = "inline-flex";
-     if (t4GameAnswered === 0 && t4GameIndex === 0) {
-       t4GameQueue = shuffleT4Array(t4ClassifierDeck);
-       renderT4ClassifierCard();
-     }
-   });
-
-/* ====================================================================
-      TAB 2D: INFLAMMATORY TRIAGE & DRUG-PREDICTION LAB LOGIC
-      ==================================================================== */
-   const t2TriageCases = [
-     {
-       promptType: "Identify the primary pro-inflammatory cytokine:",
-       scenario: "Acts systemically on liver hepatocytes to stimulate release of acute-phase proteins (C-reactive protein and mannose-binding lectin) and increases antibody production locally.",
-       options: ["IL-6", "CXCL8 (IL-8)", "IL-12", "IL-10"],
-       answer: "IL-6",
-       explanation: "IL-6 acts locally on lymphocytes (increasing antibody production) and systemically on liver hepatocytes to induce acute-phase proteins (CRP and MBL) and fever."
-     },
-     {
-       promptType: "Identify the primary chemokine:",
-       scenario: "Secreted by PRR-activated macrophages to establish a chemotactic gradient that recruits neutrophils, basophils, and T cells to the site of infection.",
-       options: ["CXCL8 (IL-8)", "IL-12", "TNF-α", "IL-6"],
-       answer: "CXCL8 (IL-8)",
-       explanation: "CXCL8 (IL-8) is the primary macrophage-derived chemotactic factor recruiting neutrophils, basophils, and T cells to infected tissue."
-     },
-     {
-       promptType: "Identify the primary macrophage cytokine:",
-       scenario: "Activates NK cells and induces the differentiation of naive CD4+ T cells into effector TH1 cells.",
-       options: ["IL-12", "IL-1β", "CXCL8 (IL-8)", "IL-6"],
-       answer: "IL-12",
-       explanation: "IL-12 bridges innate and adaptive cell-mediated immunity by activating NK cells and driving CD4+ T-cell differentiation into TH1 cells."
-     },
-     {
-       promptType: "Identify the primary pro-inflammatory cytokine:",
-       scenario: "Activates vascular endothelium and increases vascular permeability, boosting local entry of IgG, complement, and effector cells while increasing fluid drainage to lymph nodes.",
-       options: ["TNF-α", "IL-12", "CXCL8 (IL-8)", "IL-10"],
-       answer: "TNF-α",
-       explanation: "TNF-α increases vascular permeability (leading to entry of IgG, complement, and cells into tissues plus lymph node drainage) and acts as an endogenous pyrogen."
-     },
-     {
-       promptType: "Identify the target organ in the systemic pyrogen response:",
-       scenario: "Endogenous pyrogens (TNF-α, IL-1β, IL-6) increase prostaglandin E2 (PGE2) acting on this organ, triggering brown fat catabolism and vasoconstriction to raise body temperature.",
-       options: ["Hypothalamus", "Liver (Hepatocytes)", "Bone Marrow", "Fat & Muscle"],
-       answer: "Hypothalamus",
-       explanation: "PGE2 acts on the hypothalamus to raise the thermoregulatory set-point via brown fat catabolism and vasoconstriction, creating fever that slows pathogen replication."
-     },
-     {
-       promptType: "Identify the target organ in the systemic pyrogen response:",
-       scenario: "Releases C-reactive protein (which binds bacterial/fungal phosphocholine to activate C1q) and mannose-binding lectin (MBL) into the bloodstream.",
-       options: ["Liver (Hepatocytes)", "Hypothalamus", "Bone Marrow", "Fat & Muscle"],
-       answer: "Liver (Hepatocytes)",
-       explanation: "Hepatocytes in the liver synthesize acute-phase proteins (CRP and MBL) in response to IL-6, TNF-α, and IL-1β to promote opsonization and complement activation."
-     },
-     {
-       promptType: "Identify the target tissue in the systemic pyrogen response:",
-       scenario: "Mobilizes neutrophils into the circulation in response to TNF-α, IL-1β, and IL-6 so that phagocytosis increases at the site of infection.",
-       options: ["Bone Marrow", "Liver (Hepatocytes)", "Hypothalamus", "Fat & Muscle"],
-       answer: "Bone Marrow",
-       explanation: "Endogenous pyrogens stimulate neutrophil mobilization from the bone marrow into blood, expanding phagocytic capacity."
-     },
-     {
-       promptType: "Identify the target tissues in the systemic pyrogen response:",
-       scenario: "Undergoes protein and energy mobilization to supply the metabolic fuel needed to sustain an elevated body temperature (fever).",
-       options: ["Fat & Muscle", "Hypothalamus", "Liver (Hepatocytes)", "Bone Marrow"],
-       answer: "Fat & Muscle",
-       explanation: "Fat and muscle mobilize energy and protein substrates so the body can generate and maintain fever."
-     }
-   ];
-
-   let t2TriageQueue = [...t2TriageCases];
-   let t2TriageIdx = 0;
-   let t2TriageScore = 0;
-   let t2TriageAnswered = 0;
-   let t2TriageMissed = [];
-   let t2TriageLocked = false;
-
-   function shuffleT2(arr) {
-     const copy = [...arr];
-     for (let i = copy.length - 1; i > 0; i--) {
-       const j = Math.floor(Math.random() * (i + 1));
-       [copy[i], copy[j]] = [copy[j], copy[i]];
-     }
-     return copy;
-   }
-
-   function renderT2TriageCase() {
-     const item = t2TriageQueue[t2TriageIdx];
-     t2TriageLocked = false;
-
-     document.getElementById("t2TriageProgressPill").textContent =
-       `Case ${t2TriageIdx + 1} of ${t2TriageQueue.length}`;
-     document.getElementById("t2TriagePromptLabel").textContent = item.promptType;
-     document.getElementById("t2TriageCaseText").textContent = item.scenario;
-     document.getElementById("t2TriageScoreBadge").textContent =
-       `Score: ${t2TriageScore} / ${t2TriageAnswered}`;
-
-     const retryBtn = document.getElementById("t2BtnTriageRetry");
-     if (t2TriageMissed.length > 0) {
-       retryBtn.style.display = "inline-flex";
-       retryBtn.textContent = `Retry Missed (${t2TriageMissed.length})`;
-     } else {
-       retryBtn.style.display = "none";
-     }
-
-     const fb = document.getElementById("t2TriageFeedback");
-     fb.className = "feedback-banner";
-     fb.innerHTML = "";
-
-     const nextBtn = document.getElementById("t2BtnTriageNext");
-     nextBtn.disabled = true;
-     nextBtn.textContent =
-       t2TriageIdx === t2TriageQueue.length - 1 ? "Finish Triage" : "Next Case →";
-
-     const grid = document.getElementById("t2TriageOptionsGrid");
-     grid.innerHTML = "";
-     shuffleT2(item.options).forEach((opt) => {
-       const btn = document.createElement("button");
-       btn.type = "button";
-       btn.className = "quiz-opt-btn";
-       btn.textContent = opt;
-       btn.addEventListener("click", () => {
-         if (t2TriageLocked) return;
-         t2TriageLocked = true;
-         const isCorrect = opt === item.answer;
-         t2TriageAnswered += 1;
-
-         if (isCorrect) {
-           t2TriageScore += 1;
-           btn.classList.add("correct-pick");
-         } else {
-           btn.classList.add("wrong-pick");
-           if (!t2TriageMissed.includes(item)) t2TriageMissed.push(item);
-           Array.from(grid.children).forEach((b) => {
-             if (b.textContent === item.answer) b.classList.add("correct-pick");
-           });
-         }
-
-         Array.from(grid.children).forEach((b) => { b.disabled = true; });
-         document.getElementById("t2TriageScoreBadge").textContent =
-           `Score: ${t2TriageScore} / ${t2TriageAnswered}`;
-
-         if (t2TriageMissed.length > 0) {
-           retryBtn.style.display = "inline-flex";
-           retryBtn.textContent = `Retry Missed (${t2TriageMissed.length})`;
-         }
-
-         fb.className = `feedback-banner show ${isCorrect ? "success" : "error"}`;
-         fb.innerHTML = `<strong>${isCorrect ? "Correct!" : "Review:"}</strong> ${item.explanation}`;
-         nextBtn.disabled = false;
-       });
-       grid.appendChild(btn);
-     });
-   }
-
-   document.getElementById("t2BtnTriageNext").addEventListener("click", () => {
-     if (t2TriageIdx < t2TriageQueue.length - 1) {
-       t2TriageIdx += 1;
-       renderT2TriageCase();
-     } else {
-       const fb = document.getElementById("t2TriageFeedback");
-       fb.className = "feedback-banner show success";
-       fb.innerHTML = `<strong>Triage Complete!</strong> Score: ${t2TriageScore} / ${t2TriageAnswered}. ${
-         t2TriageMissed.length > 0
-           ? `Click <strong>Retry Missed (${t2TriageMissed.length})</strong> to review missed cases.`
-           : "You diagnosed every inflammatory case accurately!"
-       }`;
-       document.getElementById("t2BtnTriageNext").disabled = true;
-     }
-   });
-
-   document.getElementById("t2BtnTriageRetry").addEventListener("click", () => {
-     if (t2TriageMissed.length === 0) return;
-     t2TriageQueue = shuffleT2(t2TriageMissed);
-     t2TriageMissed = [];
-     t2TriageIdx = 0;
-     t2TriageScore = 0;
-     t2TriageAnswered = 0;
-     renderT2TriageCase();
-   });
-
-   document.getElementById("t2BtnTriageReset").addEventListener("click", () => {
-     t2TriageQueue = shuffleT2(t2TriageCases);
-     t2TriageMissed = [];
-     t2TriageIdx = 0;
-     t2TriageScore = 0;
-     t2TriageAnswered = 0;
-     renderT2TriageCase();
-   });
-
-   document.getElementById("t2BtnTriageExplore").addEventListener("click", () => {
-     document.getElementById("t2BtnTriageExplore").classList.add("active");
-     document.getElementById("t2BtnTriageGame").classList.remove("active");
-     document.getElementById("t2TriageExplorePanel").style.display = "block";
-     document.getElementById("t2TriageGamePanel").style.display = "none";
-     document.getElementById("t2MacroCytoBadge").style.display = "inline-flex";
-     document.getElementById("t2TriageScoreBadge").style.display = "none";
-   });
-
-   document.getElementById("t2BtnTriageGame").addEventListener("click", () => {
-     document.getElementById("t2BtnTriageGame").classList.add("active");
-     document.getElementById("t2BtnTriageExplore").classList.remove("active");
-     document.getElementById("t2TriageExplorePanel").style.display = "none";
-     document.getElementById("t2TriageGamePanel").style.display = "block";
-     document.getElementById("t2MacroCytoBadge").style.display = "none";
-     document.getElementById("t2TriageScoreBadge").style.display = "inline-flex";
-     if (t2TriageAnswered === 0 && t2TriageIdx === 0) {
-       t2TriageQueue = shuffleT2(t2TriageCases);
-       renderT2TriageCase();
-     }
-   });
-
-/* ====================================================================
-      RANDOMIZE TAB 1 CHALLENGE DROPDOWN OPTIONS
-      ==================================================================== */
-   function randomizeT1FamDropdowns() {
-     ["t1SelFamMembers", "t1SelFamEffect"].forEach((selectId) => {
-       const sel = document.getElementById(selectId);
-       if (!sel) return;
-       const currentVal = sel.value;
-       const placeholder = sel.options[0];
-       const choices = Array.from(sel.options).slice(1);
-
-       for (let i = choices.length - 1; i > 0; i--) {
-         const j = Math.floor(Math.random() * (i + 1));
-         [choices[i], choices[j]] = [choices[j], choices[i]];
-       }
-
-       sel.innerHTML = "";
-       sel.appendChild(placeholder);
-       choices.forEach((opt) => sel.appendChild(opt));
-       sel.value = currentVal;
-     });
-   }
-
-   randomizeT1FamDropdowns();
-
-   document.getElementById("t1FamilyList").addEventListener("click", () => {
-     randomizeT1FamDropdowns();
-   });
-
-   document.getElementById("t1BtnRandomFam").addEventListener("click", () => {
-     randomizeT1FamDropdowns();
-   });
-
-   document.getElementById("t1BtnFamChallenge").addEventListener("click", () => {
-     randomizeT1FamDropdowns();
-   });
-    
   </script>
 </body>
 </html>
