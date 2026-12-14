@@ -1089,18 +1089,17 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Unified Molecular &amp; Cellular Pathway Simulator</h2>
-            <p class="card-desc">Launch any of the 5 interactive simulators below. Use Auto-Step Play/Pause or manual controls to inspect each mechanism.</p>
+            <p class="card-desc">Launch any of the 4 interactive simulators below. Use Auto-Step Play/Pause or manual controls to inspect each mechanism.</p>
           </div>
           <span id="t3SimActiveBadge" class="pill pill-indigo">1. JAK–STAT Cascade</span>
         </div>
 
         <div class="sim-switcher" id="t3SimSwitcher">
-          <button type="button" class="sim-tab-btn active" data-sim="jak">1. JAK–STAT Cascade</button>
-          <button type="button" class="sim-tab-btn" data-sim="gpcr">2. Chemokine GPCR</button>
-          <button type="button" class="sim-tab-btn" data-sim="extravasation">3. Leukocyte Extravasation</button>
-          <button type="button" class="sim-tab-btn" data-sim="lipid">4. Lipid Mediators &amp; Drugs</button>
-          <button type="button" class="sim-tab-btn" data-sim="ifn">5. Type I IFN &amp; IFIT1/IFIT2</button>
-        </div>
+       <button type="button" class="sim-tab-btn active" data-sim="jak">1. JAK–STAT Cascade</button>
+       <button type="button" class="sim-tab-btn" data-sim="extravasation">2. Leukocyte Extravasation</button>
+       <button type="button" class="sim-tab-btn" data-sim="lipid">3. Lipid Mediators &amp; Drugs</button>
+       <button type="button" class="sim-tab-btn" data-sim="ifn">4. Type I IFN &amp; IFIT1/IFIT2</button>
+     </div>
 
         <!-- SIMULATOR 1: JAK-STAT -->
         <div id="t3Sim-jak" class="t3-sim-pane">
@@ -1134,39 +1133,6 @@
             </div>
           </div>
           <div id="t3JakCaption" class="notes-box indigo"></div>
-        </div>
-
-        <!-- SIMULATOR 2: CHEMOKINE GPCR -->
-        <div id="t3Sim-gpcr" class="t3-sim-pane" style="display:none;">
-          <div class="status-badge-row">
-            <span id="t3GpcrStepBadge" class="pill pill-teal">Step 1 of 4</span>
-            <span class="pill pill-slate">Rac, Rho, Cdc42 &bull; HIV-1 (CCR5/CXCR4)</span>
-          </div>
-          <div class="svg-stage">
-            <svg class="diagram-svg" viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chemokine GPCR Simulator">
-              <defs>
-                <marker id="t3ArrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
-                </marker>
-              </defs>
-              <g id="t3GpcrSvgLayer"></g>
-            </svg>
-          </div>
-          <div class="stepper-controls">
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-indigo" id="t3GpcrPlay">&#9654; Auto-Step</button>
-              <button type="button" class="btn btn-sm" id="t3GpcrPrev">&larr; Prev</button>
-              <button type="button" class="btn btn-sm btn-primary" id="t3GpcrNext">Next &rarr;</button>
-              <button type="button" class="btn btn-sm" id="t3GpcrReset">Reset</button>
-            </div>
-            <div class="step-dots" id="t3GpcrDots">
-              <button class="step-dot active" data-step="0" type="button">1</button>
-              <button class="step-dot" data-step="1" type="button">2</button>
-              <button class="step-dot" data-step="2" type="button">3</button>
-              <button class="step-dot" data-step="3" type="button">4</button>
-            </div>
-          </div>
-          <div id="t3GpcrCaption" class="notes-box teal"></div>
         </div>
 
         <!-- SIMULATOR 3: LEUKOCYTE EXTRAVASATION -->
@@ -1310,14 +1276,14 @@
         <div class="card-header">
        <div>
          <h2 class="card-title">Cytokine Network Properties Explorer</h2>
-         <p class="card-desc">Switch between exploring the 5 network properties or classifying real lecture examples in the game.</p>
+         <p class="card-desc">Switch between exploring the 5 network properties or testing your recall in Challenge Mode.</p>
        </div>
        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
          <span id="t4NetBadge" class="pill pill-indigo">Pleiotropic Effect</span>
          <span id="t4NetScoreBadge" class="pill pill-indigo" style="display:none;">Score: 0 / 0</span>
          <div class="segmented" role="group" aria-label="Tab 4 Network Mode">
            <button id="t4BtnNetExplore" class="active" type="button">Explore Properties</button>
-           <button id="t4BtnNetGame" type="button">Classifier Game</button>
+           <button id="t4BtnNetGame" type="button">Challenge Mode</button>
          </div>
        </div>
      </div>
@@ -1336,26 +1302,21 @@
          <div id="t4GameScenarioText" style="font-size:1.02rem; font-weight:800; color:var(--navy-900); line-height:1.45;"></div>
        </div>
 
-       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.6rem; margin-bottom:0.85rem;" id="t4GameOptionsGrid">
-         <button type="button" class="quiz-opt-btn" data-prop="pleiotropic">
+       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:0.6rem; margin-bottom:0.85rem;" id="t4GameOptionsGrid">
+         <button type="button" class="quiz-opt-btn" data-prop="pleiotropic" style="text-align:center;">
            <strong>Pleiotropic</strong>
-           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">1 cytokine &rarr; many targets</div>
          </button>
-         <button type="button" class="quiz-opt-btn" data-prop="redundant">
+         <button type="button" class="quiz-opt-btn" data-prop="redundant" style="text-align:center;">
            <strong>Redundant</strong>
-           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Many cytokines &rarr; same effect</div>
          </button>
-         <button type="button" class="quiz-opt-btn" data-prop="synergistic">
+         <button type="button" class="quiz-opt-btn" data-prop="synergistic" style="text-align:center;">
            <strong>Synergistic</strong>
-           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Combined &rarr; specific outcome</div>
          </button>
-         <button type="button" class="quiz-opt-btn" data-prop="cascade">
+         <button type="button" class="quiz-opt-btn" data-prop="cascade" style="text-align:center;">
            <strong>Cascade Induction</strong>
-           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Sequential cytokine relay</div>
          </button>
-         <button type="button" class="quiz-opt-btn" data-prop="antagonistic">
+         <button type="button" class="quiz-opt-btn" data-prop="antagonistic" style="text-align:center;">
            <strong>Antagonistic</strong>
-           <div style="font-size:0.76rem; font-weight:500; color:var(--slate-600); margin-top:0.15rem;">Opposing cytokine actions</div>
          </button>
        </div>
 
@@ -2530,26 +2491,24 @@
          TAB 3: UNIFIED 5-PATHWAY SIMULATOR
          ==================================================================== */
       const simNames = {
-        jak: "1. JAK–STAT Cascade",
-        gpcr: "2. Chemokine GPCR",
-        extravasation: "3. Leukocyte Extravasation",
-        lipid: "4. Lipid Mediators & Drugs",
-        ifn: "5. Type I IFN & IFIT1/IFIT2"
-      };
+     jak: "1. JAK–STAT Cascade",
+     extravasation: "2. Leukocyte Extravasation",
+     lipid: "3. Lipid Mediators & Drugs",
+     ifn: "4. Type I IFN & IFIT1/IFIT2"
+   };
 
-      let autoTimers = { jak: null, gpcr: null, ext: null, ifn: null };
-      function stopAllAutoTimers() {
-        ["jak", "gpcr", "ext", "ifn"].forEach((k) => {
-          if (autoTimers[k]) {
-            clearInterval(autoTimers[k]);
-            autoTimers[k] = null;
-          }
-        });
-        document.getElementById("t3JakPlay").innerHTML = "&#9654; Auto-Step";
-        document.getElementById("t3GpcrPlay").innerHTML = "&#9654; Auto-Step";
-        document.getElementById("t3ExtPlay").innerHTML = "&#9654; Auto-Step";
-        document.getElementById("t3IfnPlay").innerHTML = "&#9654; Auto-Step";
-      }
+   let autoTimers = { jak: null, ext: null, ifn: null };
+   function stopAllAutoTimers() {
+     ["jak", "ext", "ifn"].forEach((k) => {
+       if (autoTimers[k]) {
+         clearInterval(autoTimers[k]);
+         autoTimers[k] = null;
+       }
+     });
+     document.getElementById("t3JakPlay").innerHTML = "&#9654; Auto-Step";
+     document.getElementById("t3ExtPlay").innerHTML = "&#9654; Auto-Step";
+     document.getElementById("t3IfnPlay").innerHTML = "&#9654; Auto-Step";
+   }
 
       document.querySelectorAll("#t3SimSwitcher button").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2780,33 +2739,6 @@
           t3JakStep = (t3JakStep + 1) % 4;
           renderT3Jak();
         }, 2200);
-      });
-
-      // Sim 2: GPCR
-      let t3GpcrStep = 0;
-      function renderT3Gpcr() {
-        const s = gpcrSteps[t3GpcrStep];
-        document.getElementById("t3GpcrSvgLayer").innerHTML = buildGpcrSvg(t3GpcrStep, "t3ArrowTeal");
-        document.getElementById("t3GpcrCaption").innerHTML = `<strong>${s.title}:</strong> ${s.desc}`;
-        document.getElementById("t3GpcrStepBadge").textContent = `Step ${t3GpcrStep + 1} of 4`;
-        document.getElementById("t3GpcrPrev").disabled = t3GpcrStep === 0;
-        document.getElementById("t3GpcrNext").disabled = t3GpcrStep === 3;
-        document.querySelectorAll("#t3GpcrDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t3GpcrStep));
-      }
-      document.getElementById("t3GpcrPrev").addEventListener("click", () => { stopAllAutoTimers(); if (t3GpcrStep > 0) { t3GpcrStep--; renderT3Gpcr(); } });
-      document.getElementById("t3GpcrNext").addEventListener("click", () => { stopAllAutoTimers(); if (t3GpcrStep < 3) { t3GpcrStep++; renderT3Gpcr(); } });
-      document.getElementById("t3GpcrReset").addEventListener("click", () => { stopAllAutoTimers(); t3GpcrStep = 0; renderT3Gpcr(); });
-      document.querySelectorAll("#t3GpcrDots .step-dot").forEach((d) => {
-        d.addEventListener("click", () => { stopAllAutoTimers(); t3GpcrStep = Number(d.getAttribute("data-step")); renderT3Gpcr(); });
-      });
-      document.getElementById("t3GpcrPlay").addEventListener("click", () => {
-        if (autoTimers.gpcr) { stopAllAutoTimers(); return; }
-        stopAllAutoTimers();
-        document.getElementById("t3GpcrPlay").innerHTML = "&#9646;&#9646; Pause";
-        autoTimers.gpcr = setInterval(() => {
-          t3GpcrStep = (t3GpcrStep + 1) % 4;
-          renderT3Gpcr();
-        }, 2000);
       });
 
       // Sim 3: Extravasation
@@ -3673,7 +3605,6 @@
         renderT2LipidLab();
         renderT2PyrogenMap();
         renderT3Jak();
-        renderT3Gpcr();
         renderT3Ext();
         renderT3Lipid();
         renderT3Ifn();
@@ -3703,7 +3634,7 @@
        explanation: "Redundant: Multiple different cytokines (IL-2, IL-4, IL-5) exert the exact same functional effect (proliferation) on the same target cell (B cell)."
      },
      {
-       scenario: "IL-4 and IL-5 from an activated TH cell act together on B cells to induce class switching to IgE far more strongly than either cytokine alone.",
+       scenario: "IL-4 and IL-5 from an activated TH cell act together on B cells to induce class switching to IgE.",
        answer: "synergistic",
        explanation: "Synergistic: The combined action of IL-4 + IL-5 on a B cell produces a greater effect (IgE class switch) than the sum of their individual effects."
      },
@@ -3718,7 +3649,7 @@
        explanation: "Antagonistic: IFN-γ directly inhibits/opposes the action of another cytokine (IL-4) on the target B cell."
      },
      {
-       scenario: "IL-10 induced by corticosteroids antagonizes the production of IFN-γ, IL-4, and TNF-α.",
+       scenario: "IL-10 blocks the production of IFN-γ, IL-4, and TNF-α.",
        answer: "antagonistic",
        explanation: "Antagonistic: IL-10 directly opposes and inhibits the production of pro-inflammatory cytokines."
      },
@@ -3728,7 +3659,7 @@
        explanation: "Redundant: All three endogenous pyrogens (TNF-α, IL-1β, IL-6) trigger the same fever and acute-phase protein response on those target tissues."
      },
      {
-       scenario: "TNF-α acts locally on vascular endothelium to increase permeability, on the liver to trigger acute-phase proteins, and on muscle/fat to mobilize energy.",
+       scenario: "TNF-α acts locally on vascular endothelium to increase permeability, on the liver to trigger acute-phase proteins, and on muscle/fat to increase cellular metabolism.",
        answer: "pleiotropic",
        explanation: "Pleiotropic: A single cytokine (TNF-α) acts on different cell/tissue types to drive distinct local and systemic effects."
      },
