@@ -999,53 +999,29 @@
           </div>
         </div>
       </div>
-      <!-- 3. Type I Interferons (IFN-α / IFN-β): 5 Additional Antiviral Functions -->
+      <!-- 3. Type I Interferons (IFN-α / IFN-β): 6 Antiviral Functions -->
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Type I Interferons (IFN-&alpha; / IFN-&beta;): 5 Additional Antiviral Functions</h2>
-            <p class="card-desc">Beyond blocking viral translation (IFIT1/IFIT2), Type I IFNs coordinate 5 key antiviral defenses. Click each function to inspect or test yourself in Active Recall Mode.</p>
+            <h2 class="card-title">Type I Interferons (IFN-&alpha; / IFN-&beta;): 6 Antiviral Functions</h2>
+            <p class="card-desc">Type I IFNs establish a comprehensive antiviral state through 6 core mechanisms. Click each function below to inspect its molecular target and immunological payoff.</p>
           </div>
           <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-            <span id="t1IfnFuncBadge" class="pill pill-indigo">Function 1 of 5</span>
-            <span id="t1IfnScoreBadge" class="pill pill-teal" style="display:none;">Mastered: 0 / 5</span>
-            <div class="segmented" role="group" aria-label="Type I IFN Functions Mode">
-              <button id="t1BtnIfnExplore" class="active" type="button">Explore 5 Functions</button>
-              <button id="t1BtnIfnRecall" type="button">Active Recall Check</button>
-            </div>
+            <span id="t1IfnFuncBadge" class="pill pill-indigo">Function 1 of 6</span>
           </div>
         </div>
 
-        <!-- EXPLORE MODE -->
         <div id="t1IfnExplorePanel">
           <div class="cytokine-pill-grid" id="t1IfnFuncGrid">
-            <button type="button" class="cyto-btn active" data-ifn-fn="0"><strong>1. Viral PRRs</strong><div style="font-size:0.73rem; opacity:0.8;">TLR7, TLR9, RIG-I</div></button>
-            <button type="button" class="cyto-btn" data-ifn-fn="1"><strong>2. MHC I Expression</strong><div style="font-size:0.73rem; opacity:0.8;">T-Cell Detection</div></button>
-            <button type="button" class="cyto-btn" data-ifn-fn="2"><strong>3. NK Cells</strong><div style="font-size:0.73rem; opacity:0.8;">Innate Cytotoxicity</div></button>
-            <button type="button" class="cyto-btn" data-ifn-fn="3"><strong>4. DCs &amp; Macrophages</strong><div style="font-size:0.73rem; opacity:0.8;">Antigen Presentation</div></button>
-            <button type="button" class="cyto-btn" data-ifn-fn="4"><strong>5. Chemokines</strong><div style="font-size:0.73rem; opacity:0.8;">Leukocyte Recruitment</div></button>
+            <button type="button" class="cyto-btn active" data-ifn-fn="0"><strong>1. Block Viral Protein Synthesis</strong><div style="font-size:0.73rem; opacity:0.8;">IFIT1/IFIT2 &amp; Translation/Transcription Block</div></button>
+            <button type="button" class="cyto-btn" data-ifn-fn="1"><strong>2. Viral PRRs</strong><div style="font-size:0.73rem; opacity:0.8;">TLR7, TLR9, RIG-I</div></button>
+            <button type="button" class="cyto-btn" data-ifn-fn="2"><strong>3. MHC I Expression</strong><div style="font-size:0.73rem; opacity:0.8;">T-Cell Detection</div></button>
+            <button type="button" class="cyto-btn" data-ifn-fn="3"><strong>4. NK Cells</strong><div style="font-size:0.73rem; opacity:0.8;">Innate Cytotoxicity</div></button>
+            <button type="button" class="cyto-btn" data-ifn-fn="4"><strong>5. DCs &amp; Macrophages</strong><div style="font-size:0.73rem; opacity:0.8;">Antigen Presentation</div></button>
+            <button type="button" class="cyto-btn" data-ifn-fn="5"><strong>6. Chemokines</strong><div style="font-size:0.73rem; opacity:0.8;">Leukocyte Recruitment</div></button>
           </div>
 
           <div id="t1IfnFuncDetailBox" class="notes-box indigo" style="margin-top:0;"></div>
-        </div>
-
-        <!-- ACTIVE RECALL CHECK MODE -->
-        <div id="t1IfnRecallPanel" style="display:none;">
-          <div style="padding:1rem 1.15rem; background:var(--indigo-50); border:1.5px solid var(--indigo-100); border-radius:var(--radius-md); margin-bottom:0.9rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
-              <span id="t1IfnRecallPromptNum" class="pill pill-indigo">Check 1 of 5</span>
-              <button id="t1BtnIfnRecallReset" class="btn btn-sm" type="button">Restart Check</button>
-            </div>
-            <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--indigo-700); margin-bottom:0.25rem;">Identify which of the 5 Type I IFN antiviral functions matches this mechanism:</p>
-            <div id="t1IfnRecallClue" style="font-size:1rem; font-weight:800; color:var(--navy-900);"></div>
-          </div>
-
-          <div id="t1IfnRecallOptions" class="choice-options-grid"></div>
-          <div id="t1IfnRecallFeedback" class="feedback-banner"></div>
-
-          <div style="margin-top:0.85rem; display:flex; justify-content:flex-end;">
-            <button id="t1BtnIfnRecallNext" class="btn btn-sm btn-navy" type="button" disabled>Next Function &rarr;</button>
-          </div>
         </div>
       </div>
     </section>
@@ -3954,54 +3930,52 @@
       });
 
       /* ====================================================================
-         TAB 1C: 5 ADDITIONAL ANTIVIRAL FUNCTIONS OF TYPE I INTERFERONS
+         TAB 1C: 6 ANTIVIRAL FUNCTIONS OF TYPE I INTERFERONS
          ==================================================================== */
       const t1IfnFunctions = [
         {
-          title: "1. Induction of Viral-Sensing PRRs (TLR7, TLR9, RIG-I)",
+          title: "1. Block Viral Protein Transcription & Translation",
+          tag: "Direct Intracellular Antiviral State",
+          bullets: [
+            "<strong>Mechanism:</strong> Type I IFNs induce interferon-stimulated genes (ISGs) such as <strong>IFIT1 and IFIT2</strong> (as well as PKR and OAS/RNase L) that block viral transcription and inhibit viral mRNA translation.",
+            "<strong>Antiviral Payoff:</strong> Halts viral replication inside infected and neighboring host cells without destroying the host cell."
+          ]
+        },
+        {
+          title: "2. Induction of Viral-Sensing PRRs (TLR7, TLR9, RIG-I)",
           tag: "Sensitizes Cells to Viral Nucleic Acids",
-          clue: "Upregulates endosomal and cytosolic pattern recognition receptors that detect viral RNA and unmethylated CpG DNA.",
-          correctLabel: "Induction of viral-sensing PRRs (TLR7, TLR9, RIG-I)",
           bullets: [
             "<strong>Key Sensors Induced:</strong> <strong>TLR7</strong> (endosomal ssRNA), <strong>TLR9</strong> (endosomal unmethylated CpG DNA), and <strong>RIG-I</strong> (cytosolic viral RNA).",
             "<strong>Antiviral Payoff:</strong> Heightens viral detection sensitivity in neighboring uninfected cells, creating a positive-feedback loop that amplifies Type I IFN production."
           ]
         },
         {
-          title: "2. Increased Expression of MHC Class I",
+          title: "3. Increased Expression of MHC Class I",
           tag: "Enhances CD8+ T-Cell Surveillance",
-          clue: "Increases surface presentation of intracellular viral peptide fragments so cytotoxic T lymphocytes can recognize and kill infected cells.",
-          correctLabel: "Increase expression of MHC I → increased detection of pathogens by T cells",
           bullets: [
             "<strong>Mechanism:</strong> Type I IFNs upregulate <strong>MHC I</strong> expression on nucleated cells.",
             "<strong>Antiviral Payoff:</strong> Increases display of endogenous viral antigens on the cell surface, leading to <strong>increased detection of pathogens by T cells</strong> (CD8+ cytotoxic T cells)."
           ]
         },
         {
-          title: "3. Activation of Natural Killer (NK) Cells",
+          title: "4. Activation of Natural Killer (NK) Cells",
           tag: "Rapid Innate Cytolysis",
-          clue: "Boosts innate cytotoxic lymphocytes that eliminate virus-infected cells—especially those attempting to evade T cells by downregulating MHC I.",
-          correctLabel: "Activate NK cells",
           bullets: [
             "<strong>Mechanism:</strong> Type I IFNs directly <strong>activate NK cells</strong>, enhancing their cytotoxic granule release and IFN-&gamma; secretion.",
             "<strong>Antiviral Payoff:</strong> Provides rapid innate killing of virus-infected host cells before adaptive CD8+ T-cell clonal expansion peaks."
           ]
         },
         {
-          title: "4. Activation of Dendritic Cells & Macrophages",
+          title: "5. Activation of Dendritic Cells & Macrophages",
           tag: "Bridges Innate & Adaptive Immunity",
-          clue: "Stimulates professional antigen-presenting cells to mature, phagocytose viral debris, and prime naive T cells.",
-          correctLabel: "Activate dendritic cells and macrophages",
           bullets: [
             "<strong>Mechanism:</strong> Type I IFNs <strong>activate dendritic cells and macrophages</strong>, increasing co-stimulatory molecule expression and antigen presentation.",
             "<strong>Antiviral Payoff:</strong> Links early innate viral sensing to durable, pathogen-specific adaptive T- and B-cell responses."
           ]
         },
         {
-          title: "5. Induction of Chemokine Production",
+          title: "6. Induction of Chemokine Production",
           tag: "Directed Leukocyte Recruitment",
-          clue: "Triggers infected tissues to secrete chemotactic gradients that recruit circulating white blood cells to the site of viral infection.",
-          correctLabel: "Induce chemokine production",
           bullets: [
             "<strong>Mechanism:</strong> Type I IFNs <strong>induce chemokine production</strong> by infected tissue cells and local immune cells.",
             "<strong>Antiviral Payoff:</strong> Establishes chemotactic gradients that recruit monocytes, NK cells, and effector T cells out of the bloodstream into infected tissue."
@@ -4010,14 +3984,10 @@
       ];
 
       let t1ActiveIfnFn = 0;
-      let t1IfnRecallDeck = [];
-      let t1IfnRecallIdx = 0;
-      let t1IfnRecallScore = 0;
-      let t1IfnRecallLocked = false;
 
       function renderT1IfnExplore() {
         const fn = t1IfnFunctions[t1ActiveIfnFn];
-        document.getElementById("t1IfnFuncBadge").textContent = `Function ${t1ActiveIfnFn + 1} of 5`;
+        document.getElementById("t1IfnFuncBadge").textContent = `Function ${t1ActiveIfnFn + 1} of 6`;
         document.querySelectorAll("#t1IfnFuncGrid .cyto-btn").forEach((b) => {
           b.classList.toggle("active", Number(b.getAttribute("data-ifn-fn")) === t1ActiveIfnFn);
         });
@@ -4036,91 +4006,6 @@
         t1ActiveIfnFn = Number(btn.getAttribute("data-ifn-fn"));
         renderT1IfnExplore();
       });
-
-      function initT1IfnRecall() {
-        t1IfnRecallDeck = shuffleArray(t1IfnFunctions);
-        t1IfnRecallIdx = 0;
-        t1IfnRecallScore = 0;
-        t1IfnRecallLocked = false;
-        renderT1IfnRecallCard();
-      }
-
-      function renderT1IfnRecallCard() {
-        const item = t1IfnRecallDeck[t1IfnRecallIdx];
-        t1IfnRecallLocked = false;
-
-        document.getElementById("t1IfnScoreBadge").textContent = `Mastered: ${t1IfnRecallScore} / 5`;
-        document.getElementById("t1IfnRecallPromptNum").textContent = `Check ${t1IfnRecallIdx + 1} of 5`;
-        document.getElementById("t1IfnRecallClue").textContent = item.clue;
-
-        const fb = document.getElementById("t1IfnRecallFeedback");
-        fb.className = "feedback-banner";
-        fb.textContent = "";
-
-        const nextBtn = document.getElementById("t1BtnIfnRecallNext");
-        nextBtn.disabled = true;
-        nextBtn.textContent = t1IfnRecallIdx < 4 ? "Next Function →" : "Restart Check";
-
-        const allChoices = t1IfnFunctions.map((f) => f.correctLabel);
-        const grid = document.getElementById("t1IfnRecallOptions");
-        grid.innerHTML = "";
-        shuffleArray(allChoices).forEach((choiceText) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "quiz-opt-btn";
-          btn.textContent = choiceText;
-          btn.addEventListener("click", () => {
-            if (t1IfnRecallLocked) return;
-            t1IfnRecallLocked = true;
-            const isCorrect = choiceText === item.correctLabel;
-            if (isCorrect) t1IfnRecallScore++;
-
-            document.querySelectorAll("#t1IfnRecallOptions .quiz-opt-btn").forEach((b) => {
-              b.disabled = true;
-              if (b.textContent === item.correctLabel) b.classList.add("correct-pick");
-              else if (b === btn && !isCorrect) b.classList.add("wrong-pick");
-            });
-
-            document.getElementById("t1IfnScoreBadge").textContent = `Mastered: ${t1IfnRecallScore} / 5`;
-            fb.className = isCorrect ? "feedback-banner show success" : "feedback-banner show error";
-            fb.innerHTML = isCorrect
-              ? `<strong>Correct!</strong> ${item.title}.`
-              : `<strong>Review:</strong> The matching function is <strong>${item.correctLabel}</strong>.`;
-            nextBtn.disabled = false;
-          });
-          grid.appendChild(btn);
-        });
-      }
-
-      document.getElementById("t1BtnIfnExplore").addEventListener("click", () => {
-        document.getElementById("t1BtnIfnExplore").classList.add("active");
-        document.getElementById("t1BtnIfnRecall").classList.remove("active");
-        document.getElementById("t1IfnExplorePanel").style.display = "block";
-        document.getElementById("t1IfnRecallPanel").style.display = "none";
-        document.getElementById("t1IfnFuncBadge").style.display = "inline-flex";
-        document.getElementById("t1IfnScoreBadge").style.display = "none";
-      });
-
-      document.getElementById("t1BtnIfnRecall").addEventListener("click", () => {
-        document.getElementById("t1BtnIfnRecall").classList.add("active");
-        document.getElementById("t1BtnIfnExplore").classList.remove("active");
-        document.getElementById("t1IfnExplorePanel").style.display = "none";
-        document.getElementById("t1IfnRecallPanel").style.display = "block";
-        document.getElementById("t1IfnFuncBadge").style.display = "none";
-        document.getElementById("t1IfnScoreBadge").style.display = "inline-flex";
-        initT1IfnRecall();
-      });
-
-      document.getElementById("t1BtnIfnRecallNext").addEventListener("click", () => {
-        if (t1IfnRecallIdx < 4) {
-          t1IfnRecallIdx++;
-          renderT1IfnRecallCard();
-        } else {
-          initT1IfnRecall();
-        }
-      });
-
-      document.getElementById("t1BtnIfnRecallReset").addEventListener("click", initT1IfnRecall);
       
       /* ====================================================================
          INITIAL RENDER ON PAGE LOAD
