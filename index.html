@@ -1468,20 +1468,14 @@
           <span id="t5ScorePill" class="pill pill-indigo">Score: 0 / 0</span>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem;">
-          <div class="segmented" id="t5TopicFilter" role="group" aria-label="Quiz Topic Filter">
-            <button type="button" class="active" data-filter="ALL">All Questions (20)</button>
-            <button type="button" data-filter="1.7">Cytokines &amp; Inflammation (10)</button>
-            <button type="button" data-filter="1.8">Interferons &amp; Networks (10)</button>
-          </div>
-          <button id="t5BtnRestart" class="btn btn-sm" type="button">Restart Quiz</button>
-        </div>
+        <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:0.5rem;">
+       <button id="t5BtnRestart" class="btn btn-sm" type="button">Restart Quiz</button>
+     </div>
 
-        <div class="flashcard">
-          <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
-            <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 20</span>
-            <span id="t5LecturePill" class="pill pill-teal">Cytokines &amp; Inflammation</span>
-          </div>
+     <div class="flashcard">
+       <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap;">
+         <span id="t5ProgressPill" class="pill pill-slate">Question 1 of 20</span>
+       </div>
           <div id="t5QuestionText" class="flashcard-term"></div>
           <div id="t5HintControls" style="margin-top:0.55rem;">
             <button id="t5BtnToggleHint" class="btn btn-sm" type="button">Show Hint</button>
@@ -3442,44 +3436,39 @@
         }
       ];
 
-      let t5Filter = "ALL";
       let t5Deck = [];
-      let t5Idx = 0;
-      let t5Score = 0;
-      let t5AnsweredCount = 0;
-      let t5Locked = false;
-      let t5HintVisible = false;
+   let t5Idx = 0;
+   let t5Score = 0;
+   let t5AnsweredCount = 0;
+   let t5Locked = false;
+   let t5HintVisible = false;
 
-      function shuffleArray(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-      }
+   function shuffleArray(arr) {
+     const copy = arr.slice();
+     for (let i = copy.length - 1; i > 0; i--) {
+       const j = Math.floor(Math.random() * (i + 1));
+       [copy[i], copy[j]] = [copy[j], copy[i]];
+     }
+     return copy;
+   }
 
-      function buildT5Deck() {
-        const filtered = t5Filter === "ALL" ? quizBank : quizBank.filter((q) => q.lec === t5Filter);
-        t5Deck = shuffleArray(filtered);
-        t5Idx = 0;
-        t5Score = 0;
-        t5AnsweredCount = 0;
-        t5Locked = false;
-        t5HintVisible = false;
-        renderT5Question();
-      }
+   function buildT5Deck() {
+     t5Deck = shuffleArray(quizBank);
+     t5Idx = 0;
+     t5Score = 0;
+     t5AnsweredCount = 0;
+     t5Locked = false;
+     t5HintVisible = false;
+     renderT5Question();
+   }
 
-      function renderT5Question() {
-        const qObj = t5Deck[t5Idx];
-        t5Locked = false;
-        t5HintVisible = false;
+   function renderT5Question() {
+     const qObj = t5Deck[t5Idx];
+     t5Locked = false;
+     t5HintVisible = false;
 
-        document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5AnsweredCount}`;
-        document.getElementById("t5ProgressPill").textContent = `Question ${t5Idx + 1} of ${t5Deck.length}`;
-        const lecPill = document.getElementById("t5LecturePill");
-        lecPill.textContent = qObj.lecLabel;
-        lecPill.className = qObj.lec === "1.7" ? "pill pill-teal" : "pill pill-indigo";
+     document.getElementById("t5ScorePill").textContent = `Score: ${t5Score} / ${t5AnsweredCount}`;
+     document.getElementById("t5ProgressPill").textContent = `Question ${t5Idx + 1} of ${t5Deck.length}`;
 
         document.getElementById("t5QuestionText").textContent = qObj.q;
 
@@ -3560,13 +3549,7 @@
 
       document.getElementById("t5BtnRestart").addEventListener("click", buildT5Deck);
 
-      document.querySelectorAll("#t5TopicFilter button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          t5Filter = btn.getAttribute("data-filter");
-          document.querySelectorAll("#t5TopicFilter button").forEach((b) => b.classList.toggle("active", b === btn));
-          buildT5Deck();
-        });
-      });
+      
 
       /* ====================================================================
          TAB 2 INTERACTIVE CLINICAL TRIAGE CHALLENGE
