@@ -988,49 +988,7 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- 3. Molecular Receptor Signaling Stepper (4 Steps) -->
-      <div class="card" style="margin-bottom:0;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Molecular Receptor Signaling Stepper (4 Steps)</h2>
-            <p class="card-desc">Compare how canonical cytokine receptors signal via <strong>JAK–STAT</strong> versus how chemokine receptors signal via <strong>heterotrimeric GPCRs</strong>.</p>
-          </div>
-          <div class="segmented" role="group" aria-label="Signaling Pathway">
-            <button id="t1BtnPathJakStat" class="active" type="button">Pathway A: Cytokine JAK–STAT</button>
-            <button id="t1BtnPathGpcr" type="button">Pathway B: Chemokine GPCR</button>
-          </div>
-        </div>
-
-        <div class="svg-stage">
-          <svg id="t1SigSvg" class="diagram-svg" viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Molecular Signaling Diagram">
-            <defs>
-              <marker id="t1SigArrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
-              </marker>
-              <marker id="t1SigArrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
-              </marker>
-            </defs>
-            <g id="t1SigSvgLayer"></g>
-          </svg>
-        </div>
-
-        <div class="stepper-controls">
-          <button id="t1BtnSigPrev" class="btn btn-sm" type="button">&larr; Previous Step</button>
-          <div class="step-dots" id="t1SigStepDots">
-            <button class="step-dot active" data-step="0" type="button">1</button>
-            <button class="step-dot" data-step="1" type="button">2</button>
-            <button class="step-dot" data-step="2" type="button">3</button>
-            <button class="step-dot" data-step="3" type="button">4</button>
-          </div>
-          <button id="t1BtnSigNext" class="btn btn-sm btn-primary" type="button">Next Step &rarr;</button>
-        </div>
-
-        <div id="t1SigStepNotes" class="notes-box"></div>
-      </div>
-
+      </div>     
     </section>
 
     <!-- ====================================================================
@@ -2188,44 +2146,7 @@
         return svg;
       }
 
-      /* ====================================================================
-         TAB 1C: SIGNALING STEPPER LOGIC
-         ==================================================================== */
-      let t1SigPathway = "jakstat";
-      let t1SigStep = 0;
-
-      function renderT1Signaling() {
-        const steps = t1SigPathway === "jakstat" ? jakStatSteps : gpcrSteps;
-        const st = steps[t1SigStep];
-        document.getElementById("t1SigStepNotes").innerHTML = `<strong>${st.title}:</strong> ${st.desc}`;
-        document.getElementById("t1BtnSigPrev").disabled = t1SigStep === 0;
-        document.getElementById("t1BtnSigNext").disabled = t1SigStep === 3;
-        document.querySelectorAll("#t1SigStepDots .step-dot").forEach((d, i) => d.classList.toggle("active", i === t1SigStep));
-
-        const layer = document.getElementById("t1SigSvgLayer");
-        layer.innerHTML = t1SigPathway === "jakstat"
-          ? buildJakStatSvg(t1SigStep, "t1SigArrowIndigo")
-          : buildGpcrSvg(t1SigStep, "t1SigArrowTeal");
-      }
-
-      document.getElementById("t1BtnPathJakStat").addEventListener("click", () => {
-        t1SigPathway = "jakstat"; t1SigStep = 0;
-        document.getElementById("t1BtnPathJakStat").classList.add("active");
-        document.getElementById("t1BtnPathGpcr").classList.remove("active");
-        renderT1Signaling();
-      });
-      document.getElementById("t1BtnPathGpcr").addEventListener("click", () => {
-        t1SigPathway = "gpcr"; t1SigStep = 0;
-        document.getElementById("t1BtnPathGpcr").classList.add("active");
-        document.getElementById("t1BtnPathJakStat").classList.remove("active");
-        renderT1Signaling();
-      });
-      document.getElementById("t1BtnSigPrev").addEventListener("click", () => { if (t1SigStep > 0) { t1SigStep--; renderT1Signaling(); } });
-      document.getElementById("t1BtnSigNext").addEventListener("click", () => { if (t1SigStep < 3) { t1SigStep++; renderT1Signaling(); } });
-      document.querySelectorAll("#t1SigStepDots .step-dot").forEach((d) => {
-        d.addEventListener("click", () => { t1SigStep = Number(d.getAttribute("data-step")); renderT1Signaling(); });
-      });
-
+      
       /* ====================================================================
          TAB 2A: MACROPHAGE CYTOKINES
          ==================================================================== */
@@ -3693,7 +3614,6 @@
         initMainTabs();
         renderT1ModesSvg();
         renderT1FamilyExplorer();
-        renderT1Signaling();
         renderT2Macro();
         renderT2LipidLab();
         renderT2PyrogenMap();
