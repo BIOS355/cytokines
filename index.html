@@ -970,7 +970,7 @@
                   <label for="t1SelFamMembers">1. Representative Members</label>
                   <select id="t1SelFamMembers">
                     <option value="">-- Select Representative Members --</option>
-                    <option value="IL-1β, IL-18, IL-33 (exception: IL-1α)">IL-1&beta;, IL-18, IL-33 (exception: IL-1&alpha;)</option>
+                    <option value="IL-1β, IL-18, IL-33">IL-1&beta;, IL-18, IL-33</option>
                     <option value="Erythropoietin, IL-2, IL-6, GM-CSF">Erythropoietin, IL-2, IL-6, GM-CSF</option>
                     <option value="TNF-α">TNF-&alpha;</option>
                     <option value="IFN-α, IFN-β, IFN-γ, IFN-λ">IFN-&alpha;, IFN-&beta;, IFN-&gamma;, IFN-&lambda;</option>
@@ -981,7 +981,7 @@
                   <label for="t1SelFamEffect">2. Defining Biological Property</label>
                   <select id="t1SelFamEffect">
                     <option value="">-- Select Defining Property --</option>
-                    <option value="Most produced in inactive form and require cleavage (exception: IL-1α)">Most produced in inactive form and require cleavage (exception: IL-1&alpha;)</option>
+                    <option value="Most produced in inactive form and require cleavage">Most produced in inactive form and require cleavage</option>
                     <option value="Non-immune growth/differentiation factors + ILs for innate/adaptive cells">Non-immune growth/differentiation factors + ILs for innate/adaptive cells</option>
                     <option value="One of the major acute inflammatory cytokines">One of the major acute inflammatory cytokines</option>
                     <option value="Antiviral effects by blocking protein synthesis; induces differentiation">Antiviral effects by blocking protein synthesis; induces differentiation</option>
@@ -1607,12 +1607,12 @@
           pill: "≥11 Members",
           pillClass: "pill-rose",
           size: "Contains at least 11 members",
-          members: "IL-1β, IL-18, IL-33 (exception: IL-1α)",
+          members: "IL-1β, IL-18, IL-33",
           receptor: "Receptors have TIR domains (Toll-IL-1 Receptors) → NF-κB pathway",
-          effect: "Most produced in inactive form and require cleavage (exception: IL-1α)",
+          effect: "Most produced in inactive form and require cleavage",
           notes: [
-            "<strong>Members:</strong> Contains at least <strong>11 members</strong>, including <strong>IL-1&beta;</strong>, <strong>IL-18</strong>, and <strong>IL-33</strong>.",
-            "<strong>Proteolytic Cleavage Requirement:</strong> Most IL-1-like cytokines are produced in an <strong>inactive form</strong> and require <strong>cleavage</strong> to become biologically active (with the <strong>exception of IL-1&alpha;</strong>).",
+            "<strong>Members:</strong> Contains at least 11 members, including <strong>IL-1&beta;</strong>, <strong>IL-18</strong>, and <strong>IL-33</strong>.",
+            "<strong>Proteolytic Cleavage Requirement:</strong> Most IL-1-like cytokines are produced in an <strong>inactive form</strong> and require <strong>cleavage</strong> to become biologically active.",
             "<strong>Receptor Signaling:</strong> IL-1 family receptors possess cytoplasmic <strong>TIR domains</strong> (Toll–IL-1 Receptors) and signal via the <strong>NF-&kappa;B pathway</strong>."
           ]
         },
@@ -1627,7 +1627,7 @@
           receptor: "Multi-chain cytokine receptors signaling via JAK-STAT",
           effect: "Non-immune growth/differentiation factors + ILs for innate/adaptive cells",
           notes: [
-            "<strong>Composition:</strong> Contains non-immune-system growth and differentiation factors (such as <strong>erythropoietin</strong>) as well as interleukins with roles on innate and adaptive immune cells.",
+            "<strong>Composition:</strong> Contains non-immune-system <strong>growth and differentiation factors</strong> (such as erythropoietin) as well as interleukins with roles on innate and adaptive immune cells.",
             "<strong>Representative Members:</strong> <strong>Erythropoietin</strong>, <strong>IL-2</strong>, <strong>IL-6</strong>, and <strong>GM-CSF</strong>.",
             "<strong>Signaling:</strong> Signals via multi-chain cytokine receptors coupled to the <strong>JAK–STAT</strong> pathway."
           ]
@@ -1643,7 +1643,7 @@
           receptor: "Receptors expressed on most cell types (immune and non-immune)",
           effect: "One of the major acute inflammatory cytokines",
           notes: [
-            "<strong>Members:</strong> Contains more than <strong>17 members</strong>, exemplified by <strong>TNF-&alpha;</strong>.",
+            "<strong>Members:</strong> Contains more than 17 members, exemplified by <strong>TNF-&alpha;</strong>.",
             "<strong>Broad Receptor Expression:</strong> Receptors for TNF-&alpha; are expressed on <strong>most cell types</strong> (both <strong>immune and non-immune</strong>).",
             "<strong>Inflammatory Role:</strong> TNF-&alpha; is one of the <strong>major acute inflammatory cytokines</strong>."
           ]
@@ -1659,8 +1659,8 @@
           receptor: "Type I, II, and III interferon receptors (JAK-STAT)",
           effect: "Antiviral effects by blocking protein synthesis; induces differentiation",
           notes: [
-            "<strong>Members:</strong> Contains more than <strong>20 members</strong>: Type I (<strong>IFN-&alpha;, IFN-&beta;</strong>), Type II (<strong>IFN-&gamma;</strong>), and Type III (<strong>IFN-&lambda;</strong>).",
-            "<strong>Antiviral Mechanism:</strong> Can exert potent antiviral effects by <strong>blocking protein synthesis</strong> (e.g., via IFIT1/IFIT2).",
+            "<strong>Members:</strong> Contains more than 20 members: Type I (<strong>IFN-&alpha;, IFN-&beta;</strong>), Type II (<strong>IFN-&gamma;</strong>), and Type III (<strong>IFN-&lambda;</strong>).",
+            "<strong>Antiviral Mechanism:</strong> Can exert potent antiviral effects such as <strong>blocking protein synthesis</strong> (e.g., via IFIT1/IFIT2).",
             "<strong>Cellular Differentiation:</strong> Can act on both <strong>immune and non-immune cells</strong> to induce differentiation."
           ]
         },
@@ -1675,8 +1675,8 @@
           receptor: "G protein-coupled receptors (GPCRs); CC vs CXC cysteine motifs",
           effect: "Induce directed chemotaxis in nearby responsive cells",
           notes: [
-            "<strong>Members &amp; Function:</strong> Contains more than <strong>50 members</strong> that induce <strong>directed chemotaxis</strong> in nearby responsive cells and trigger cytoskeletal rearrangement.",
-            "<strong>Structural Classification (Cysteine Spacing):</strong> <strong>CC chemokines</strong> have two adjacent cysteines; <strong>CXC chemokines</strong> have two cysteines separated by another amino acid.",
+            "<strong>Members &amp; Function:</strong> Contains more than 50 members that induce <strong>directed chemotaxis</strong> in nearby responsive cells and trigger cytoskeletal rearrangement.",
+            "<strong>Structural Classification:</strong> <strong>CC chemokines</strong> have two adjacent cysteines; <strong>CXC chemokines</strong> have two cysteines separated by another amino acid.",
             "<strong>Receptors:</strong> All chemokine receptors are <strong>G protein-coupled receptors (GPCRs)</strong>."
           ]
         }
@@ -1801,11 +1801,11 @@
         },
         {
           title: "Phase 2: Tight Binding (Chemokines & ICAM-1)",
-          desc: "<strong>Chemokines</strong> (e.g., <strong>CXCL8 / IL-8</strong>) bind rolling <strong>neutrophils</strong> and trigger conformational activation of leukocyte integrin <strong>LFA-1 (&alpha;L&beta;2)</strong>, which binds strongly to <strong>ICAM-1</strong> on endothelial cells to arrest the neutrophils."
+          desc: "<strong>Chemokines</strong> (e.g., <strong>CXCL8 / IL-8</strong>) bind rolling <strong>neutrophils</strong> and trigger conformational activation of leukocyte integrin LFA-1 (&alpha;L&beta;2), which binds strongly to <strong>ICAM-1</strong> on endothelial cells to arrest the neutrophils."
         },
         {
           title: "Phase 3: Diapedesis & Chemokine-Guided Migration",
-          desc: "Arrested <strong>neutrophils</strong> squeeze between endothelial cell junctions (expressing <strong>CD31</strong>) and cross the <strong>basement membrane</strong> (<strong>diapedesis</strong>), then migrate through the infected tissue along a <strong>chemokine</strong> concentration gradient."
+          desc: "Arrested <strong>neutrophils</strong> squeeze between endothelial cell junctions and cross the <strong>basement membrane</strong> (<strong>diapedesis</strong>), then migrate through the infected tissue along a <strong>chemokine</strong> concentration gradient."
         },
         {
           title: "Phase 4: Vascular Permeability & Tissue Recruitment",
@@ -2045,17 +2045,17 @@
         il1b: {
           badge: "IL-1β", pillClass: "pill-rose",
           local: ["Activates vascular endothelium", "Activates lymphocytes", "Increases access of effector cells"],
-          systemic: ["Fever (endogenous pyrogen)", "Production of IL-6"]
+          systemic: ["<strong>Fever</strong> (endogenous pyrogen)", "Production of IL-6"]
         },
         tnfa: {
           badge: "TNF-α", pillClass: "pill-amber",
-          local: ["Activates vascular endothelium and increases vascular permeability, which leads to increased entry of IgG, complement, and cells to tissues and increased fluid drainage to lymph nodes"],
-          systemic: ["Fever (endogenous pyrogen)", "Mobilization of metabolites", "Shock"]
+          local: ["Activates vascular endothelium and <strong>increases vascular permeability</strong>", "Induces production of pro-inflammatory cytokines", "Stimulates expression of adhesion proteins"],
+          systemic: ["<strong>Fever</strong> (endogenous pyrogen)", "Increase brown tissue thermogenesis"]
         },
         il6: {
           badge: "IL-6", pillClass: "pill-indigo",
           local: ["Lymphocyte activation", "Increased antibody production"],
-          systemic: ["Fever (endogenous pyrogen)", "Induces acute-phase protein production (acts on liver hepatocytes)"]
+          systemic: ["<strong>Fever</strong> (endogenous pyrogen)", "Induces acute-phase protein production (acts on liver hepatocytes)"]
         },
         cxcl8: {
           badge: "CXCL8 (IL-8)", pillClass: "pill-teal",
@@ -2157,7 +2157,6 @@
           <text x="657" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pgBlocked ? "#94a3b8" : "#3730a3"}">Prostaglandin D2</text>
           <text x="657" y="234" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Vasodilation</text>
           <text x="657" y="250" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Allergic response</text>
-          <text x="657" y="264" text-anchor="middle" font-size="8.8" font-weight="700" fill="${pgBlocked ? "#94a3b8" : "#4338ca"}">(produced by mast cells)</text>
           <text x="657" y="282" text-anchor="middle" font-size="9.2" fill="${pgBlocked ? "#94a3b8" : "#334155"}">&bull; Reduce fever</text>
         `;
 
@@ -2189,7 +2188,7 @@
           drivers: "IL-6 (primary), TNF-α, IL-1β",
           summary: "Stimulated by <strong>IL-6</strong> (also TNF-&alpha;, IL-1&beta;) to release acute-phase proteins into blood (act like antibodies with broader specificity):",
           bullets: [
-            "<strong>C-reactive protein (CRP):</strong> binds phosphocholine on bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates <strong>C1q</strong> complement cascade.",
+            "<strong>C-reactive protein (CRP):</strong> binds bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates <strong>C1q</strong> complement cascade.",
             "<strong>Mannose-binding lectin (MBL):</strong> always produced at low level; increased upon stimulation &rarr; complement &amp; opsonization."
           ],
           hasAppToggle: true
@@ -2318,7 +2317,7 @@
               </div>
               <p style="color:var(--navy-800); margin:0;">
                 ${isCrp
-                  ? "<strong>C-reactive protein (CRP):</strong> Binds <strong>phosphocholine</strong> on bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates the <strong>C1q</strong> complement cascade."
+                  ? "<strong>C-reactive protein (CRP):</strong> Binds bacterial/fungal cell walls &rarr; <strong>opsonization</strong> &amp; activates the <strong>C1q</strong> complement cascade."
                   : "<strong>Mannose-binding lectin (MBL):</strong> Always produced at a low baseline level; strongly <strong>increased upon stimulation</strong> &rarr; activates <strong>complement &amp; opsonization</strong>."}
               </p>
             </div>
@@ -2413,7 +2412,7 @@
         },
         {
           title: "Step 3: STATs Bind Phosphorylated Receptor & Are Phosphorylated",
-          desc: "Inactive transcription factors of the <strong>STAT family</strong> (STAT1–4, 5a, 5b, or 6) bind via their <strong>SH2 domains</strong> to the phosphorylated receptor tails and are in turn phosphorylated by the activated JAKs."
+          desc: "Inactive transcription factors of the <strong>STAT family</strong> (STAT1–4, 5a, 5b, or 6) bind via their SH2 domains to the phosphorylated receptor tails and are in turn phosphorylated by the activated JAKs."
         },
         {
           title: "Step 4: Active STAT Dimer Translocates to Nucleus",
@@ -2706,17 +2705,17 @@
         {
           title: "Step 1: Pre-Initiation Complex on Viral mRNA (eIFs Bound)",
           boxClass: "teal",
-          desc: "The small <strong>40S ribosomal subunit</strong> binds the viral mRNA strand while eukaryotic initiation factors (<strong>eIFs</strong>, including <strong>eIF3</strong>) sit perched on top of the mRNA. The large <strong>60S ribosomal subunit</strong> (with its three E, P, and A tRNA slots) remains separated above until eIFs are released."
+          desc: "The small <strong>40S ribosomal subunit</strong> binds the viral mRNA strand while eukaryotic initiation factors (eIFs) sit on top of the mRNA. The large <strong>60S ribosomal subunit</strong> remains separated above until eIFs are released."
         },
         {
           title: "Step 2: eIFs Release & 60S Subunit Joins for Translation",
           boxClass: "indigo",
-          desc: "Upon start-codon recognition, the <strong>eIFs dissociate</strong> from the complex, allowing the large <strong>60S ribosomal subunit</strong> to clamp down onto the 40S subunit. Charged <strong>tRNAs</strong> enter the P/A slots and synthesize the growing <strong>viral polypeptide chain</strong>."
+          desc: "Upon start-codon recognition, the eIFs dissociate from the complex, allowing the large <strong>60S ribosomal subunit</strong> to clamp down onto the 40S subunit. Charged <strong>tRNAs</strong> enter the P/A slots and synthesize the growing <strong>viral polypeptide chain</strong>."
         },
         {
           title: "Step 3: Type I IFN Response — IFIT1 & IFIT2 Binds to eIFs to Block 60S",
           boxClass: "rose",
-          desc: "Type I interferons induce <strong>IFIT1 and IFIT2</strong>, which bind directly to <strong>eIFs</strong> (subunits C and E of eIF3) and sits between the initiation complex and the 40S–mRNA platform. Because <strong>eIFs remain trapped</strong>, the <strong>60S subunit cannot dock</strong> and viral protein synthesis is halted."
+          desc: "Type I interferons induce <strong>IFIT1 and IFIT2</strong>, which bind directly to eIFs and sits between the initiation complex and the 40S–mRNA platform. Because eIFs remain trapped, the <strong>60S subunit cannot dock</strong> and viral protein synthesis is halted."
         }
       ];
 
@@ -3218,27 +3217,27 @@
           q: "Which statement accurately describes TNF-α and the TNF cytokine family?",
           hint: "Consider the number of family members, receptor distribution, and role in inflammation.",
           opts: [
-            "Contains >17 members; TNF-α receptors are expressed on most immune and non-immune cells, and it is a major acute inflammatory cytokine",
-            "Contains ≥11 members; receptors possess cytoplasmic TIR domains and require caspase cleavage",
-            "Contains >50 members; signals exclusively through G protein-coupled receptors (GPCRs)",
-            "Contains >20 members; exerts antiviral effects primarily by blocking ribosomal protein synthesis"
+            "TNF-α receptors are expressed on most immune and non-immune cells, and it is a major acute inflammatory cytokine",
+            "Receptors possess cytoplasmic TIR domains and require caspase cleavage",
+            "Signals exclusively through G protein-coupled receptors (GPCRs)",
+            "Exerts antiviral effects primarily by blocking ribosomal protein synthesis"
           ],
-          ans: "Contains >17 members; TNF-α receptors are expressed on most immune and non-immune cells, and it is a major acute inflammatory cytokine",
+          ans: "TNF-α receptors are expressed on most immune and non-immune cells, and it is a major acute inflammatory cytokine",
           exp: "The TNF family contains more than 17 members (exemplified by TNF-α), whose receptors are expressed on most immune and non-immune cell types and which serves as one of the major acute inflammatory cytokines."
         },
         {
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
-          q: "During canonical JAK–STAT signaling, how do inactive cytoplasmic STAT transcription factors dock onto an activated cytokine receptor?",
-          hint: "Consider the domain architecture of STAT proteins and the post-translational modification added by JAKs.",
+          q: "What are the transcription factors activated downstream most cytokine receptors?",
+          hint: "They are activated by JAKs.",
           opts: [
-            "Via their SH2 domain binding phosphorylated tyrosine tails",
-            "Via a TIR domain binding MyD88",
-            "Via GDP–GTP exchange on a Gα subunit",
-            "Via direct cleavage by caspase-1"
+            "STATs",
+            "MyD88",
+            "NF-kB",
+            "IRF"
           ],
-          ans: "Via their SH2 domain binding phosphorylated tyrosine tails",
-          exp: "Activated JAKs phosphorylate the cytoplasmic tails of the dimerized receptor, creating docking sites recognized by the SH2 domains of STAT proteins."
+          ans: "STATs",
+          exp: "Activated JAKs phosphorylate the cytoplasmic tails of the dimerized receptor. The recruited STAT proteins are then phosphorylated as well and, after dimerization, translocate to the nucleus to induce gene transcription."
         },
         {
           lec: "1.7",
@@ -3266,7 +3265,7 @@
         {
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
-          q: "Which macrophage-derived cytokine acts systemically on liver hepatocytes to induce acute-phase protein production (such as CRP and MBL)?",
+          q: "Which cytokine acts systemically on liver hepatocytes to induce acute-phase protein production (such as CRP and MBL)?",
           hint: "it is also categorized as a pyrogen",
           opts: ["IL-6", "CXCL8 (IL-8)", "IL-12", "IL-10"],
           ans: "IL-6",
@@ -3275,16 +3274,16 @@
         {
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
-          q: "During leukocyte extravasation, which receptor–ligand interaction mediates tight binding (arrest) of rolling neutrophils to inflamed endothelium?",
-          hint: "Chemokines induce a conformational change in a leukocyte β2 integrin.",
+          q: "During leukocyte extravasation, which step refers to neutrophils leaving the bloodstream to enter the surrounding tissue?",
+          hint: "Neutrophils need to come to a full arrest prior to this step",
           opts: [
-            "Leukocyte LFA-1 (αLβ2) binding endothelial ICAM-1",
-            "Leukocyte sialyl-Lewisx binding endothelial E-selectin",
-            "CRP binding bacterial phosphocholine",
-            "IFIT1 binding eIF3 subunits C and E"
+            "Diapedesis",
+            "Rolling",
+            "Netosis",
+            "Tight Binding"
           ],
-          ans: "Leukocyte LFA-1 (αLβ2) binding endothelial ICAM-1",
-          exp: "E-selectin mediates initial rolling adhesion, whereas chemokine-induced conformational activation of LFA-1 (αLβ2) binding to ICAM-1 mediates tight arrest."
+          ans: "Diapedesis",
+          exp: "During <strong>rolling</strong>, neutrophils have a weak interaction with epithelial cells, which becomes strong binding during the <strong>tight binding</strong> before leaving the bloodstream with the process of <strong>diapedesis</strong>."
         },
         {
           lec: "1.7",
@@ -3303,13 +3302,13 @@
         {
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
-          q: "In the arachidonic acid cascade, what is the primary biological role of Leukotriene B4 (derived from Leukotriene A4 via Lipoxygenase)?",
+          q: "In the arachidonic acid cascade, what is the primary biological role of Leukotriene B4?",
           hint: "Contrast Lipoxygenase products with Cyclooxygenase products (prostaglandins and thromboxane).",
           opts: [
             "Acts as a chemoattractant and activates granulocytes and endothelial cells to increase extravasation",
             "Inhibits platelet aggregation and induces vasodilation in blood vessels",
             "Acts directly on the hypothalamus to raise body temperature and catabolize brown fat",
-            "Binds bacterial phosphocholine to activate the C1q complement cascade"
+            "Binds bacterial cell wall to activate the C1q complement cascade"
           ],
           ans: "Acts as a chemoattractant and activates granulocytes and endothelial cells to increase extravasation",
           exp: "Leukotriene B4 functions as a chemoattractant that activates granulocytes and endothelial cells, thereby increasing leukocyte extravasation."
@@ -3348,13 +3347,13 @@
           q: "How do the interferon-stimulated proteins IFIT1 and IFIT2 block viral protein synthesis?",
           hint: "They target specific subunits of a eukaryotic translation initiation factor.",
           opts: [
-            "They bind subunits C and E of eIF3, preventing 60S ribosomal subunit association",
+            "They prevent ribosomal assembly",
             "They cleave viral double-stranded DNA in the nucleus",
             "They ubiquitinate JAK1 for proteasomal degradation",
             "They block nuclear pore export of STAT1 dimers"
           ],
-          ans: "They bind subunits C and E of eIF3, preventing 60S ribosomal subunit association",
-          exp: "IFIT1 and IFIT2 bind subunits C and E of eIF3, preventing the 60S ribosomal subunit from joining the 40S–mRNA complex and halting translation."
+          ans: "They prevent ribosomal assembly",
+          exp: "IFIT1 and IFIT2 bind eIF, preventing the 60S ribosomal subunit from joining the 40S–mRNA complex and blocking translation."
         },
         {
           lec: "1.8",
@@ -3373,7 +3372,7 @@
         {
           lec: "1.8",
           lecLabel: "Interferons & Networks",
-          q: "IL-4 acts on B cells (activation/proliferation/differentiation), thymocytes (proliferation/differentiation), and mast cells (proliferation). Which cytokine network property does this illustrate?",
+          q: "IL-4 acts on B cells (activation/proliferation/differentiation), thymocytes (proliferation/differentiation), and mast cells (proliferation). Which of the following describes such scenario?",
           hint: "One single cytokine producing distinct effects across multiple cell types.",
           opts: ["Pleiotropic effect", "Redundant effect", "Synergistic effect", "Antagonistic effect"],
           ans: "Pleiotropic effect",
@@ -3382,7 +3381,7 @@
         {
           lec: "1.8",
           lecLabel: "Interferons & Networks",
-          q: "IL-2, IL-4, and IL-5 all induce proliferation of B cells. Which cytokine network property does this illustrate?",
+          q: "IL-2, IL-4, and IL-5 all induce proliferation of B cells. Which of the following describes such scenario?",
           hint: "Multiple different cytokines converging on the exact same cellular outcome.",
           opts: ["Redundant effect", "Cascade induction", "Synergistic effect", "Autocrine signaling"],
           ans: "Redundant effect",
@@ -3400,7 +3399,7 @@
         {
           lec: "1.8",
           lecLabel: "Interferons & Networks",
-          q: "An activated TH cell secretes IFN-γ, stimulating a macrophage to produce IL-12, which in turn acts back on TH cells to stimulate release of IFN-γ, TNF, and IL-2. Which network property is this?",
+          q: "An activated TH cell secretes IFN-γ, stimulating a macrophage to produce IL-12, which in turn acts back on TH cells to stimulate release of IFN-γ, TNF, and IL-2. Which of the following describes such scenario?",
           hint: "One cytokine induces a target cell to produce a second cytokine acting on a third cell population.",
           opts: ["Cascade induction", "Redundant effect", "Antagonistic effect", "Autocrine inhibition"],
           ans: "Cascade induction",
@@ -3585,7 +3584,7 @@
         },
         {
           promptLabel: "Identify the systemic target organ:",
-          scenario: "Circulating endogenous pyrogens (IL-6, TNF-α, IL-1β) stimulate hepatocytes to synthesize and release C-reactive protein (CRP, which binds bacterial phosphocholine and activates C1q) and mannose-binding lectin (MBL).",
+          scenario: "Circulating endogenous pyrogens (IL-6, TNF-α, IL-1β) stimulate hepatocytes to synthesize and release C-reactive protein (CRP, which binds bacterial cell wall and activates C1q) and mannose-binding lectin (MBL).",
           options: ["Liver (Hepatocytes)", "Hypothalamus", "Bone Marrow", "Fat & Muscle"],
           answer: "Liver (Hepatocytes)",
           explanation: "The Liver (hepatocytes) responds to IL-6, TNF-α, and IL-1β by releasing acute-phase proteins (CRP and MBL) that act as broad-specificity opsonins and complement activators."
@@ -3920,7 +3919,7 @@
           title: "1. Block Viral Protein Transcription & Translation",
           tag: "Direct Intracellular Antiviral State",
           bullets: [
-            "<strong>Mechanism:</strong> Type I IFNs induce interferon-stimulated genes (ISGs) such as <strong>IFIT1 and IFIT2</strong> (as well as PKR and OAS/RNase L) that block viral transcription and inhibit viral mRNA translation.",
+            "<strong>Mechanism:</strong> Type I IFNs induce interferon-stimulated genes (ISGs), such as IFIT1 and IFIT2, that block viral transcription and <strong>inhibit viral mRNA translation</strong>.",
             "<strong>Antiviral Payoff:</strong> Halts viral replication inside infected and neighboring host cells without destroying the host cell."
           ]
         },
