@@ -1206,7 +1206,7 @@
         <!-- SIMULATOR 2: LEUKOCYTE EXTRAVASATION -->
         <div id="t3Sim-extravasation" class="t3-sim-pane" style="display:none;">
           <div class="status-badge-row">
-            <span id="t3ExtStepBadge" class="pill pill-rose">Phase 1 of 4: Vasodilation &amp; Rolling Adhesion</span>
+            <span id="t3ExtStepBadge" class="pill pill-rose">Phase 1 of 4: Rolling</span>
           </div>
           <div class="svg-stage">
             <svg class="diagram-svg" viewBox="0 0 680 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leukocyte Extravasation Simulator">
@@ -1418,42 +1418,7 @@
       </div>
       </div>
 
-      <!-- 2. Corticosteroids Mechanism Panel -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Corticosteroids Mechanism Panel</h2>
-            <p class="card-desc">Corticosteroids reduce inflammation by increasing anti-inflammatory <strong>IL-10</strong> while suppressing pro-inflammatory cytokines and inducing immune cell apoptosis.</p>
-          </div>
-          <span class="pill pill-rose">IL-10 &harr; Pro-Inflammatory Antagonism</span>
-        </div>
-
-        <div class="three-col-grid">
-          <div class="cell-target-card">
-            <h4>Macrophages &amp; Dendritic Cells <span class="pill pill-teal">&uarr; IL-10</span></h4>
-            <ul>
-              <li><strong>Macrophages:</strong> &uarr; Apoptosis, &darr; IL-1&beta;, &uarr; IL-4 (acting on NK cells).</li>
-              <li><strong>Dendritic Cells:</strong> &darr; IFN-&gamma;, &darr; TNF-&alpha;, &darr; Proliferation, &darr; IL-12, &uarr; IL-10.</li>
-            </ul>
-          </div>
-          <div class="cell-target-card">
-            <h4>B Cells, TH1/TH2 &amp; Tc Cells <span class="pill pill-rose">&uarr; Apoptosis</span></h4>
-            <ul>
-              <li><strong>B Cells:</strong> &uarr; Apoptosis, &darr; IgG production.</li>
-              <li><strong>TH1 / TH2 Cells:</strong> &uarr; Apoptosis, &uarr; IL-10, &darr; IL-2 (blocking Tc activation).</li>
-              <li><strong>Tc Cells:</strong> &uarr; Apoptosis, &darr; IFN-&gamma;.</li>
-            </ul>
-          </div>
-          <div class="cell-target-card">
-            <h4>NK Cells &amp; IL-10 Antagonism <span class="pill pill-amber">Cytotoxicity Blocked</span></h4>
-            <ul>
-              <li><strong>NK Cells:</strong> Blocks cytotoxicity (due to reduced Tc IFN-&gamma; and macrophage IL-4).</li>
-              <li><strong>IL-10 Antagonism:</strong> Directly induced by corticosteroids; antagonizes production of <strong>IFN-&gamma;, IL-4, and TNF-&alpha;</strong>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
           
     <!-- ====================================================================
          TAB 5: SELF-ASSESSMENT (Filterable Quiz with Toggleable Hints)
@@ -1796,15 +1761,15 @@
          ==================================================================== */
       const extravPhases = [
         {
-          title: "Phase 1: Vasodilation & Rolling Adhesion",
+          title: "Phase 1: Rolling",
           desc: "Activated tissue macrophages release <strong>cytokines</strong> and lipid mediators that dilate local blood vessels and induce endothelial cells to express <strong>E-selectin</strong>, weakly tethering circulating <strong>neutrophils</strong> (via sialyl-Lewis<sup>x</sup>) so they slow down and roll along the vessel wall."
         },
         {
-          title: "Phase 2: Tight Binding (Chemokines & ICAM-1)",
+          title: "Phase 2: Tight Binding",
           desc: "<strong>Chemokines</strong> (e.g., <strong>CXCL8 / IL-8</strong>) bind rolling <strong>neutrophils</strong> and trigger conformational activation of leukocyte integrin LFA-1 (&alpha;L&beta;2), which binds strongly to <strong>ICAM-1</strong> on endothelial cells to arrest the neutrophils."
         },
         {
-          title: "Phase 3: Diapedesis & Chemokine-Guided Migration",
+          title: "Phase 3: Diapedesis",
           desc: "Arrested <strong>neutrophils</strong> squeeze between endothelial cell junctions and cross the <strong>basement membrane</strong> (<strong>diapedesis</strong>), then migrate through the infected tissue along a <strong>chemokine</strong> concentration gradient."
         },
         {
@@ -3162,7 +3127,7 @@
         const currentEx = d.examples[t4ActiveExampleIdx];
         document.getElementById("t4NetSvgLayer").innerHTML = `
           <rect x="0" y="0" width="760" height="245" fill="#f8fafc"/>
-          <text x="16" y="20" font-size="10" font-weight="800" fill="#64748b" letter-spacing="0.04em">DIAGRAM EXAMPLE: ${currentEx.label.toUpperCase()}</text>
+          <text x="16" y="20" font-size="10" font-weight="800" fill="#64748b" letter-spacing="0.04em">Diagram Example: ${currentEx.label}</text>
           ${currentEx.svg}
         `;
 
@@ -3205,15 +3170,6 @@
         {
           lec: "1.7",
           lecLabel: "Cytokines & Inflammation",
-          q: "Which IL-1 family cytokine is the exception to the rule that IL-1–like cytokines are synthesized as inactive precursors requiring proteolytic cleavage?",
-          hint: "IL-1 family contains at least 11 members signaling via TIR domains and NF-κB.",
-          opts: ["IL-1α", "IL-1β", "IL-18", "IL-33"],
-          ans: "IL-1α",
-          exp: "Most IL-1 family cytokines (such as IL-1β, IL-18, and IL-33) are produced in an inactive form and require cleavage, with the exception of IL-1α."
-        },
-        {
-          lec: "1.7",
-          lecLabel: "Cytokines & Inflammation",
           q: "Which statement accurately describes TNF-α and the TNF cytokine family?",
           hint: "Consider the number of family members, receptor distribution, and role in inflammation.",
           opts: [
@@ -3238,29 +3194,6 @@
           ],
           ans: "STATs",
           exp: "Activated JAKs phosphorylate the cytoplasmic tails of the dimerized receptor. The recruited STAT proteins are then phosphorylated as well and, after dimerization, translocate to the nucleus to induce gene transcription."
-        },
-        {
-          lec: "1.7",
-          lecLabel: "Cytokines & Inflammation",
-          q: "What structural motif distinguishes CC chemokines from CXC chemokines?",
-          hint: "Compare the arrangement of conserved N-terminal cysteine residues.",
-          opts: [
-            "Adjacent cysteines (CC) vs. two cysteines separated by one amino acid (CXC)",
-            "Presence vs. absence of a transmembrane GPCR domain",
-            "Four α-helix bundle vs. β-trefoil fold",
-            "Homotrimeric structure vs. monomeric structure"
-          ],
-          ans: "Adjacent cysteines (CC) vs. two cysteines separated by one amino acid (CXC)",
-          exp: "CC chemokines have two adjacent cysteines, whereas CXC chemokines have two cysteines separated by a single intervening amino acid."
-        },
-        {
-          lec: "1.7",
-          lecLabel: "Cytokines & Inflammation",
-          q: "Chemokine binding to a GPCR dissociates Gα and Gβγ subunits, activating which downstream small GTPases to drive chemotaxis or the respiratory burst?",
-          hint: "These three Rho-family GTPases regulate actin cytoskeleton remodeling.",
-          opts: ["Rac, Rho, and Cdc42", "JAK1, JAK2, and TYK2", "STAT1, STAT3, and STAT6", "C1q, C3b, and MBL"],
-          ans: "Rac, Rho, and Cdc42",
-          exp: "Both α and βγ subunits activate downstream signaling proteins including Rac, Rho, and Cdc42, triggering cytoskeletal rearrangement for chemotaxis or the respiratory burst."
         },
         {
           lec: "1.7",
@@ -3326,20 +3259,6 @@
           ],
           ans: "RLRs, cGAS–STING, TLR7, TLR9; plasmacytoid dendritic cells (pDCs)",
           exp: "Type I IFNs are induced via RLRs, cGAS–STING, TLR7, and TLR9; while nearly all cells can produce Type I IFN, plasmacytoid dendritic cells (pDCs) produce ~1,000× more."
-        },
-        {
-          lec: "1.8",
-          lecLabel: "Interferons & Networks",
-          q: "What are the three core antiviral actions of interferons upon viral infection?",
-          hint: "Think about neighboring cells, infected cells, and white blood cell recruitment.",
-          opts: [
-            "Signal neighboring cells to put up barriers, signal infected cells to die, and recruit white blood cells for long-lasting immunity",
-            "Promote IgE class switching, degranulate mast cells, and induce vasodilation",
-            "Synthesize C-reactive protein, mobilize brown fat, and trigger platelet aggregation",
-            "Inhibit Phospholipase, block COX-2, and reduce PGE2 synthesis"
-          ],
-          ans: "Signal neighboring cells to put up barriers, signal infected cells to die, and recruit white blood cells for long-lasting immunity",
-          exp: "Interferons (a) signal neighboring cells to put up antiviral barriers, (b) signal infected cells to die, and (c) recruit white blood cells to stimulate long-lasting immunity."
         },
         {
           lec: "1.8",
@@ -3584,14 +3503,14 @@
         },
         {
           promptLabel: "Identify the systemic target organ:",
-          scenario: "Circulating endogenous pyrogens (IL-6, TNF-α, IL-1β) stimulate hepatocytes to synthesize and release C-reactive protein (CRP, which binds bacterial cell wall and activates C1q) and mannose-binding lectin (MBL).",
+          scenario: "Circulating endogenous pyrogens (IL-6, TNF-α, IL-1β) induce the synthesize and release C-reactive protein and mannose-binding lectin by which organ?",
           options: ["Liver (Hepatocytes)", "Hypothalamus", "Bone Marrow", "Fat & Muscle"],
           answer: "Liver (Hepatocytes)",
           explanation: "The Liver (hepatocytes) responds to IL-6, TNF-α, and IL-1β by releasing acute-phase proteins (CRP and MBL) that act as broad-specificity opsonins and complement activators."
         },
         {
           promptLabel: "Identify the systemic target organ:",
-          scenario: "Endogenous pyrogens increase prostaglandin E2 (PGE2) levels acting on this CNS thermoregulatory center, triggering brown fat catabolism and vasoconstriction to raise core body temperature and slow pathogen replication.",
+          scenario: "Endogenous pyrogens increase prostaglandin E2 (PGE2) levels acting on this CNS thermoregulatory center, triggering brown fat catabolism and vasoconstriction to raise body temperature and slow pathogen replication.",
           options: ["Hypothalamus", "Liver (Hepatocytes)", "Bone Marrow", "Fat & Muscle"],
           answer: "Hypothalamus",
           explanation: "PGE2 acts on the Hypothalamus to raise the thermoregulatory set-point via brown fat catabolism and vasoconstriction, producing fever."
@@ -3605,7 +3524,7 @@
         },
         {
           promptLabel: "Identify the systemic target tissues:",
-          scenario: "During a febrile acute-phase response, TNF-α, IL-1β, and IL-6 trigger protein and energy mobilization in these peripheral tissues to supply metabolic fuel for elevated body temperature.",
+          scenario: "During an acute-phase response, TNF-α, IL-1β, and IL-6 trigger increase in metabolism in these peripheral tissues to increase body temperature.",
           options: ["Fat & Muscle", "Bone Marrow", "Liver (Hepatocytes)", "Hypothalamus"],
           answer: "Fat & Muscle",
           explanation: "Fat & Muscle undergo protein and energy mobilization in response to TNF-α, IL-1β, and IL-6 to sustain elevated core temperature during fever."
